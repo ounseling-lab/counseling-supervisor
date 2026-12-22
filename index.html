@@ -79,7 +79,7 @@
     <div class="max-w-7xl mx-auto px-4 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
       <div>
         <h1 class="text-xl font-bold tracking-tight">상담-수퍼바이저 AI</h1>
-        <p class="text-xs text-slate-200 mt-0.5">전체 회기 분할 로드맵 · 활동지/가이드 통합 방 · 친절한 한글 에러 안내 · 서버 혼잡/404 자동 우회</p>
+        <p class="text-xs text-slate-200 mt-0.5">12회기 세트 병렬 로드맵 · 활동지/가이드 통합 방 · 친절한 한글 에러 안내 · 12초 타임아웃 빠른 전환</p>
       </div>
       <div class="flex items-center gap-2">
         <input id="apiKeyInput" type="password" placeholder="Gemini API 키 입력"
@@ -207,7 +207,7 @@
             </div>
             <div>
               <label class="block text-xs font-semibold text-slate-600 mb-1">총 예정 회기 *</label>
-              <input id="totalSessions" type="number" min="1" max="30" value="6" required onchange="renderSessionButtons()"
+              <input id="totalSessions" type="number" min="1" max="30" value="12" required onchange="renderSessionButtons()"
                 class="w-full px-3 py-1.5 border border-slate-300 rounded-md focus:ring-2 focus:ring-[#1e3a5f] focus:outline-none" />
             </div>
           </div>
@@ -315,7 +315,7 @@
         <div id="placeholder" class="h-full flex flex-col items-center justify-center text-center text-slate-400 py-16">
           <div class="text-4xl mb-3">📋</div>
           <p class="text-sm font-medium text-slate-600">왼쪽에 비식별 내담자 정보를 입력한 뒤<br /><strong>[1단계: 사례개념화 및 전체 회기 로드맵 생성]</strong>을 눌러 주세요.</p>
-          <p class="text-xs mt-2">서버 혼잡 또는 404 발생 시 자동으로 대체 모델(2.5-flash / 2.0-flash)로 전환됩니다.</p>
+          <p class="text-xs mt-2">12회기 단위로 세트가 구성되며, 13회기 이상은 병렬로 동시에 생성됩니다.</p>
         </div>
 
         <div id="loading" class="hidden h-full flex flex-col items-center justify-center text-center py-16">
@@ -577,7 +577,7 @@
 
     /* ===== Unified Session Buttons & Sub-view Toggle ===== */
     function renderSessionButtons() {
-      const total = Math.max(1, Math.min(30, parseInt(document.getElementById('totalSessions').value, 10) || 6));
+      const total = Math.max(1, Math.min(30, parseInt(document.getElementById('totalSessions').value, 10) || 12));
       const container = document.getElementById('sessionButtons');
       let html = '';
 
@@ -1023,7 +1023,7 @@ ${prevContext || '(별도 메모 없음 - 로드맵 기준으로 작성)'}
         const opt = document.createElement('option');
         opt.value = id;
         const dateStr = c.updatedAt ? new Date(c.updatedAt).toLocaleDateString('ko-KR') : '';
-        opt.textContent = `[${c.initials || '?'}] ${c.demo || '내담자'} (${c.totalSessions || 6}회기 · ${dateStr})`;
+        opt.textContent = `[${c.initials || '?'}] ${c.demo || '내담자'} (${c.totalSessions || 12}회기 · ${dateStr})`;
         if (id === selectedId) opt.selected = true;
         select.appendChild(opt);
       });
@@ -1090,7 +1090,7 @@ ${prevContext || '(별도 메모 없음 - 로드맵 기준으로 작성)'}
       document.getElementById('onset').value = c.onset || '';
       document.getElementById('symptoms').value = c.symptoms || '';
       document.getElementById('riskLevel').value = c.riskLevel || '모름 (초기 확인 필요)';
-      document.getElementById('totalSessions').value = c.totalSessions || 6;
+      document.getElementById('totalSessions').value = c.totalSessions || 12;
       document.getElementById('theory').value = c.theory || '자동 추천 (가장 적합한 이론 선택)';
       document.getElementById('strengths').value = c.strengths || '';
       document.getElementById('initialTestInfo').value = c.initialTestInfo || '';
@@ -1122,7 +1122,7 @@ ${prevContext || '(별도 메모 없음 - 로드맵 기준으로 작성)'}
       document.getElementById('currentCaseBadge').textContent = `불러옴: ${c.initials}`;
       document.getElementById('currentCaseBadge').className = 'text-[11px] font-semibold px-2 py-0.5 rounded bg-blue-100 text-blue-800';
 
-      // 항상 1번 사례개념화 화면(없으면 안내 문구)이 첫 화면으로 열리도록 수정
+      // 항상 1번 사례개념화 화면(없으면 안내 문구)이 첫 화면으로 열리도록 고정
       if (stage1RawText) {
         document.getElementById('placeholder').classList.add('hidden');
         switchTab('stage1');
@@ -1154,7 +1154,7 @@ ${prevContext || '(별도 메모 없음 - 로드맵 기준으로 작성)'}
       testEntries = [createEmptyTestEntry()];
       renderTestEntries();
       document.getElementById('caseForm').reset();
-      document.getElementById('totalSessions').value = 6;
+      document.getElementById('totalSessions').value = 12;
       document.getElementById('savedCasesSelect').value = '';
       stage1RawText = '';
       document.getElementById('content-stage1').innerHTML = '';
@@ -1265,7 +1265,7 @@ ${prevContext || '(별도 메모 없음 - 로드맵 기준으로 작성)'}
       document.getElementById('onset').value = '약 6개월 전 전공 팀 프로젝트 발표 실수 이후';
       document.getElementById('symptoms').value = '심장 두근거림, 손 떨림, 과제 회피 및 자기비난';
       document.getElementById('riskLevel').value = '낮음 (없음)';
-      document.getElementById('totalSessions').value = '20';
+      document.getElementById('totalSessions').value = '12';
       document.getElementById('theory').value = 'CBT (인지행동치료)';
       document.getElementById('strengths').value = '성실함, 가족의 지지, 변화 동기 높음';
       document.getElementById('initialTestInfo').value = 'BDI-II 18점, BAI 26점';
@@ -1307,12 +1307,12 @@ ${prevContext || '(별도 메모 없음 - 로드맵 기준으로 작성)'}
                `(참고용 원본 오류: ${rawMsg})`;
       }
 
-      // 3. 서버 일시 혼잡 / 과부하
-      if (status === 503 || status === 429 || /high demand|overloaded|unavailable/i.test(msg)) {
+      // 3. 서버 일시 혼잡 / 과부하 / 타임아웃
+      if (status === 503 || status === 504 || status === 429 || /high demand|overloaded|unavailable|시간 초과/i.test(msg)) {
         return `[원인] 현재 AI 서버에 사용자가 몰려 일시적으로 응답이 지연되고 있습니다.\n\n` +
                `[해결 방법]\n` +
                `1) 1~2분 정도 기다린 뒤 다시 버튼을 눌러 주세요.\n` +
-               `2) 계속 지연된다면 [회기 수]를 줄여서 다시 시도해 보세요.\n\n` +
+               `2) 계속 지연된다면 [회기 수]를 12회기 이하로 줄여서 다시 시도해 보세요.\n\n` +
                `(참고용 원본 오류: ${rawMsg})`;
       }
 
@@ -1342,38 +1342,41 @@ ${prevContext || '(별도 메모 없음 - 로드맵 기준으로 작성)'}
              `(원본 오류 코드: ${status || '없음'} / ${rawMsg})`;
     }
 
-    /* ===== Gemini API Call (Auto Model Fallback including 404 + Friendly Error) ===== */
+    /* ===== Gemini API Call (12초 타임아웃 + 빠른 모델 전환, 2.0-flash 제거) ===== */
     async function callGemini(promptOrParts) {
       const apiKey = getApiKey();
       if (!apiKey) throw new Error('NO_KEY');
 
       const attempts = [
-        { model: 'gemini-3.8-flash', waitMs: 0, label: '기본 모델(3.8-flash)' },
-        { model: 'gemini-2.5-flash', waitMs: 1000, label: '대체 모델(2.5-flash)' },
-        { model: 'gemini-3.8-flash', waitMs: 2500, label: '기본 모델 재시도(3.8-flash)' }
+        { model: 'gemini-3.8-flash', timeoutMs: 12000, label: '기본 모델(3.8-flash)' },
+        { model: 'gemini-2.5-flash', timeoutMs: 12000, label: '대체 모델(2.5-flash)' }
       ];
       const parts = Array.isArray(promptOrParts) ? promptOrParts : [{ text: promptOrParts }];
       let lastStatus = 0;
       let lastErrMsg = '';
 
       for (let i = 0; i < attempts.length; i++) {
-        const { model, waitMs, label } = attempts[i];
-        if (waitMs > 0) {
-          loadingBaseText = `서버 혼잡/오류로 자동 전환 중... (${label})`;
+        const { model, timeoutMs, label } = attempts[i];
+        if (i > 0) {
+          loadingBaseText = `응답 지연으로 대체 모델 전환 중... (${label})`;
           updateLoadingDisplay();
-          await new Promise(r => setTimeout(r, waitMs));
         }
+
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), timeoutMs);
 
         try {
           const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
           const res = await fetch(url, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
+            signal: controller.signal,
             body: JSON.stringify({
               contents: [{ parts }],
               generationConfig: { temperature: 0.4 }
             })
           });
+          clearTimeout(timer);
 
           if (res.ok) {
             const data = await res.json();
@@ -1388,6 +1391,12 @@ ${prevContext || '(별도 메모 없음 - 로드맵 기준으로 작성)'}
             throw new Error(formatFriendlyError(lastStatus, lastErrMsg));
           }
         } catch (networkErr) {
+          clearTimeout(timer);
+          if (networkErr.name === 'AbortError') {
+            lastStatus = 504;
+            lastErrMsg = `${label} 응답 시간 초과 (${timeoutMs / 1000}초)`;
+            continue;
+          }
           if (networkErr.message.startsWith('[원인]')) throw networkErr;
           lastStatus = 0;
           lastErrMsg = networkErr.message || 'Failed to fetch';
@@ -1445,31 +1454,39 @@ ${prevContext || '(별도 메모 없음 - 로드맵 기준으로 작성)'}
       }
     }
 
-    /* ===== Stage 1: Case Conceptualization + Auto-Chunked Roadmap ===== */
+    /* ===== Stage 1: 12회기 세트 병렬 분할 로드맵 생성 ===== */
     async function buildFullRoadmapTable(totalSessions, conceptSummary) {
-      const CHUNK_SIZE = 10;
-      let allRowsHtml = '';
+      const CHUNK_SIZE = 12; // 12회기 1세트 기준
+      const chunks = [];
 
       for (let start = 1; start <= totalSessions; start += CHUNK_SIZE) {
         const end = Math.min(start + CHUNK_SIZE - 1, totalSessions);
-        loadingBaseText = `전체 로드맵 표 작성 중... (${start}~${end}회기 / 총 ${totalSessions}회기)`;
-        updateLoadingDisplay();
+        chunks.push({ start, end });
+      }
 
-        const chunkPrompt = `
+      loadingBaseText = `전체 ${totalSessions}회기 로드맵 표를 동시에 작성 중...`;
+      updateLoadingDisplay();
+
+      const chunkResults = await Promise.all(
+        chunks.map(async ({ start, end }) => {
+          const chunkPrompt = `
 당신은 15년 경력의 임상/상담심리 수퍼바이저입니다.
 아래 [사례개념화 요약]을 바탕으로, 총 ${totalSessions}회기 상담 계획 중 **${start}회기부터 ${end}회기까지**의 로드맵 표 행(<tr>...</tr>)만 순수 HTML로 작성하세요.
 
 [절대 규칙]
 - <table>, <thead>, <tbody>, <th> 태그는 쓰지 말고 **오직 <tr>과 <td> 태그만** 출력하세요.
-- **${start}회기부터 ${end}회기까지 단 한 회기도 생략하거나 축약하지 말고 정확히 ${end - start + 1}개의 <tr> 행을 작성하세요.**
+- **${start}회기부터 ${end}회기까지 생략 없이 정확히 ${end - start + 1}개의 <tr> 행을 간결하게 작성하세요.**
 - 각 <tr>의 열(5열): <td>${start}회기</td><td>단계(초기/중기/종결)</td><td>핵심 주제</td><td>주요 개입·기법</td><td>과제 및 척도</td>
 
 [사례개념화 요약]
-${conceptSummary.slice(0, 3500)}
+${conceptSummary.slice(0, 2500)}
 `;
-        const rowsRaw = await callGemini(chunkPrompt);
-        allRowsHtml += '\n' + sanitizeHtml(rowsRaw).replace(/<\/?(table|thead|tbody)[^>]*>/gi, '').trim();
-      }
+          const rowsRaw = await callGemini(chunkPrompt);
+          return sanitizeHtml(rowsRaw).replace(/<\/?(table|thead|tbody)[^>]*>/gi, '').trim();
+        })
+      );
+
+      const allRowsHtml = chunkResults.join('\n');
 
       return `
 <div id="roadmap-section">
@@ -1498,7 +1515,7 @@ ${conceptSummary.slice(0, 3500)}
       const initials = document.getElementById('initials').value.trim();
       if (!validateInitials(initials)) return;
 
-      const totalSessions = Math.max(1, Math.min(30, parseInt(document.getElementById('totalSessions').value, 10) || 6));
+      const totalSessions = Math.max(1, Math.min(30, parseInt(document.getElementById('totalSessions').value, 10) || 12));
       const info = {
         initials,
         demo: document.getElementById('demo').value.trim(),
@@ -1567,9 +1584,9 @@ ${conceptSummary.slice(0, 3500)}
       if (!stage1RawText) return alert('먼저 1단계 사례개념화를 생성해 주세요.');
       if (!getApiKey()) return;
 
-      const totalSessions = Math.max(1, Math.min(30, parseInt(document.getElementById('totalSessions').value, 10) || 6));
+      const totalSessions = Math.max(1, Math.min(30, parseInt(document.getElementById('totalSessions').value, 10) || 12));
       try {
-        setLoading(true, `전체 ${totalSessions}회기 로드맵 표를 분할 생성하고 있습니다...`);
+        setLoading(true, `전체 ${totalSessions}회기 로드맵 표를 병렬 생성하고 있습니다...`);
         const conceptOnly = stage1RawText.replace(/<div id="roadmap-section">[\s\S]*?<\/div>/i, '').trim();
         const roadmapHtml = await buildFullRoadmapTable(totalSessions, conceptOnly);
         stage1RawText = conceptOnly + '\n' + roadmapHtml;
@@ -1590,7 +1607,7 @@ ${conceptSummary.slice(0, 3500)}
       if (!feedback) return alert('수정 요청 내용을 입력해 주세요.');
       if (!checkFieldsForPII([['수정 요청', feedback]])) return;
 
-      const totalSessions = Math.max(1, Math.min(30, parseInt(document.getElementById('totalSessions').value, 10) || 6));
+      const totalSessions = Math.max(1, Math.min(30, parseInt(document.getElementById('totalSessions').value, 10) || 12));
       const prompt = `
 기존 사례개념화에 상담자의 수정 요청을 반영하여 **1~3번 섹션(사례개념화·이론적 근거·목표)**만 순수 HTML로 다시 작성해 주세요. (로드맵 표는 자동 재생성되므로 생략)
 
@@ -1697,7 +1714,7 @@ ${memo || '(별도 메모 없음)'}
     async function applyAssessmentToStage1() {
       syncStage1Text();
       if (!stage1RawText) return alert('먼저 1단계 사례개념화를 생성해 주세요.');
-      const totalSessions = Math.max(1, Math.min(30, parseInt(document.getElementById('totalSessions').value, 10) || 6));
+      const totalSessions = Math.max(1, Math.min(30, parseInt(document.getElementById('totalSessions').value, 10) || 12));
       const assessmentHtml = document.getElementById('content-assessment').innerHTML;
 
       const prompt = `
