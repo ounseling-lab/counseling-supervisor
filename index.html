@@ -200,6 +200,7 @@
               <label class="block text-xs font-semibold text-slate-600 mb-1">자살·자해 위험성 *</label>
               <select id="riskLevel" onchange="checkRiskBanner()"
                 class="w-full px-3 py-1.5 border border-slate-300 rounded-md bg-white focus:ring-2 focus:ring-[#1e3a5f] focus:outline-none">
+                <option value="모름 (초기 확인 필요)">모름 (확인 필요)</option>
                 <option value="낮음 (없음)">낮음 (없음)</option>
                 <option value="중간 (사고 있음)">중간 (사고 있음)</option>
                 <option value="높음 (계획/시도력)">높음 (계획/시도력)</option>
@@ -237,6 +238,12 @@
               class="w-full px-3 py-1.5 border border-indigo-200 rounded-md bg-indigo-50/30 focus:ring-2 focus:ring-indigo-500 focus:outline-none"></textarea>
           </div>
 
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">기타 상담자가 알고 있는 정보 (선택 입력)</label>
+            <textarea id="extraNotes" rows="3" placeholder="예: 과거 상담·약물치료 경험, 가족력, 의뢰 경로, 초기 면담에서 관찰된 태도(긴장, 방어적 등), 기타 특이사항"
+              class="w-full px-3 py-1.5 border border-slate-300 rounded-md bg-slate-50/50 focus:ring-2 focus:ring-[#1e3a5f] focus:outline-none"></textarea>
+          </div>
+
           <label class="flex items-center gap-2 text-xs text-slate-700 pt-1">
             <input id="allowHypothesis" type="checkbox" checked class="rounded border-slate-300 text-[#1e3a5f]" />
             부족한 정보는 <strong>[가설]</strong>로 표시해 자동 추론 허용
@@ -253,11 +260,19 @@
     <!-- Right Output Panel -->
     <section class="lg:col-span-8 flex flex-col">
 
-      <!-- Safety Alert Banner -->
+      <!-- Safety Alert Banner (High/Medium Risk) -->
       <div id="riskBanner" class="hidden mb-4 bg-red-50 border-l-4 border-red-600 text-red-900 p-4 rounded-r-lg shadow-sm">
         <div class="font-bold text-sm">⚠️ 자살·자해 위기 신호 감지</div>
         <p class="text-xs mt-1 leading-relaxed">
           위험성이 '중간' 이상으로 선택되었습니다. 일반 상담 개입보다 <strong>안전계획(Safety Plan)</strong> 수립 및 보호자/전문기관 연계 여부를 최우선으로 검토하세요. (자살예방상담전화: 109)
+        </p>
+      </div>
+
+      <!-- Unknown Risk Notice Banner -->
+      <div id="unknownRiskBanner" class="hidden mb-4 bg-amber-50 border-l-4 border-amber-500 text-amber-900 p-4 rounded-r-lg shadow-sm">
+        <div class="font-bold text-sm">🔎 자살·자해 위험성 확인 필요</div>
+        <p class="text-xs mt-1 leading-relaxed">
+          위험성이 <strong>'모름'</strong>으로 선택되었습니다. 초기 회기(1회기)에서 안전 선별 질문을 통해 자살·자해 사고 및 계획 여부를 반드시 확인해 주세요.
         </p>
       </div>
 
@@ -379,7 +394,7 @@
           </div>
         </div>
 
-        <!-- Client Worksheets View (Now supports single next-session generation with previous session notes!) -->
+        <!-- Client Worksheets View -->
         <div id="view-client" class="hidden space-y-4">
           <div class="no-print bg-emerald-50/70 border border-emerald-200 rounded-lg p-4 space-y-2.5">
             <div class="flex flex-wrap items-center justify-between gap-2">
@@ -629,6 +644,7 @@
         ['주요 증상', document.getElementById('symptoms').value],
         ['강점/보호 요인', document.getElementById('strengths').value],
         ['초기 심리검사 결과', document.getElementById('initialTestInfo').value],
+        ['기타 상담자가 알고 있는 정보', document.getElementById('extraNotes').value],
         ['심리검사 점수/소견', document.getElementById('testScores').value]
       ];
       if (!checkFieldsForPII(fieldsToCheck)) return;
@@ -649,6 +665,7 @@
         theory: document.getElementById('theory').value,
         strengths: document.getElementById('strengths').value.trim(),
         initialTestInfo: document.getElementById('initialTestInfo').value.trim(),
+        extraNotes: document.getElementById('extraNotes').value.trim(),
         allowHypothesis: document.getElementById('allowHypothesis').checked,
         stage1Html: document.getElementById('content-stage1').innerHTML,
         clientHtml: document.getElementById('content-client').innerHTML,
@@ -685,11 +702,12 @@
       document.getElementById('chiefComplaint').value = c.chiefComplaint || '';
       document.getElementById('onset').value = c.onset || '';
       document.getElementById('symptoms').value = c.symptoms || '';
-      document.getElementById('riskLevel').value = c.riskLevel || '낮음 (없음)';
+      document.getElementById('riskLevel').value = c.riskLevel || '모름 (초기 확인 필요)';
       document.getElementById('totalSessions').value = c.totalSessions || 6;
       document.getElementById('theory').value = c.theory || '자동 추천 (가장 적합한 이론 선택)';
       document.getElementById('strengths').value = c.strengths || '';
       document.getElementById('initialTestInfo').value = c.initialTestInfo || '';
+      document.getElementById('extraNotes').value = c.extraNotes || '';
       document.getElementById('allowHypothesis').checked = c.allowHypothesis !== false;
       document.getElementById('testName').value = c.testName || '';
       document.getElementById('testDate').value = c.testDate || '';
@@ -734,6 +752,7 @@
       document.getElementById('totalSessions').value = 6;
       document.getElementById('savedCasesSelect').value = '';
       document.getElementById('initialTestInfo').value = '';
+      document.getElementById('extraNotes').value = '';
       document.getElementById('testName').value = '';
       document.getElementById('testDate').value = '';
       document.getElementById('testScores').value = '';
@@ -819,6 +838,7 @@
     function checkRiskBanner() {
       const val = document.getElementById('riskLevel').value;
       document.getElementById('riskBanner').classList.toggle('hidden', !(val.includes('중간') || val.includes('높음')));
+      document.getElementById('unknownRiskBanner').classList.toggle('hidden', !val.includes('모름'));
     }
 
     function fillSample() {
@@ -832,6 +852,7 @@
       document.getElementById('theory').value = 'CBT (인지행동치료)';
       document.getElementById('strengths').value = '성실한 학업 태도, 가족의 지지, 변화에 대한 높은 동기';
       document.getElementById('initialTestInfo').value = 'BDI-II 18점(경도 우울), BAI 26점(심한 불안)';
+      document.getElementById('extraNotes').value = '과거 대학 상담센터 2회기 방문 후 자의 종결. 본인 의지로 재방문함.';
       checkRiskBanner();
     }
 
@@ -962,6 +983,7 @@
         theory: document.getElementById('theory').value,
         strengths: document.getElementById('strengths').value.trim(),
         initialTestInfo: document.getElementById('initialTestInfo').value.trim(),
+        extraNotes: document.getElementById('extraNotes').value.trim(),
         allowHypothesis: document.getElementById('allowHypothesis').checked
       };
 
@@ -972,7 +994,8 @@
         ['촉발 사건', info.onset],
         ['주요 증상', info.symptoms],
         ['강점/보호 요인', info.strengths],
-        ['초기 심리검사 결과', info.initialTestInfo]
+        ['초기 심리검사 결과', info.initialTestInfo],
+        ['기타 상담자가 알고 있는 정보', info.extraNotes]
       ];
       if (!checkFieldsForPII(fieldsToCheck)) return;
 
@@ -983,8 +1006,9 @@
 [핵심 원칙]
 - 부족하거나 추론한 내용은 반드시 '[가설]'이라고 표시합니다.
 - 내담자 호칭은 '내담자' 또는 '${info.initials}'로 통일합니다.
-- 초기 심리검사 결과가 입력되어 있다면 사례개념화와 목표, 회기 계획에 자연스럽게 통합 반영하세요.
+- 초기 심리검사 결과나 기타 상담자가 알고 있는 정보가 입력되어 있다면 사례개념화와 목표, 회기 계획에 자연스럽게 통합 반영하세요.
 - 자살·자해 위험성이 '중간' 또는 '높음'이면 최우선으로 안전계획(Safety Plan)을 포함하세요.
+- 자살·자해 위험성이 '모름'이면 1회기 최우선 점검 항목으로 자살·자해 위험성 선별(스크리닝) 질문을 포함하세요.
 - 추천 대화방 제목은 반드시 '[상담-${info.initials}] ${info.demo || '연령대'} - 핵심 키워드 (총 ${info.totalSessions}회기)' 형식으로 맨 위에 표시하세요.
 - 반드시 포함할 섹션: 1. 사례개념화 요약(핵심 문제, 촉발 요인, 유지 요인, 강점 및 보호 요인), 2. 권장 이론 및 근거, 3. 단기/장기 상담 목표, 4. 전체 ${info.totalSessions}회기 로드맵 표(.prose-table 클래스 사용).
 
@@ -999,6 +1023,7 @@
 - 희망 상담 이론: ${info.theory}
 - 강점/보호 요인: ${info.strengths}
 - 초기 심리검사 결과(선택): ${info.initialTestInfo || '없음'}
+- 기타 상담자가 알고 있는 정보(선택): ${info.extraNotes || '없음'}
 - [가설] 자동 추론 허용: ${info.allowHypothesis ? '예' : '아니오'}
 `;
 
@@ -1166,7 +1191,7 @@ ${stage1RawText}
       }
     }
 
-    /* ===== Single Next-Session Worksheet Generator (with previous session notes) ===== */
+    /* ===== Single Next-Session Worksheet Generator ===== */
     async function generateSingleWorksheet() {
       syncStage1Text();
       if (!stage1RawText) {
@@ -1456,8 +1481,9 @@ ${assessmentHtml}
       URL.revokeObjectURL(a.href);
     }
 
-    // Initialize saved cases dropdown on page load
+    // Initialize saved cases dropdown and risk banner on page load
     refreshSavedCasesDropdown();
+    checkRiskBanner();
   </script>
 </body>
 </html>
