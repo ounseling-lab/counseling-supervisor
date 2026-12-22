@@ -79,7 +79,7 @@
     <div class="max-w-7xl mx-auto px-4 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
       <div>
         <h1 class="text-xl font-bold tracking-tight">상담-수퍼바이저 AI</h1>
-        <p class="text-xs text-slate-200 mt-0.5">비식별 사례개념화 · 상담계획서 · 활동지/가이드 · 누적 상담일지 · 심리검사 분석 (개인정보 차단 적용)</p>
+        <p class="text-xs text-slate-200 mt-0.5">비식별 사례개념화 · 상담계획서 · 회기별 맞춤 활동지/가이드 · 선택형 상담일지 · 심리검사 분석</p>
       </div>
       <div class="flex items-center gap-2">
         <input id="apiKeyInput" type="password" placeholder="Gemini API 키 입력"
@@ -231,6 +231,12 @@
               class="w-full px-3 py-1.5 border border-slate-300 rounded-md focus:ring-2 focus:ring-[#1e3a5f] focus:outline-none"></textarea>
           </div>
 
+          <div>
+            <label class="block text-xs font-semibold text-indigo-700 mb-1">초기 심리검사 결과 (선택 입력 · 없으면 비워두세요)</label>
+            <textarea id="initialTestInfo" rows="2" placeholder="예: BDI-II 24점(중등도 우울), BAI 28점(심한 불안) 등"
+              class="w-full px-3 py-1.5 border border-indigo-200 rounded-md bg-indigo-50/30 focus:ring-2 focus:ring-indigo-500 focus:outline-none"></textarea>
+          </div>
+
           <label class="flex items-center gap-2 text-xs text-slate-700 pt-1">
             <input id="allowHypothesis" type="checkbox" checked class="rounded border-slate-300 text-[#1e3a5f]" />
             부족한 정보는 <strong>[가설]</strong>로 표시해 자동 추론 허용
@@ -272,7 +278,7 @@
           </button>
           <button onclick="switchTab('notes')" id="tab-notes" disabled
             class="tab-btn px-2.5 py-1.5 text-xs font-semibold rounded-md bg-slate-100 text-slate-400 cursor-not-allowed">
-            4. 상담일지
+            4. 상담일지 (선택)
           </button>
           <button onclick="switchTab('assessment')" id="tab-assessment"
             class="tab-btn px-2.5 py-1.5 text-xs font-semibold rounded-md bg-indigo-50 text-indigo-700 hover:bg-indigo-100 border border-indigo-200">
@@ -363,44 +369,72 @@
             <!-- Proceed to Stage 2 -->
             <div class="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <p class="text-xs text-slate-600">
-                계획서가 확정되었다면 2단계 버튼을 눌러 <strong>활동지·가이드</strong>를 생성하세요.
+                계획서가 확정되었다면 <strong>전체 활동지·가이드</strong>를 생성하거나, <strong>2. 활동지</strong> 탭에서 <strong>전 회기 내용을 넣고 다음 회기만</strong> 뽑을 수도 있습니다.
               </p>
               <button type="button" onclick="runStage2()" id="btnStage2"
                 class="bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold px-4 py-2.5 rounded-lg whitespace-nowrap transition shadow-sm">
-                2단계: 활동지·가이드 생성
+                2단계: 전체 활동지·가이드 생성
               </button>
             </div>
           </div>
         </div>
 
-        <!-- Client Worksheets View -->
-        <div id="view-client" class="hidden">
-          <div id="content-client" class="text-sm leading-relaxed"></div>
+        <!-- Client Worksheets View (Now supports single next-session generation with previous session notes!) -->
+        <div id="view-client" class="hidden space-y-4">
+          <div class="no-print bg-emerald-50/70 border border-emerald-200 rounded-lg p-4 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-xs font-bold text-emerald-900">🎯 다음 회기 맞춤형 활동지 개별 생성 (전 회기 내용 반영)</h3>
+              <div class="flex items-center gap-1.5 text-xs">
+                <label class="font-semibold text-slate-700">출력할 회기:</label>
+                <input id="customWorksheetSession" type="number" min="1" max="30" value="2"
+                  class="w-16 px-2 py-1 border border-emerald-300 rounded-md bg-white text-center" />
+                <span class="text-slate-600">회기</span>
+              </div>
+            </div>
+            <textarea id="prevSessionContextForWorksheet" rows="2"
+              placeholder="직전 회기 상담 내용이나 내담자 반응, 변경된 사항을 간단히 적어 주세요 (예: 지난 회기에 발표 전 불안이 8→6으로 줄었고, 이번엔 완벽주의 사고 다루기를 원함)"
+              class="w-full px-3 py-2 text-xs border border-emerald-300 rounded-md bg-white focus:ring-2 focus:ring-emerald-500 focus:outline-none"></textarea>
+            <div class="flex justify-end">
+              <button type="button" onclick="generateSingleWorksheet()"
+                class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold px-4 py-2 rounded-md transition">
+                이 회기 활동지(및 가이드)만 새로 뽑기
+              </button>
+            </div>
+          </div>
+
+          <div id="content-client" class="text-sm leading-relaxed">
+            <p class="text-xs text-slate-400 text-center py-10">1단계에서 <strong>[2단계: 전체 활동지·가이드 생성]</strong>을 누르거나, 위에서 <strong>특정 회기만 개별 생성</strong>할 수 있습니다.</p>
+          </div>
         </div>
 
         <!-- Counselor Guide View -->
         <div id="view-counselor" class="hidden">
-          <div id="content-counselor" class="text-sm leading-relaxed"></div>
+          <div id="content-counselor" class="text-sm leading-relaxed">
+            <p class="text-xs text-slate-400 text-center py-10">활동지와 함께 상담자용 가이드가 여기에 표시됩니다.</p>
+          </div>
         </div>
 
-        <!-- Counseling Progress Notes View -->
+        <!-- Counseling Progress Notes View (Optional) -->
         <div id="view-notes" class="hidden space-y-4">
           <div class="no-print bg-slate-50 border border-slate-200 rounded-lg p-4 space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <h3 class="text-sm font-bold text-[#1e3a5f]">상담일지 생성 방식 선택 (개별 생성 시 누적 저장)</h3>
+              <div>
+                <h3 class="text-sm font-bold text-[#1e3a5f]">상담일지 생성 (필요할 때만 선택해서 사용)</h3>
+                <p class="text-[11px] text-slate-500 mt-0.5">상담일지는 자동으로 작성되지 않습니다. 원하실 때만 아래 버튼을 눌러 생성하세요.</p>
+              </div>
               <div class="flex items-center gap-4 text-xs font-medium text-slate-700">
                 <label class="flex items-center gap-1.5 cursor-pointer">
-                  <input type="radio" name="noteMode" value="all" checked onchange="toggleNoteMode()" class="text-[#1e3a5f]" />
-                  전체 회기 일괄 생성
+                  <input type="radio" name="noteMode" value="single" checked onchange="toggleNoteMode()" class="text-[#1e3a5f]" />
+                  특정 회기만 누적 추가 (메모 반영)
                 </label>
                 <label class="flex items-center gap-1.5 cursor-pointer">
-                  <input type="radio" name="noteMode" value="single" onchange="toggleNoteMode()" class="text-[#1e3a5f]" />
-                  특정 회기만 누적 추가 (메모 반영)
+                  <input type="radio" name="noteMode" value="all" onchange="toggleNoteMode()" class="text-[#1e3a5f]" />
+                  전체 회기 일괄 생성
                 </label>
               </div>
             </div>
 
-            <div id="singleNoteOptions" class="hidden space-y-2 pt-2 border-t border-slate-200">
+            <div id="singleNoteOptions" class="space-y-2 pt-2 border-t border-slate-200">
               <div class="flex items-center gap-2 text-xs">
                 <label class="font-semibold text-slate-700">대상 회기:</label>
                 <input id="targetSessionNum" type="number" min="1" max="30" value="1"
@@ -425,7 +459,7 @@
           </div>
 
           <div id="content-notes" class="text-sm leading-relaxed">
-            <p class="text-xs text-slate-400 text-center py-10">위에서 <strong>전체 회기</strong> 또는 <strong>특정 회기</strong>를 선택하고 [상담일지 생성하기]를 눌러 주세요.</p>
+            <p class="text-xs text-slate-400 text-center py-10">상담일지는 선택 사항입니다. 필요할 때만 위에서 <strong>특정 회기</strong> 또는 <strong>전체 회기</strong>를 선택하고 [상담일지 생성하기]를 눌러 주세요.</p>
           </div>
         </div>
 
@@ -433,7 +467,7 @@
         <div id="view-assessment" class="hidden space-y-4">
           <div class="no-print bg-indigo-50/70 border border-indigo-200 rounded-lg p-4 space-y-3">
             <div class="flex items-center justify-between">
-              <h3 class="text-sm font-bold text-indigo-900">심리검사 결과 입력 및 AI 해석</h3>
+              <h3 class="text-sm font-bold text-indigo-900">심리검사 결과 입력 및 AI 해석 (중간 추가 검사 가능)</h3>
               <span class="text-[11px] text-indigo-700 font-medium">BDI-II · BAI · PHQ-9 · GAD-7 · MMPI-2 · TCI · SCT 등</span>
             </div>
 
@@ -484,7 +518,7 @@
     let currentCaseId = null;
     let stage1RawText = '';
     let isEditingStage1 = false;
-    let sessionNotesMap = {}; // { "1": "<div>...</div>", "2": "<div>...</div>" }
+    let sessionNotesMap = {};
 
     /* ===== Privacy / PII Protection Guard ===== */
     function detectPII(text) {
@@ -525,7 +559,7 @@
       const container = document.getElementById('content-notes');
       const keys = Object.keys(sessionNotesMap).map(Number).sort((a, b) => a - b);
       if (keys.length === 0) {
-        container.innerHTML = '<p class="text-xs text-slate-400 text-center py-10">위에서 <strong>전체 회기</strong> 또는 <strong>특정 회기</strong>를 선택하고 [상담일지 생성하기]를 눌러 주세요.</p>';
+        container.innerHTML = '<p class="text-xs text-slate-400 text-center py-10">상담일지는 선택 사항입니다. 필요할 때만 위에서 <strong>특정 회기</strong> 또는 <strong>전체 회기</strong>를 선택하고 [상담일지 생성하기]를 눌러 주세요.</p>';
         return;
       }
       container.innerHTML = keys.map(num => `
@@ -594,6 +628,7 @@
         ['촉발 사건', document.getElementById('onset').value],
         ['주요 증상', document.getElementById('symptoms').value],
         ['강점/보호 요인', document.getElementById('strengths').value],
+        ['초기 심리검사 결과', document.getElementById('initialTestInfo').value],
         ['심리검사 점수/소견', document.getElementById('testScores').value]
       ];
       if (!checkFieldsForPII(fieldsToCheck)) return;
@@ -613,6 +648,7 @@
         totalSessions: document.getElementById('totalSessions').value,
         theory: document.getElementById('theory').value,
         strengths: document.getElementById('strengths').value.trim(),
+        initialTestInfo: document.getElementById('initialTestInfo').value.trim(),
         allowHypothesis: document.getElementById('allowHypothesis').checked,
         stage1Html: document.getElementById('content-stage1').innerHTML,
         clientHtml: document.getElementById('content-client').innerHTML,
@@ -653,6 +689,7 @@
       document.getElementById('totalSessions').value = c.totalSessions || 6;
       document.getElementById('theory').value = c.theory || '자동 추천 (가장 적합한 이론 선택)';
       document.getElementById('strengths').value = c.strengths || '';
+      document.getElementById('initialTestInfo').value = c.initialTestInfo || '';
       document.getElementById('allowHypothesis').checked = c.allowHypothesis !== false;
       document.getElementById('testName').value = c.testName || '';
       document.getElementById('testDate').value = c.testDate || '';
@@ -661,14 +698,14 @@
 
       stage1RawText = c.stage1Html || '';
       document.getElementById('content-stage1').innerHTML = stage1RawText;
-      document.getElementById('content-client').innerHTML = c.clientHtml || '';
-      document.getElementById('content-counselor').innerHTML = c.counselorHtml || '';
+      document.getElementById('content-client').innerHTML = c.clientHtml || '<p class="text-xs text-slate-400 text-center py-10">1단계에서 <strong>[2단계: 전체 활동지·가이드 생성]</strong>을 누르거나, 위에서 <strong>특정 회기만 개별 생성</strong>할 수 있습니다.</p>';
+      document.getElementById('content-counselor').innerHTML = c.counselorHtml || '<p class="text-xs text-slate-400 text-center py-10">활동지와 함께 상담자용 가이드가 여기에 표시됩니다.</p>';
 
       sessionNotesMap = (c.notesMap && typeof c.notesMap === 'object') ? { ...c.notesMap } : {};
       if (Object.keys(sessionNotesMap).length > 0) {
         renderNotesFromMap();
       } else {
-        document.getElementById('content-notes').innerHTML = c.notesHtml || '<p class="text-xs text-slate-400 text-center py-10">위에서 <strong>전체 회기</strong> 또는 <strong>특정 회기</strong>를 선택하고 [상담일지 생성하기]를 눌러 주세요.</p>';
+        document.getElementById('content-notes').innerHTML = c.notesHtml || '<p class="text-xs text-slate-400 text-center py-10">상담일지는 선택 사항입니다. 필요할 때만 위에서 <strong>특정 회기</strong> 또는 <strong>전체 회기</strong>를 선택하고 [상담일지 생성하기]를 눌러 주세요.</p>';
       }
 
       document.getElementById('content-assessment').innerHTML = c.assessmentHtml || '<p class="text-xs text-slate-400 text-center py-10">위 입력 칸에 심리검사 점수와 소견을 넣고 <strong>[심리검사 결과 분석하기]</strong>를 눌러 주세요.</p>';
@@ -676,10 +713,10 @@
       document.getElementById('placeholder').classList.add('hidden');
       if (stage1RawText) {
         enableActionButtons();
+        enableTab('client');
+        enableTab('counselor');
         enableTab('notes');
       }
-      if (c.clientHtml) enableTab('client');
-      if (c.counselorHtml) enableTab('counselor');
       if (c.assessmentHtml && !c.assessmentHtml.includes('결과 분석하기')) {
         enableApplyTestBtn();
         enableActionButtons();
@@ -696,13 +733,14 @@
       document.getElementById('caseForm').reset();
       document.getElementById('totalSessions').value = 6;
       document.getElementById('savedCasesSelect').value = '';
+      document.getElementById('initialTestInfo').value = '';
       document.getElementById('testName').value = '';
       document.getElementById('testDate').value = '';
       document.getElementById('testScores').value = '';
       stage1RawText = '';
       document.getElementById('content-stage1').innerHTML = '';
-      document.getElementById('content-client').innerHTML = '';
-      document.getElementById('content-counselor').innerHTML = '';
+      document.getElementById('content-client').innerHTML = '<p class="text-xs text-slate-400 text-center py-10">1단계에서 <strong>[2단계: 전체 활동지·가이드 생성]</strong>을 누르거나, 위에서 <strong>특정 회기만 개별 생성</strong>할 수 있습니다.</p>';
+      document.getElementById('content-counselor').innerHTML = '<p class="text-xs text-slate-400 text-center py-10">활동지와 함께 상담자용 가이드가 여기에 표시됩니다.</p>';
       renderNotesFromMap();
       document.getElementById('content-assessment').innerHTML = '<p class="text-xs text-slate-400 text-center py-10">위 입력 칸에 심리검사 점수와 소견을 넣고 <strong>[심리검사 결과 분석하기]</strong>를 눌러 주세요.</p>';
       document.getElementById('currentCaseBadge').textContent = '새 케이스';
@@ -793,6 +831,7 @@
       document.getElementById('totalSessions').value = '6';
       document.getElementById('theory').value = 'CBT (인지행동치료)';
       document.getElementById('strengths').value = '성실한 학업 태도, 가족의 지지, 변화에 대한 높은 동기';
+      document.getElementById('initialTestInfo').value = 'BDI-II 18점(경도 우울), BAI 26점(심한 불안)';
       checkRiskBanner();
     }
 
@@ -922,6 +961,7 @@
         totalSessions: document.getElementById('totalSessions').value,
         theory: document.getElementById('theory').value,
         strengths: document.getElementById('strengths').value.trim(),
+        initialTestInfo: document.getElementById('initialTestInfo').value.trim(),
         allowHypothesis: document.getElementById('allowHypothesis').checked
       };
 
@@ -931,7 +971,8 @@
         ['주 호소문제', info.chiefComplaint],
         ['촉발 사건', info.onset],
         ['주요 증상', info.symptoms],
-        ['강점/보호 요인', info.strengths]
+        ['강점/보호 요인', info.strengths],
+        ['초기 심리검사 결과', info.initialTestInfo]
       ];
       if (!checkFieldsForPII(fieldsToCheck)) return;
 
@@ -942,6 +983,7 @@
 [핵심 원칙]
 - 부족하거나 추론한 내용은 반드시 '[가설]'이라고 표시합니다.
 - 내담자 호칭은 '내담자' 또는 '${info.initials}'로 통일합니다.
+- 초기 심리검사 결과가 입력되어 있다면 사례개념화와 목표, 회기 계획에 자연스럽게 통합 반영하세요.
 - 자살·자해 위험성이 '중간' 또는 '높음'이면 최우선으로 안전계획(Safety Plan)을 포함하세요.
 - 추천 대화방 제목은 반드시 '[상담-${info.initials}] ${info.demo || '연령대'} - 핵심 키워드 (총 ${info.totalSessions}회기)' 형식으로 맨 위에 표시하세요.
 - 반드시 포함할 섹션: 1. 사례개념화 요약(핵심 문제, 촉발 요인, 유지 요인, 강점 및 보호 요인), 2. 권장 이론 및 근거, 3. 단기/장기 상담 목표, 4. 전체 ${info.totalSessions}회기 로드맵 표(.prose-table 클래스 사용).
@@ -956,6 +998,7 @@
 - 총 예정 회기: ${info.totalSessions}회기
 - 희망 상담 이론: ${info.theory}
 - 강점/보호 요인: ${info.strengths}
+- 초기 심리검사 결과(선택): ${info.initialTestInfo || '없음'}
 - [가설] 자동 추론 허용: ${info.allowHypothesis ? '예' : '아니오'}
 `;
 
@@ -965,6 +1008,8 @@
         stage1RawText = sanitizeHtml(raw);
         document.getElementById('content-stage1').innerHTML = stage1RawText;
         setLoading(false);
+        enableTab('client');
+        enableTab('counselor');
         enableTab('notes');
         switchTab('stage1');
         enableActionButtons();
@@ -1057,7 +1102,7 @@ ${reason}
       }
     }
 
-    /* ===== Stage 2: Worksheets & Counselor Guides ===== */
+    /* ===== Stage 2: Full Worksheets & Counselor Guides ===== */
     async function runStage2() {
       syncStage1Text();
       const initials = document.getElementById('initials').value.trim() || 'A';
@@ -1068,9 +1113,12 @@ ${reason}
 아래 1단계 사례개념화 내용을 바탕으로 총 ${totalSessions}회기 분량의 [내담자용 활동지 전체]를 순수 HTML 조각(\`\`\`html 없이)으로 작성해 주세요.
 각 회기마다 반드시 <div class="page-break doc-card"> 로 감싸서 인쇄 시 1회기 = A4 1장이 되도록 컴팩트하게 작성하세요.
 
+[중요]
+- 활동지 머리말의 이름 칸은 내담자가 직접 손으로 적을 수 있도록 반드시 **빈칸**("이름: ______________")으로 출력하세요. 절대 이니셜을 채워 넣지 마세요.
+
 매 회기 필수 포함 항목:
 - 제목: [상담 활동지] __회기 : (활동지 제목)
-- 머리말: 이름(${initials}) | 날짜 | 회기 / 오늘의 한 줄 목표
+- 머리말: 이름: ______________ | 날짜: __________ | 회기: __회기 / 오늘의 한 줄 목표
 - 1. 마음 체크 (감정 키워드 선택지 + 0~10점 척도)
 - 2. 핵심 기록표 (.prose-table: 상황 / 생각 / 감정·신체반응 / 행동·대처 / 대안적 관점·시도)
 - 3. 이번 주 작은 실천 (체크박스 과제 2개)
@@ -1118,7 +1166,80 @@ ${stage1RawText}
       }
     }
 
-    /* ===== Stage 4: Cumulative Counseling Progress Notes ===== */
+    /* ===== Single Next-Session Worksheet Generator (with previous session notes) ===== */
+    async function generateSingleWorksheet() {
+      syncStage1Text();
+      if (!stage1RawText) {
+        alert('먼저 1단계 사례개념화 및 상담계획서를 생성해 주세요.');
+        return;
+      }
+      const sessionNum = parseInt(document.getElementById('customWorksheetSession').value, 10) || 1;
+      const prevContext = document.getElementById('prevSessionContextForWorksheet').value.trim();
+      const initials = document.getElementById('initials').value.trim() || 'A';
+
+      if (!checkFieldsForPII([['직전 회기 참고 내용', prevContext]])) return;
+
+      const clientPrompt = `
+당신은 15년 경력의 임상/상담심리 수퍼바이저입니다.
+아래 [사례개념화 및 계획서]와 상담자가 입력한 [직전 회기 참고 내용/변경 사항]을 반영하여 [${sessionNum}회기 내담자용 활동지] 1부를 순수 HTML 조각(\`\`\`html 없이)으로 작성해 주세요.
+<div class="doc-card"> 로 감싸서 A4 1장 분량으로 컴팩트하게 작성하세요.
+
+[중요]
+- 활동지 머리말의 이름 칸은 내담자가 직접 적을 수 있도록 반드시 **빈칸**("이름: ______________")으로 출력하세요.
+
+필수 항목:
+- 제목: [상담 활동지] ${sessionNum}회기 : (주제)
+- 머리말: 이름: ______________ | 날짜: __________ | ${sessionNum}회기 / 오늘의 한 줄 목표
+- 1. 마음 체크 (감정 키워드 + 0~10점 척도)
+- 2. 핵심 기록표 (.prose-table: 상황 / 생각 / 감정·신체반응 / 행동·대처 / 대안적 관점·시도)
+- 3. 이번 주 작은 실천 (체크박스 과제 2개)
+- 4. 돌아보기 (자유 기록 칸)
+
+[사례개념화 및 계획서]
+${stage1RawText}
+
+[직전 회기 내용 및 반영할 변경 사항]
+${prevContext || '(별도 메모 없음 - 계획서 로드맵 기준으로 작성)'}
+`;
+
+      const counselorPrompt = `
+당신은 15년 경력의 임상/상담심리 수퍼바이저입니다.
+아래 [사례개념화 및 계획서]와 [직전 회기 참고 내용]을 반영하여 [${sessionNum}회기 상담자용 가이드] 1부를 순수 HTML 조각(\`\`\`html 없이)으로 작성해 주세요.
+<div class="doc-card"> 로 감싸서 작성하세요.
+
+필수 항목:
+- 제목: [상담자 가이드] ${sessionNum}회기 : (회기 주제)
+- 머리말: 내담자(${initials}) | 권장 이론 | 소요 시간(약 50분) / 핵심 목표 / 추천 심리척도
+- 1. 회기 진행표 (.prose-table: 도입 / 전개 / 과제 부여 / 마무리)
+- 2. 상담자 유의사항 (직전 회기 반응 고려한 코멘트)
+
+[사례개념화 및 계획서]
+${stage1RawText}
+
+[직전 회기 내용 및 반영할 변경 사항]
+${prevContext || '(별도 메모 없음 - 계획서 로드맵 기준으로 작성)'}
+`;
+
+      try {
+        setLoading(true, `직전 회기 내용을 반영해 ${sessionNum}회기 맞춤형 활동지·가이드를 생성하고 있습니다...`);
+        const [clientHtml, counselorHtml] = await Promise.all([
+          callGemini(clientPrompt),
+          callGemini(counselorPrompt)
+        ]);
+        document.getElementById('content-client').innerHTML = sanitizeHtml(clientHtml);
+        document.getElementById('content-counselor').innerHTML = sanitizeHtml(counselorHtml);
+        document.getElementById('customWorksheetSession').value = sessionNum + 1;
+        setLoading(false);
+        enableActionButtons();
+        switchTab('client');
+      } catch (err) {
+        setLoading(false);
+        switchTab('client');
+        if (err.message !== 'NO_KEY') alert('활동지 생성 중 오류가 발생했습니다: ' + err.message);
+      }
+    }
+
+    /* ===== Stage 4: Optional Cumulative Counseling Progress Notes ===== */
     function toggleNoteMode() {
       const mode = document.querySelector('input[name="noteMode"]:checked').value;
       document.getElementById('singleNoteOptions').classList.toggle('hidden', mode !== 'single');
@@ -1281,8 +1402,8 @@ ${assessmentHtml}
       const content = document.getElementById(`content-${currentTab}`).innerHTML;
       const names = {
         stage1: `${initials}_1_사례개념화_상담계획서.doc`,
-        client: `${initials}_2_내담자용_활동지_전체.doc`,
-        counselor: `${initials}_3_상담자용_가이드_전체.doc`,
+        client: `${initials}_2_내담자용_활동지.doc`,
+        counselor: `${initials}_3_상담자용_가이드.doc`,
         notes: `${initials}_4_상담일지.doc`,
         assessment: `${initials}_5_심리검사_분석결과.doc`
       };
@@ -1321,8 +1442,8 @@ ${assessmentHtml}
       const content = document.getElementById(`content-${currentTab}`).innerHTML;
       const names = {
         stage1: `${initials}_1_사례개념화_상담계획서.html`,
-        client: `${initials}_2_내담자용_활동지_전체.html`,
-        counselor: `${initials}_3_상담자용_가이드_전체.html`,
+        client: `${initials}_2_내담자용_활동지.html`,
+        counselor: `${initials}_3_상담자용_가이드.html`,
         notes: `${initials}_4_상담일지.html`,
         assessment: `${initials}_5_심리검사_분석결과.html`
       };
