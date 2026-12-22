@@ -79,7 +79,7 @@
     <div class="max-w-7xl mx-auto px-4 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
       <div>
         <h1 class="text-xl font-bold tracking-tight">상담-수퍼바이저 AI</h1>
-        <p class="text-xs text-slate-200 mt-0.5">현직 상담자를 위한 비식별 사례개념화 · 상담계획서 · 활동지/가이드 · 상담일지 생성기</p>
+        <p class="text-xs text-slate-200 mt-0.5">비식별 사례개념화 · 상담계획서 · 활동지/가이드 · 누적 상담일지 · 심리검사 분석 (개인정보 차단 적용)</p>
       </div>
       <div class="flex items-center gap-2">
         <input id="apiKeyInput" type="password" placeholder="Gemini API 키 입력"
@@ -95,8 +95,61 @@
   <!-- Main -->
   <main class="max-w-7xl w-full mx-auto px-4 py-6 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-6">
 
-    <!-- Left Input Form -->
+    <!-- Left Sidebar: Saved Clients + Input Form -->
     <section class="no-print lg:col-span-4 space-y-4">
+
+      <!-- Client Case Manager (LocalStorage + JSON Backup/Restore) -->
+      <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-sm font-bold text-[#1e3a5f]">📂 내담자별 케이스 저장소</h2>
+          <span id="currentCaseBadge" class="text-[11px] font-medium px-2 py-0.5 rounded bg-slate-100 text-slate-600">새 케이스</span>
+        </div>
+
+        <div class="flex gap-1.5">
+          <select id="savedCasesSelect"
+            class="flex-1 px-2.5 py-1.5 text-xs border border-slate-300 rounded-md bg-white focus:ring-2 focus:ring-[#1e3a5f] focus:outline-none">
+            <option value="">-- 저장된 내담자 선택 --</option>
+          </select>
+          <button type="button" onclick="loadSelectedCase()"
+            class="px-2.5 py-1.5 text-xs font-semibold bg-slate-700 hover:bg-slate-800 text-white rounded-md whitespace-nowrap transition">
+            불러오기
+          </button>
+        </div>
+
+        <div class="grid grid-cols-3 gap-1.5">
+          <button type="button" onclick="saveCurrentCase()"
+            class="px-2 py-1.5 text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white rounded-md transition">
+            현재 저장
+          </button>
+          <button type="button" onclick="startNewCase()"
+            class="px-2 py-1.5 text-xs font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 rounded-md transition">
+            새 내담자
+          </button>
+          <button type="button" onclick="deleteSelectedCase()"
+            class="px-2 py-1.5 text-xs font-medium bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 rounded-md transition">
+            삭제
+          </button>
+        </div>
+
+        <!-- JSON Backup / Restore -->
+        <div class="pt-2 border-t border-slate-200 grid grid-cols-2 gap-1.5">
+          <button type="button" onclick="exportCasesJson()"
+            class="px-2 py-1.5 text-xs font-semibold bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 rounded-md transition">
+            💾 백업 저장(.json)
+          </button>
+          <button type="button" onclick="document.getElementById('importJsonInput').click()"
+            class="px-2 py-1.5 text-xs font-semibold bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 rounded-md transition">
+            📥 백업 복원
+          </button>
+          <input id="importJsonInput" type="file" accept=".json,application/json" class="hidden" onchange="importCasesJson(event)" />
+        </div>
+
+        <p class="text-[11px] text-slate-500 leading-tight">
+          ※ 데이터는 <strong>현재 PC 브라우저</strong>에만 보관됩니다. 다른 PC에서 쓰시려면 <strong>[백업 저장]</strong> 파일을 개인 구글 드라이브 등에 올려두고 <strong>[백업 복원]</strong>으로 불러오세요.
+        </p>
+      </div>
+
+      <!-- Client Info Input Form -->
       <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-5">
         <div class="flex items-center justify-between mb-4">
           <h2 class="text-base font-bold text-[#1e3a5f]">비식별 내담자 정보 입력</h2>
@@ -106,15 +159,15 @@
           </button>
         </div>
 
-        <p class="text-xs text-amber-800 bg-amber-50 border border-amber-200 rounded-md p-2.5 mb-4">
-          ※ 실명·주민번호 등 개인식별정보는 절대 입력하지 말고 <strong>이니셜(A, B 등)</strong>로만 작성해 주세요.
+        <p class="text-xs text-red-800 bg-red-50 border border-red-200 rounded-md p-2.5 mb-4">
+          🛡️ <strong>개인정보 차단 작동 중:</strong> 한글 실명, 주민등록번호, 전화번호, 이메일 입력 시 자동으로 전송과 저장이 차단됩니다. <strong>영문 이니셜(A, B 등)</strong>로만 작성해 주세요.
         </p>
 
         <form id="caseForm" class="space-y-3 text-sm">
           <div class="grid grid-cols-2 gap-3">
             <div>
-              <label class="block text-xs font-semibold text-slate-600 mb-1">이니셜/가명 *</label>
-              <input id="initials" type="text" required placeholder="예: A"
+              <label class="block text-xs font-semibold text-slate-600 mb-1">영문 이니셜/코드 *</label>
+              <input id="initials" type="text" required placeholder="예: A, B, Case01"
                 class="w-full px-3 py-1.5 border border-slate-300 rounded-md focus:ring-2 focus:ring-[#1e3a5f] focus:outline-none" />
             </div>
             <div>
@@ -206,34 +259,38 @@
       <div id="outputControls" class="no-print bg-white border border-slate-200 rounded-t-xl px-4 py-3 flex flex-wrap items-center justify-between gap-2">
         <div class="flex flex-wrap gap-1.5">
           <button onclick="switchTab('stage1')" id="tab-stage1"
-            class="tab-btn px-3 py-1.5 text-xs font-semibold rounded-md bg-[#1e3a5f] text-white">
+            class="tab-btn px-2.5 py-1.5 text-xs font-semibold rounded-md bg-[#1e3a5f] text-white">
             1. 사례개념화·계획서
           </button>
           <button onclick="switchTab('client')" id="tab-client" disabled
-            class="tab-btn px-3 py-1.5 text-xs font-semibold rounded-md bg-slate-100 text-slate-400 cursor-not-allowed">
-            2. 내담자용 활동지
+            class="tab-btn px-2.5 py-1.5 text-xs font-semibold rounded-md bg-slate-100 text-slate-400 cursor-not-allowed">
+            2. 활동지
           </button>
           <button onclick="switchTab('counselor')" id="tab-counselor" disabled
-            class="tab-btn px-3 py-1.5 text-xs font-semibold rounded-md bg-slate-100 text-slate-400 cursor-not-allowed">
-            3. 상담자용 가이드
+            class="tab-btn px-2.5 py-1.5 text-xs font-semibold rounded-md bg-slate-100 text-slate-400 cursor-not-allowed">
+            3. 가이드
           </button>
           <button onclick="switchTab('notes')" id="tab-notes" disabled
-            class="tab-btn px-3 py-1.5 text-xs font-semibold rounded-md bg-slate-100 text-slate-400 cursor-not-allowed">
+            class="tab-btn px-2.5 py-1.5 text-xs font-semibold rounded-md bg-slate-100 text-slate-400 cursor-not-allowed">
             4. 상담일지
           </button>
+          <button onclick="switchTab('assessment')" id="tab-assessment"
+            class="tab-btn px-2.5 py-1.5 text-xs font-semibold rounded-md bg-indigo-50 text-indigo-700 hover:bg-indigo-100 border border-indigo-200">
+            5. 심리검사 분석
+          </button>
         </div>
-        <div class="flex flex-wrap items-center gap-2">
+        <div class="flex flex-wrap items-center gap-1.5">
           <button onclick="window.print()" id="btnPrint" disabled
-            class="text-xs font-medium px-3 py-1.5 rounded-md border border-slate-300 bg-white text-slate-400 cursor-not-allowed hover:bg-slate-50">
-            인쇄 / PDF 저장
+            class="text-xs font-medium px-2.5 py-1.5 rounded-md border border-slate-300 bg-white text-slate-400 cursor-not-allowed hover:bg-slate-50">
+            인쇄 / PDF
           </button>
           <button onclick="downloadAsWord()" id="btnDownloadDoc" disabled
-            class="text-xs font-medium px-3 py-1.5 rounded-md border border-blue-600 text-blue-700 bg-blue-50 opacity-50 cursor-not-allowed hover:bg-blue-100">
-            워드(.doc) 다운로드
+            class="text-xs font-medium px-2.5 py-1.5 rounded-md border border-blue-600 text-blue-700 bg-blue-50 opacity-50 cursor-not-allowed hover:bg-blue-100">
+            워드(.doc)
           </button>
           <button onclick="downloadCurrentTab()" id="btnDownload" disabled
-            class="text-xs font-medium px-3 py-1.5 rounded-md border border-emerald-600 text-emerald-700 bg-emerald-50 opacity-50 cursor-not-allowed hover:bg-emerald-100">
-            HTML 다운로드
+            class="text-xs font-medium px-2.5 py-1.5 rounded-md border border-emerald-600 text-emerald-700 bg-emerald-50 opacity-50 cursor-not-allowed hover:bg-emerald-100">
+            HTML
           </button>
         </div>
       </div>
@@ -243,7 +300,7 @@
         <div id="placeholder" class="h-full flex flex-col items-center justify-center text-center text-slate-400 py-16">
           <div class="text-4xl mb-3">📋</div>
           <p class="text-sm font-medium text-slate-600">왼쪽에 비식별 내담자 정보를 입력한 뒤<br /><strong>[1단계: 사례개념화 및 상담계획서 생성]</strong>을 눌러 주세요.</p>
-          <p class="text-xs mt-2">상단에 본인의 Gemini API 키를 입력해야 AI가 작동합니다.</p>
+          <p class="text-xs mt-2">저장된 내담자가 있다면 왼쪽 위 <strong>내담자별 케이스 저장소</strong>에서 불러오거나 <strong>[백업 복원]</strong>을 누르세요.</p>
         </div>
 
         <div id="loading" class="hidden h-full flex flex-col items-center justify-center text-center py-16">
@@ -267,9 +324,7 @@
 
             <!-- 1) General Revision Feedback -->
             <div class="bg-slate-50 border border-slate-200 rounded-lg p-4 space-y-2.5">
-              <div class="flex items-center justify-between">
-                <h3 class="text-xs font-bold text-[#1e3a5f]">1단계 수정 요청 (마음에 들지 않는 부분 보완)</h3>
-              </div>
+              <h3 class="text-xs font-bold text-[#1e3a5f]">1단계 수정 요청 (보완할 부분 입력)</h3>
               <textarea id="revisionInput" rows="2"
                 placeholder="예: 회기를 6회기에서 10회기로 늘려줘 / CBT 대신 수용전념치료(ACT) 관점으로 다시 써줘 / 가족 갈등 요인을 더 강조해 줘"
                 class="w-full px-3 py-2 text-xs border border-slate-300 rounded-md bg-white focus:ring-2 focus:ring-[#1e3a5f] focus:outline-none"></textarea>
@@ -308,7 +363,7 @@
             <!-- Proceed to Stage 2 -->
             <div class="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <p class="text-xs text-slate-600">
-                계획서가 확정되었다면 2단계 버튼을 눌러 <strong>활동지·가이드</strong>를 생성하세요. (상담일지는 4번 탭에서 <strong>전회기 / 회기별</strong> 선택 가능)
+                계획서가 확정되었다면 2단계 버튼을 눌러 <strong>활동지·가이드</strong>를 생성하세요.
               </p>
               <button type="button" onclick="runStage2()" id="btnStage2"
                 class="bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold px-4 py-2.5 rounded-lg whitespace-nowrap transition shadow-sm">
@@ -332,15 +387,15 @@
         <div id="view-notes" class="hidden space-y-4">
           <div class="no-print bg-slate-50 border border-slate-200 rounded-lg p-4 space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <h3 class="text-sm font-bold text-[#1e3a5f]">상담일지 생성 방식 선택</h3>
+              <h3 class="text-sm font-bold text-[#1e3a5f]">상담일지 생성 방식 선택 (개별 생성 시 누적 저장)</h3>
               <div class="flex items-center gap-4 text-xs font-medium text-slate-700">
                 <label class="flex items-center gap-1.5 cursor-pointer">
                   <input type="radio" name="noteMode" value="all" checked onchange="toggleNoteMode()" class="text-[#1e3a5f]" />
-                  전체 회기 일괄 생성 (초기 계획 기준)
+                  전체 회기 일괄 생성
                 </label>
                 <label class="flex items-center gap-1.5 cursor-pointer">
                   <input type="radio" name="noteMode" value="single" onchange="toggleNoteMode()" class="text-[#1e3a5f]" />
-                  특정 회기만 개별 생성 (회기 메모 반영)
+                  특정 회기만 누적 추가 (메모 반영)
                 </label>
               </div>
             </div>
@@ -350,14 +405,18 @@
                 <label class="font-semibold text-slate-700">대상 회기:</label>
                 <input id="targetSessionNum" type="number" min="1" max="30" value="1"
                   class="w-16 px-2 py-1 border border-slate-300 rounded-md bg-white text-center" />
-                <span class="text-slate-600">회기</span>
+                <span class="text-slate-600">회기 (기존 같은 회기가 있으면 교체, 다른 회기는 누적 유지)</span>
               </div>
               <textarea id="sessionMemo" rows="2"
-                placeholder="실제 상담에서 다룬 내용이나 내담자 반응을 간단히 적어 주세요 (예: 지난 주 과제 수행함. 발표 전 불안 점수가 8→6으로 줄었다고 보고. 다음 회기엔 인지재구성 심화 예정)"
+                placeholder="실제 상담에서 다룬 내용이나 내담자 반응을 간단히 적어 주세요 (실명·주민번호 입력 금지)"
                 class="w-full px-3 py-2 text-xs border border-slate-300 rounded-md bg-white focus:ring-2 focus:ring-[#1e3a5f] focus:outline-none"></textarea>
             </div>
 
-            <div class="flex justify-end gap-2">
+            <div class="flex justify-between items-center pt-1">
+              <button type="button" onclick="clearAllNotes()"
+                class="text-xs font-medium text-red-600 hover:underline">
+                누적 상담일지 전체 비우기
+              </button>
               <button type="button" onclick="generateNotes()"
                 class="bg-[#1e3a5f] hover:bg-[#162d4a] text-white text-xs font-semibold px-4 py-2 rounded-md transition">
                 상담일지 생성하기
@@ -370,23 +429,358 @@
           </div>
         </div>
 
+        <!-- Psychological Assessment Analysis View -->
+        <div id="view-assessment" class="hidden space-y-4">
+          <div class="no-print bg-indigo-50/70 border border-indigo-200 rounded-lg p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-bold text-indigo-900">심리검사 결과 입력 및 AI 해석</h3>
+              <span class="text-[11px] text-indigo-700 font-medium">BDI-II · BAI · PHQ-9 · GAD-7 · MMPI-2 · TCI · SCT 등</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <div class="sm:col-span-2">
+                <label class="block text-xs font-semibold text-slate-700 mb-1">실시한 검사명</label>
+                <input id="testName" type="text" placeholder="예: BDI-II, BAI, GAD-7, TCI"
+                  class="w-full px-3 py-1.5 text-xs border border-indigo-200 rounded-md bg-white focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">실시 시점</label>
+                <input id="testDate" type="text" placeholder="예: 초기 / 4회기 / 2026-12"
+                  class="w-full px-3 py-1.5 text-xs border border-indigo-200 rounded-md bg-white focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">점수 및 주요 소견 입력</label>
+              <textarea id="testScores" rows="4"
+                placeholder="예: BDI-II 24점(중등도 우울), BAI 28점(심한 불안), GAD-7 15점(심한 불안). 수면 문항과 자기비난 문항 점수가 높고, 자살사고 문항은 0점."
+                class="w-full px-3 py-2 text-xs border border-indigo-200 rounded-md bg-white focus:ring-2 focus:ring-indigo-500 focus:outline-none"></textarea>
+            </div>
+
+            <div class="flex flex-wrap justify-end gap-2">
+              <button type="button" onclick="applyAssessmentToStage1()" id="btnApplyTest" disabled
+                class="px-3 py-2 text-xs font-semibold rounded-md border border-emerald-600 text-emerald-700 bg-emerald-50 opacity-50 cursor-not-allowed hover:bg-emerald-100 transition">
+                분석 결과를 1단계 사례개념화에 반영
+              </button>
+              <button type="button" onclick="analyzeAssessment()"
+                class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold px-4 py-2 rounded-md transition">
+                심리검사 결과 분석하기
+              </button>
+            </div>
+          </div>
+
+          <div id="content-assessment" class="text-sm leading-relaxed">
+            <p class="text-xs text-slate-400 text-center py-10">위 입력 칸에 심리검사 점수와 소견을 넣고 <strong>[심리검사 결과 분석하기]</strong>를 눌러 주세요.</p>
+          </div>
+        </div>
+
       </div>
     </section>
   </main>
 
   <script>
+    const STORAGE_KEY = 'counseling_supervisor_cases_v1';
     let currentTab = 'stage1';
+    let currentCaseId = null;
     let stage1RawText = '';
     let isEditingStage1 = false;
+    let sessionNotesMap = {}; // { "1": "<div>...</div>", "2": "<div>...</div>" }
 
+    /* ===== Privacy / PII Protection Guard ===== */
+    function detectPII(text) {
+      if (!text) return null;
+      const rrnRegex = /\b\d{6}[-\s]?\d{7}\b/;
+      const phoneRegex = /\b01[016789][-\s]?\d{3,4}[-\s]?\d{4}\b/;
+      const emailRegex = /[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/;
+
+      if (rrnRegex.test(text)) return '주민등록번호 형식(13자리 숫자)';
+      if (phoneRegex.test(text)) return '휴대전화번호 형식';
+      if (emailRegex.test(text)) return '이메일 주소';
+      return null;
+    }
+
+    function validateInitials(initials) {
+      const koreanNameRegex = /^[가-힣]{2,4}$/;
+      if (koreanNameRegex.test(initials.trim())) {
+        alert('🛡️ 보안 차단: 한글 실명(2~4자)으로 보이는 입력이 감지되었습니다.\n내담자 보호를 위해 영문 이니셜(A, B)이나 코드(Case01)로만 입력해 주세요.');
+        document.getElementById('initials').focus();
+        return false;
+      }
+      return true;
+    }
+
+    function checkFieldsForPII(fields) {
+      for (const [label, value] of fields) {
+        const hit = detectPII(value);
+        if (hit) {
+          alert(`🛡️ 개인정보 차단: [${label}] 항목에서 "${hit}"이(가) 감지되었습니다.\n해당 정보를 삭제하거나 비식별 처리한 뒤 다시 시도해 주세요.`);
+          return false;
+        }
+      }
+      return true;
+    }
+
+    /* ===== Session Notes Accumulation Renderer ===== */
+    function renderNotesFromMap() {
+      const container = document.getElementById('content-notes');
+      const keys = Object.keys(sessionNotesMap).map(Number).sort((a, b) => a - b);
+      if (keys.length === 0) {
+        container.innerHTML = '<p class="text-xs text-slate-400 text-center py-10">위에서 <strong>전체 회기</strong> 또는 <strong>특정 회기</strong>를 선택하고 [상담일지 생성하기]를 눌러 주세요.</p>';
+        return;
+      }
+      container.innerHTML = keys.map(num => `
+        <div class="page-break doc-card" data-session="${num}">
+          <div class="no-print flex items-center justify-between mb-2 pb-1.5 border-b border-slate-100">
+            <span class="text-xs font-bold text-[#1e3a5f]">📝 ${num}회기 상담일지</span>
+            <button type="button" onclick="deleteSingleNote(${num})" class="text-[11px] text-red-600 hover:underline">이 회기 삭제</button>
+          </div>
+          ${sessionNotesMap[String(num)]}
+        </div>
+      `).join('');
+    }
+
+    function deleteSingleNote(num) {
+      if (!confirm(`${num}회기 상담일지를 삭제할까요?`)) return;
+      delete sessionNotesMap[String(num)];
+      renderNotesFromMap();
+    }
+
+    function clearAllNotes() {
+      if (Object.keys(sessionNotesMap).length === 0) return;
+      if (!confirm('누적된 모든 회기 상담일지를 비울까요?')) return;
+      sessionNotesMap = {};
+      renderNotesFromMap();
+    }
+
+    /* ===== LocalStorage Case Management ===== */
+    function getAllCases() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+      } catch {
+        return {};
+      }
+    }
+
+    function refreshSavedCasesDropdown(selectedId = '') {
+      const cases = getAllCases();
+      const select = document.getElementById('savedCasesSelect');
+      const ids = Object.keys(cases).sort((a, b) => (cases[b].updatedAt || 0) - (cases[a].updatedAt || 0));
+      select.innerHTML = '<option value="">-- 저장된 내담자 선택 --</option>';
+      ids.forEach(id => {
+        const c = cases[id];
+        const opt = document.createElement('option');
+        opt.value = id;
+        const dateStr = c.updatedAt ? new Date(c.updatedAt).toLocaleDateString('ko-KR') : '';
+        opt.textContent = `[${c.initials || '?'}] ${c.demo || '내담자'} (${c.totalSessions || 6}회기 · ${dateStr})`;
+        if (id === selectedId) opt.selected = true;
+        select.appendChild(opt);
+      });
+    }
+
+    function saveCurrentCase() {
+      syncStage1Text();
+      const initials = document.getElementById('initials').value.trim();
+      if (!initials) {
+        alert('저장하려면 먼저 내담자의 영문 이니셜을 입력해 주세요.');
+        document.getElementById('initials').focus();
+        return;
+      }
+      if (!validateInitials(initials)) return;
+
+      const fieldsToCheck = [
+        ['이니셜', initials],
+        ['성별/연령대/직업', document.getElementById('demo').value],
+        ['주 호소문제', document.getElementById('chiefComplaint').value],
+        ['촉발 사건', document.getElementById('onset').value],
+        ['주요 증상', document.getElementById('symptoms').value],
+        ['강점/보호 요인', document.getElementById('strengths').value],
+        ['심리검사 점수/소견', document.getElementById('testScores').value]
+      ];
+      if (!checkFieldsForPII(fieldsToCheck)) return;
+
+      const cases = getAllCases();
+      const id = currentCaseId || `case_${Date.now()}`;
+      currentCaseId = id;
+
+      cases[id] = {
+        id,
+        initials,
+        demo: document.getElementById('demo').value.trim(),
+        chiefComplaint: document.getElementById('chiefComplaint').value.trim(),
+        onset: document.getElementById('onset').value.trim(),
+        symptoms: document.getElementById('symptoms').value.trim(),
+        riskLevel: document.getElementById('riskLevel').value,
+        totalSessions: document.getElementById('totalSessions').value,
+        theory: document.getElementById('theory').value,
+        strengths: document.getElementById('strengths').value.trim(),
+        allowHypothesis: document.getElementById('allowHypothesis').checked,
+        stage1Html: document.getElementById('content-stage1').innerHTML,
+        clientHtml: document.getElementById('content-client').innerHTML,
+        counselorHtml: document.getElementById('content-counselor').innerHTML,
+        notesHtml: document.getElementById('content-notes').innerHTML,
+        notesMap: sessionNotesMap,
+        testName: document.getElementById('testName').value.trim(),
+        testDate: document.getElementById('testDate').value.trim(),
+        testScores: document.getElementById('testScores').value.trim(),
+        assessmentHtml: document.getElementById('content-assessment').innerHTML,
+        updatedAt: Date.now()
+      };
+
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(cases));
+      refreshSavedCasesDropdown(id);
+      document.getElementById('currentCaseBadge').textContent = `저장됨: ${initials}`;
+      document.getElementById('currentCaseBadge').className = 'text-[11px] font-semibold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800';
+      alert(`[${initials}] 내담자 케이스가 저장되었습니다.`);
+    }
+
+    function loadSelectedCase() {
+      const id = document.getElementById('savedCasesSelect').value;
+      if (!id) {
+        alert('불러올 내담자를 선택해 주세요.');
+        return;
+      }
+      const cases = getAllCases();
+      const c = cases[id];
+      if (!c) return;
+
+      currentCaseId = id;
+      document.getElementById('initials').value = c.initials || '';
+      document.getElementById('demo').value = c.demo || '';
+      document.getElementById('chiefComplaint').value = c.chiefComplaint || '';
+      document.getElementById('onset').value = c.onset || '';
+      document.getElementById('symptoms').value = c.symptoms || '';
+      document.getElementById('riskLevel').value = c.riskLevel || '낮음 (없음)';
+      document.getElementById('totalSessions').value = c.totalSessions || 6;
+      document.getElementById('theory').value = c.theory || '자동 추천 (가장 적합한 이론 선택)';
+      document.getElementById('strengths').value = c.strengths || '';
+      document.getElementById('allowHypothesis').checked = c.allowHypothesis !== false;
+      document.getElementById('testName').value = c.testName || '';
+      document.getElementById('testDate').value = c.testDate || '';
+      document.getElementById('testScores').value = c.testScores || '';
+      checkRiskBanner();
+
+      stage1RawText = c.stage1Html || '';
+      document.getElementById('content-stage1').innerHTML = stage1RawText;
+      document.getElementById('content-client').innerHTML = c.clientHtml || '';
+      document.getElementById('content-counselor').innerHTML = c.counselorHtml || '';
+
+      sessionNotesMap = (c.notesMap && typeof c.notesMap === 'object') ? { ...c.notesMap } : {};
+      if (Object.keys(sessionNotesMap).length > 0) {
+        renderNotesFromMap();
+      } else {
+        document.getElementById('content-notes').innerHTML = c.notesHtml || '<p class="text-xs text-slate-400 text-center py-10">위에서 <strong>전체 회기</strong> 또는 <strong>특정 회기</strong>를 선택하고 [상담일지 생성하기]를 눌러 주세요.</p>';
+      }
+
+      document.getElementById('content-assessment').innerHTML = c.assessmentHtml || '<p class="text-xs text-slate-400 text-center py-10">위 입력 칸에 심리검사 점수와 소견을 넣고 <strong>[심리검사 결과 분석하기]</strong>를 눌러 주세요.</p>';
+
+      document.getElementById('placeholder').classList.add('hidden');
+      if (stage1RawText) {
+        enableActionButtons();
+        enableTab('notes');
+      }
+      if (c.clientHtml) enableTab('client');
+      if (c.counselorHtml) enableTab('counselor');
+      if (c.assessmentHtml && !c.assessmentHtml.includes('결과 분석하기')) {
+        enableApplyTestBtn();
+        enableActionButtons();
+      }
+
+      document.getElementById('currentCaseBadge').textContent = `불러옴: ${c.initials}`;
+      document.getElementById('currentCaseBadge').className = 'text-[11px] font-semibold px-2 py-0.5 rounded bg-blue-100 text-blue-800';
+      switchTab(stage1RawText ? 'stage1' : 'assessment');
+    }
+
+    function startNewCase() {
+      currentCaseId = null;
+      sessionNotesMap = {};
+      document.getElementById('caseForm').reset();
+      document.getElementById('totalSessions').value = 6;
+      document.getElementById('savedCasesSelect').value = '';
+      document.getElementById('testName').value = '';
+      document.getElementById('testDate').value = '';
+      document.getElementById('testScores').value = '';
+      stage1RawText = '';
+      document.getElementById('content-stage1').innerHTML = '';
+      document.getElementById('content-client').innerHTML = '';
+      document.getElementById('content-counselor').innerHTML = '';
+      renderNotesFromMap();
+      document.getElementById('content-assessment').innerHTML = '<p class="text-xs text-slate-400 text-center py-10">위 입력 칸에 심리검사 점수와 소견을 넣고 <strong>[심리검사 결과 분석하기]</strong>를 눌러 주세요.</p>';
+      document.getElementById('currentCaseBadge').textContent = '새 케이스';
+      document.getElementById('currentCaseBadge').className = 'text-[11px] font-medium px-2 py-0.5 rounded bg-slate-100 text-slate-600';
+      document.getElementById('placeholder').classList.remove('hidden');
+      ['stage1', 'client', 'counselor', 'notes', 'assessment'].forEach(t => {
+        document.getElementById(`view-${t}`).classList.add('hidden');
+      });
+      checkRiskBanner();
+    }
+
+    function deleteSelectedCase() {
+      const id = document.getElementById('savedCasesSelect').value;
+      if (!id) {
+        alert('삭제할 내담자를 선택해 주세요.');
+        return;
+      }
+      const cases = getAllCases();
+      const name = cases[id]?.initials || '선택한';
+      if (!confirm(`[${name}] 내담자의 저장된 데이터를 삭제할까요?`)) return;
+      delete cases[id];
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(cases));
+      if (currentCaseId === id) currentCaseId = null;
+      refreshSavedCasesDropdown();
+      alert('삭제되었습니다.');
+    }
+
+    /* ===== JSON Backup & Restore ===== */
+    function exportCasesJson() {
+      const cases = getAllCases();
+      if (Object.keys(cases).length === 0) {
+        alert('백업할 저장된 내담자 케이스가 없습니다. 먼저 [현재 저장]을 눌러 케이스를 저장해 주세요.');
+        return;
+      }
+      const today = new Date().toISOString().slice(0, 10);
+      const blob = new Blob([JSON.stringify(cases, null, 2)], { type: 'application/json;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `상담수퍼바이저_백업_${today}.json`;
+      a.click();
+      URL.revokeObjectURL(a.href);
+    }
+
+    function importCasesJson(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const imported = JSON.parse(e.target.result);
+          if (!imported || typeof imported !== 'object' || Array.isArray(imported)) {
+            throw new Error('올바른 백업 파일 형식이 아닙니다.');
+          }
+          const existing = getAllCases();
+          let addedCount = 0;
+          Object.keys(imported).forEach(id => {
+            if (imported[id] && typeof imported[id] === 'object') {
+              existing[id] = imported[id];
+              addedCount++;
+            }
+          });
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(existing));
+          refreshSavedCasesDropdown();
+          alert(`백업 복원 완료: 총 ${addedCount}건의 내담자 케이스를 불러왔습니다.`);
+        } catch (err) {
+          alert('복원 중 오류가 발생했습니다: ' + err.message);
+        } finally {
+          event.target.value = '';
+        }
+      };
+      reader.readAsText(file, 'utf-8');
+    }
+
+    /* ===== Core UI Helpers ===== */
     function checkRiskBanner() {
       const val = document.getElementById('riskLevel').value;
-      const banner = document.getElementById('riskBanner');
-      if (val.includes('중간') || val.includes('높음')) {
-        banner.classList.remove('hidden');
-      } else {
-        banner.classList.add('hidden');
-      }
+      document.getElementById('riskBanner').classList.toggle('hidden', !(val.includes('중간') || val.includes('높음')));
     }
 
     function fillSample() {
@@ -438,7 +832,7 @@
       document.getElementById('loading').classList.toggle('hidden', !isLoading);
       if (text) document.getElementById('loadingText').textContent = text;
       if (isLoading) {
-        ['stage1', 'client', 'counselor', 'notes'].forEach(t => {
+        ['stage1', 'client', 'counselor', 'notes', 'assessment'].forEach(t => {
           document.getElementById(`view-${t}`).classList.add('hidden');
         });
       }
@@ -457,21 +851,30 @@
       btnDownloadDoc.classList.remove('opacity-50', 'cursor-not-allowed');
     }
 
+    function enableApplyTestBtn() {
+      const btn = document.getElementById('btnApplyTest');
+      btn.disabled = false;
+      btn.classList.remove('opacity-50', 'cursor-not-allowed');
+    }
+
     function enableTab(tabId) {
       const btn = document.getElementById(`tab-${tabId}`);
       btn.disabled = false;
-      btn.className = 'tab-btn px-3 py-1.5 text-xs font-semibold rounded-md bg-slate-100 text-slate-700 hover:bg-slate-200';
+      btn.className = 'tab-btn px-2.5 py-1.5 text-xs font-semibold rounded-md bg-slate-100 text-slate-700 hover:bg-slate-200';
     }
 
     function switchTab(tab) {
       currentTab = tab;
-      ['stage1', 'client', 'counselor', 'notes'].forEach(t => {
+      document.getElementById('placeholder').classList.add('hidden');
+      ['stage1', 'client', 'counselor', 'notes', 'assessment'].forEach(t => {
         document.getElementById(`view-${t}`).classList.toggle('hidden', t !== tab);
         const btn = document.getElementById(`tab-${t}`);
         if (t === tab) {
-          btn.className = 'tab-btn px-3 py-1.5 text-xs font-semibold rounded-md bg-[#1e3a5f] text-white';
+          btn.className = 'tab-btn px-2.5 py-1.5 text-xs font-semibold rounded-md bg-[#1e3a5f] text-white';
+        } else if (t === 'assessment') {
+          btn.className = 'tab-btn px-2.5 py-1.5 text-xs font-semibold rounded-md bg-indigo-50 text-indigo-700 hover:bg-indigo-100 border border-indigo-200';
         } else if (!btn.disabled) {
-          btn.className = 'tab-btn px-3 py-1.5 text-xs font-semibold rounded-md bg-slate-100 text-slate-700 hover:bg-slate-200';
+          btn.className = 'tab-btn px-2.5 py-1.5 text-xs font-semibold rounded-md bg-slate-100 text-slate-700 hover:bg-slate-200';
         }
       });
     }
@@ -501,12 +904,16 @@
       }
     }
 
+    /* ===== Stage 1: Case Conceptualization ===== */
     document.getElementById('caseForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       if (!getApiKey()) return;
 
+      const initials = document.getElementById('initials').value.trim();
+      if (!validateInitials(initials)) return;
+
       const info = {
-        initials: document.getElementById('initials').value.trim(),
+        initials,
         demo: document.getElementById('demo').value.trim(),
         chiefComplaint: document.getElementById('chiefComplaint').value.trim(),
         onset: document.getElementById('onset').value.trim(),
@@ -518,9 +925,19 @@
         allowHypothesis: document.getElementById('allowHypothesis').checked
       };
 
+      const fieldsToCheck = [
+        ['이니셜', info.initials],
+        ['성별/연령대/직업', info.demo],
+        ['주 호소문제', info.chiefComplaint],
+        ['촉발 사건', info.onset],
+        ['주요 증상', info.symptoms],
+        ['강점/보호 요인', info.strengths]
+      ];
+      if (!checkFieldsForPII(fieldsToCheck)) return;
+
       const prompt = `
 당신은 15년 경력의 임상/상담심리 전문가이자 수퍼바이저입니다.
-아래 비식별 내담자 정보를 바탕으로 [1단계] 사례개념화 및 상담계획서를 깔끔한 HTML 조각(<body> 내부용, Tailwind 스타일 사용 가능, \`\`\`html 코드블록 없이 순수 HTML만)으로 작성해 주세요.
+아래 비식별 내담자 정보를 바탕으로 [1단계] 사례개념화 및 상담계획서를 깔끔한 HTML 조각(<body> 내부용, \`\`\`html 코드블록 없이 순수 HTML만)으로 작성해 주세요.
 
 [핵심 원칙]
 - 부족하거나 추론한 내용은 반드시 '[가설]'이라고 표시합니다.
@@ -566,6 +983,7 @@
         document.getElementById('revisionInput').focus();
         return;
       }
+      if (!checkFieldsForPII([['수정 요청', feedback]])) return;
 
       const prompt = `
 당신은 15년 경력의 임상/상담심리 전문가이자 수퍼바이저입니다.
@@ -606,6 +1024,7 @@ ${feedback}
         document.getElementById('pivotReason').focus();
         return;
       }
+      if (!checkFieldsForPII([['중간 방향성 변경 사유', reason]])) return;
 
       const prompt = `
 당신은 15년 경력의 임상/상담심리 전문가이자 수퍼바이저입니다.
@@ -638,6 +1057,7 @@ ${reason}
       }
     }
 
+    /* ===== Stage 2: Worksheets & Counselor Guides ===== */
     async function runStage2() {
       syncStage1Text();
       const initials = document.getElementById('initials').value.trim() || 'A';
@@ -698,6 +1118,7 @@ ${stage1RawText}
       }
     }
 
+    /* ===== Stage 4: Cumulative Counseling Progress Notes ===== */
     function toggleNoteMode() {
       const mode = document.querySelector('input[name="noteMode"]:checked').value;
       document.getElementById('singleNoteOptions').classList.toggle('hidden', mode !== 'single');
@@ -710,6 +1131,12 @@ ${stage1RawText}
       const mode = document.querySelector('input[name="noteMode"]:checked').value;
       const targetNum = parseInt(document.getElementById('targetSessionNum').value, 10) || 1;
       const memo = document.getElementById('sessionMemo').value.trim();
+
+      if (mode === 'single' && !checkFieldsForPII([['회기 메모', memo]])) return;
+
+      if (mode === 'all' && Object.keys(sessionNotesMap).length > 0) {
+        if (!confirm('기존에 누적된 회기별 상담일지가 있습니다. 전체 회기 초안으로 덮어쓸까요?')) return;
+      }
 
       const prompt = mode === 'all'
         ? `
@@ -725,7 +1152,7 @@ ${stage1RawText}
         : `
 당신은 15년 경력의 임상/상담심리 수퍼바이저입니다.
 아래 사례개념화·상담계획서와 상담자의 메모를 바탕으로 [${targetNum}회기 상담일지(진행기록지)] 1부를 순수 HTML 조각(\`\`\`html 없이)으로 작성해 주세요.
-<div class="doc-card"> 안에 .prose-table 형식으로 깔끔하게 작성하세요.
+표(.prose-table) 형식으로 깔끔하게 작성하세요. 바깥 <div class="doc-card"> 태그는 생략해도 됩니다.
 
 필수 항목: 내담자(${initials}) | ${targetNum}회기 / 날짜 / 회기 목표 / 상담 내용 요약 및 상담자 개입 / 내담자 반응·변화 및 평가 / 과제 및 다음 회기 계획 / 위험성 점검.
 
@@ -737,9 +1164,21 @@ ${memo || '(별도 메모 없음 - 계획서 기준으로 작성)'}
 `;
 
       try {
-        setLoading(true, mode === 'all' ? `전체(1~${totalSessions}회기) 상담일지를 생성하고 있습니다...` : `${targetNum}회기 맞춤형 상담일지를 생성하고 있습니다...`);
+        setLoading(true, mode === 'all' ? `전체(1~${totalSessions}회기) 상담일지를 생성하고 있습니다...` : `${targetNum}회기 상담일지를 생성해 누적하고 있습니다...`);
         const raw = await callGemini(prompt);
-        document.getElementById('content-notes').innerHTML = sanitizeHtml(raw);
+        const cleanHtml = sanitizeHtml(raw);
+
+        if (mode === 'all') {
+          sessionNotesMap = {};
+          document.getElementById('content-notes').innerHTML = cleanHtml;
+        } else {
+          sessionNotesMap[String(targetNum)] = cleanHtml;
+          renderNotesFromMap();
+          document.getElementById('sessionMemo').value = '';
+          document.getElementById('targetSessionNum').value = Math.min(targetNum + 1, totalSessions);
+        }
+
+        enableActionButtons();
         setLoading(false);
         switchTab('notes');
       } catch (err) {
@@ -749,6 +1188,94 @@ ${memo || '(별도 메모 없음 - 계획서 기준으로 작성)'}
       }
     }
 
+    /* ===== Stage 5: Psychological Assessment Analysis ===== */
+    async function analyzeAssessment() {
+      const testName = document.getElementById('testName').value.trim();
+      const testDate = document.getElementById('testDate').value.trim();
+      const testScores = document.getElementById('testScores').value.trim();
+      const initials = document.getElementById('initials').value.trim() || 'A';
+
+      if (!testName || !testScores) {
+        alert('검사명과 점수(소견)를 입력해 주세요.');
+        return;
+      }
+      if (!checkFieldsForPII([['검사명', testName], ['점수 및 주요 소견', testScores]])) return;
+
+      const prompt = `
+당신은 15년 경력의 임상심리전문가 및 상담 수퍼바이저입니다.
+아래 비식별 내담자(${initials})의 심리검사 결과를 임상적으로 객관적이고 균형 있게 분석해 순수 HTML 조각(\`\`\`html 없이)으로 작성해 주세요.
+
+[주의사항]
+- 의학적 최종 진단명을 단정하지 말고, 반드시 '수준 시사', '[가설]', '추가 탐색 필요' 등의 전문적 표현을 사용하세요.
+- 자살·자해·중증 위험 지표가 보이면 최우선으로 안전 확인 권고 박스를 띄우세요.
+
+[필수 포함 섹션]
+1. 심리검사 요약 표 (.prose-table: 검사명 / 점수·수준 / 주요 지표·특징)
+2. 영역별 임상 해석 (정서·인지·대인관계·대처자원)
+3. 강점 및 보호 요인
+4. 상담 목표 및 개입 전략 제안 (수퍼바이저 코멘트)
+5. 향후 추적 평가 시점 제안
+
+[검사 정보]
+- 검사명: ${testName}
+- 실시 시점: ${testDate || '미기재'}
+- 입력된 점수 및 소견: ${testScores}
+
+[참고: 현재 사례개념화 요약]
+${stage1RawText ? stage1RawText.slice(0, 1500) : '(아직 1단계 사례개념화 없음)'}
+`;
+
+      try {
+        setLoading(true, `${testName} 심리검사 결과를 분석하고 있습니다...`);
+        const raw = await callGemini(prompt);
+        document.getElementById('content-assessment').innerHTML = sanitizeHtml(raw);
+        enableApplyTestBtn();
+        enableActionButtons();
+        setLoading(false);
+        switchTab('assessment');
+      } catch (err) {
+        setLoading(false);
+        switchTab('assessment');
+        if (err.message !== 'NO_KEY') alert('심리검사 분석 중 오류가 발생했습니다: ' + err.message);
+      }
+    }
+
+    async function applyAssessmentToStage1() {
+      syncStage1Text();
+      if (!stage1RawText) {
+        alert('먼저 1단계 사례개념화 및 상담계획서를 생성해 주세요.');
+        return;
+      }
+      const assessmentHtml = document.getElementById('content-assessment').innerHTML;
+
+      const prompt = `
+당신은 15년 경력의 임상/상담심리 수퍼바이저입니다.
+아래 기존 [1단계 사례개념화 및 상담계획서]에 새로 분석된 [심리검사 결과]를 통합 반영하여 사례개념화와 회기별 로드맵(.prose-table)을 업데이트해 주세요.
+- 맨 위에 '[심리검사 결과 통합 반영됨]' 배지를 표시하세요.
+- 순수 HTML 조각(\`\`\`html 없이)으로 출력하세요.
+
+[기존 1단계 내용]
+${stage1RawText}
+
+[새로 추가된 심리검사 분석 결과]
+${assessmentHtml}
+`;
+
+      try {
+        setLoading(true, '심리검사 분석 결과를 1단계 사례개념화에 통합 반영하고 있습니다...');
+        const raw = await callGemini(prompt);
+        stage1RawText = sanitizeHtml(raw);
+        document.getElementById('content-stage1').innerHTML = stage1RawText;
+        setLoading(false);
+        switchTab('stage1');
+      } catch (err) {
+        setLoading(false);
+        switchTab('assessment');
+        if (err.message !== 'NO_KEY') alert('반영 중 오류가 발생했습니다: ' + err.message);
+      }
+    }
+
+    /* ===== Export Functions ===== */
     function downloadAsWord() {
       const initials = document.getElementById('initials').value.trim() || 'A';
       const content = document.getElementById(`content-${currentTab}`).innerHTML;
@@ -756,7 +1283,8 @@ ${memo || '(별도 메모 없음 - 계획서 기준으로 작성)'}
         stage1: `${initials}_1_사례개념화_상담계획서.doc`,
         client: `${initials}_2_내담자용_활동지_전체.doc`,
         counselor: `${initials}_3_상담자용_가이드_전체.doc`,
-        notes: `${initials}_4_상담일지.doc`
+        notes: `${initials}_4_상담일지.doc`,
+        assessment: `${initials}_5_심리검사_분석결과.doc`
       };
 
       const wordHtml = `
@@ -795,7 +1323,8 @@ ${memo || '(별도 메모 없음 - 계획서 기준으로 작성)'}
         stage1: `${initials}_1_사례개념화_상담계획서.html`,
         client: `${initials}_2_내담자용_활동지_전체.html`,
         counselor: `${initials}_3_상담자용_가이드_전체.html`,
-        notes: `${initials}_4_상담일지.html`
+        notes: `${initials}_4_상담일지.html`,
+        assessment: `${initials}_5_심리검사_분석결과.html`
       };
       const fullHtml = `<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><title>${names[currentTab]}</title><style>body{font-family:'Noto Sans KR',sans-serif;color:#1e293b;padding:20px;line-height:1.5;} .prose-table{width:100%;border-collapse:collapse;margin:10px 0;font-size:13px;} .prose-table th,.prose-table td{border:1px solid #cbd5e1;padding:6px 8px;text-align:left;vertical-align:top;} .prose-table th{background:#f1f5f9;} .doc-card{border:1px solid #e2e8f0;border-radius:8px;padding:18px;margin-bottom:16px;} @media print{@page{size:A4;margin:15mm;} .page-break{page-break-after:always;break-after:page;} .page-break:last-child{page-break-after:auto;}}</style></head><body>${content}</body></html>`;
       const blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
@@ -805,6 +1334,9 @@ ${memo || '(별도 메모 없음 - 계획서 기준으로 작성)'}
       a.click();
       URL.revokeObjectURL(a.href);
     }
+
+    // Initialize saved cases dropdown on page load
+    refreshSavedCasesDropdown();
   </script>
 </body>
 </html>
