@@ -63,6 +63,13 @@
       font-weight: 600;
       color: #334155;
     }
+    .editable-active {
+      outline: 2px dashed #10b981;
+      outline-offset: 6px;
+      border-radius: 0.5rem;
+      background-color: #f0fdf4;
+      padding: 0.75rem;
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -72,7 +79,7 @@
     <div class="max-w-7xl mx-auto px-4 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
       <div>
         <h1 class="text-xl font-bold tracking-tight">상담-수퍼바이저 AI</h1>
-        <p class="text-xs text-slate-200 mt-0.5">현직 상담자를 위한 비식별 사례개념화 · 상담계획서 · 회기별 A4 활동지/가이드 생성기</p>
+        <p class="text-xs text-slate-200 mt-0.5">현직 상담자를 위한 비식별 사례개념화 · 상담계획서 · 활동지/가이드 · 상담일지 생성기</p>
       </div>
       <div class="flex items-center gap-2">
         <input id="apiKeyInput" type="password" placeholder="Gemini API 키 입력"
@@ -210,11 +217,19 @@
             class="tab-btn px-3 py-1.5 text-xs font-semibold rounded-md bg-slate-100 text-slate-400 cursor-not-allowed">
             3. 상담자용 가이드
           </button>
+          <button onclick="switchTab('notes')" id="tab-notes" disabled
+            class="tab-btn px-3 py-1.5 text-xs font-semibold rounded-md bg-slate-100 text-slate-400 cursor-not-allowed">
+            4. 상담일지
+          </button>
         </div>
-        <div class="flex items-center gap-2">
+        <div class="flex flex-wrap items-center gap-2">
           <button onclick="window.print()" id="btnPrint" disabled
             class="text-xs font-medium px-3 py-1.5 rounded-md border border-slate-300 bg-white text-slate-400 cursor-not-allowed hover:bg-slate-50">
             인쇄 / PDF 저장
+          </button>
+          <button onclick="downloadAsWord()" id="btnDownloadDoc" disabled
+            class="text-xs font-medium px-3 py-1.5 rounded-md border border-blue-600 text-blue-700 bg-blue-50 opacity-50 cursor-not-allowed hover:bg-blue-100">
+            워드(.doc) 다운로드
           </button>
           <button onclick="downloadCurrentTab()" id="btnDownload" disabled
             class="text-xs font-medium px-3 py-1.5 rounded-md border border-emerald-600 text-emerald-700 bg-emerald-50 opacity-50 cursor-not-allowed hover:bg-emerald-100">
@@ -238,13 +253,68 @@
 
         <!-- Stage 1 View -->
         <div id="view-stage1" class="hidden space-y-4">
-          <div id="content-stage1" class="text-sm leading-relaxed space-y-3"></div>
-          <div class="no-print mt-6 pt-4 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <p class="text-xs text-slate-600">위 사례개념화와 상담계획서를 확인해 주세요. 괜찮다면 2단계 버튼을 눌러 전체 회기 활동지와 가이드를 생성합니다.</p>
-            <button type="button" onclick="runStage2()" id="btnStage2"
-              class="bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold px-4 py-2 rounded-lg whitespace-nowrap transition shadow-sm">
-              2단계: 활동지·가이드 전체 생성
+          <div class="no-print flex justify-end">
+            <button type="button" onclick="toggleDirectEdit()" id="btnToggleEdit"
+              class="text-xs font-medium px-3 py-1.5 rounded-md border border-slate-300 text-slate-700 bg-slate-50 hover:bg-slate-100 transition">
+              ✏️ 본문 직접 편집 켜기
             </button>
+          </div>
+
+          <div id="content-stage1" class="text-sm leading-relaxed space-y-3"></div>
+
+          <!-- Revision & Mid-Course Pivot Controls -->
+          <div class="no-print mt-6 pt-5 border-t border-slate-200 space-y-4">
+
+            <!-- 1) General Revision Feedback -->
+            <div class="bg-slate-50 border border-slate-200 rounded-lg p-4 space-y-2.5">
+              <div class="flex items-center justify-between">
+                <h3 class="text-xs font-bold text-[#1e3a5f]">1단계 수정 요청 (마음에 들지 않는 부분 보완)</h3>
+              </div>
+              <textarea id="revisionInput" rows="2"
+                placeholder="예: 회기를 6회기에서 10회기로 늘려줘 / CBT 대신 수용전념치료(ACT) 관점으로 다시 써줘 / 가족 갈등 요인을 더 강조해 줘"
+                class="w-full px-3 py-2 text-xs border border-slate-300 rounded-md bg-white focus:ring-2 focus:ring-[#1e3a5f] focus:outline-none"></textarea>
+              <div class="flex justify-end">
+                <button type="button" onclick="reviseStage1()"
+                  class="bg-[#1e3a5f] hover:bg-[#162d4a] text-white text-xs font-semibold px-4 py-2 rounded-md transition">
+                  수정 요청 반영해 재생성
+                </button>
+              </div>
+            </div>
+
+            <!-- 2) Mid-Course Direction Pivot -->
+            <details class="bg-amber-50/60 border border-amber-200 rounded-lg p-4">
+              <summary class="text-xs font-bold text-amber-900 cursor-pointer select-none">
+                🔄 상담 중간 방향성 변경 (재개념화 및 남은 회기 재설계)
+              </summary>
+              <div class="mt-3 space-y-2.5">
+                <div class="flex items-center gap-2 text-xs text-slate-700">
+                  <label class="font-semibold whitespace-nowrap">현재까지 진행된 회기:</label>
+                  <input id="completedSessions" type="number" min="1" max="29" value="2"
+                    class="w-16 px-2 py-1 border border-slate-300 rounded-md bg-white text-center" />
+                  <span>회기 완료 (이후 회기부터 새 방향성 적용)</span>
+                </div>
+                <textarea id="pivotReason" rows="2"
+                  placeholder="예: 3회기부터 발표 불안보다 원가족 갈등이 핵심 이슈로 드러남. 향후 회기를 대인관계·감정조절 중심으로 전환하고 싶음."
+                  class="w-full px-3 py-2 text-xs border border-amber-300 rounded-md bg-white focus:ring-2 focus:ring-amber-500 focus:outline-none"></textarea>
+                <div class="flex justify-end">
+                  <button type="button" onclick="pivotStage1()"
+                    class="bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold px-4 py-2 rounded-md transition">
+                    방향성 변경 반영해 계획서 재구성
+                  </button>
+                </div>
+              </div>
+            </details>
+
+            <!-- Proceed to Stage 2 -->
+            <div class="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <p class="text-xs text-slate-600">
+                계획서가 확정되었다면 2단계 버튼을 눌러 <strong>활동지·가이드</strong>를 생성하세요. (상담일지는 4번 탭에서 <strong>전회기 / 회기별</strong> 선택 가능)
+              </p>
+              <button type="button" onclick="runStage2()" id="btnStage2"
+                class="bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold px-4 py-2.5 rounded-lg whitespace-nowrap transition shadow-sm">
+                2단계: 활동지·가이드 생성
+              </button>
+            </div>
           </div>
         </div>
 
@@ -257,6 +327,49 @@
         <div id="view-counselor" class="hidden">
           <div id="content-counselor" class="text-sm leading-relaxed"></div>
         </div>
+
+        <!-- Counseling Progress Notes View -->
+        <div id="view-notes" class="hidden space-y-4">
+          <div class="no-print bg-slate-50 border border-slate-200 rounded-lg p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-sm font-bold text-[#1e3a5f]">상담일지 생성 방식 선택</h3>
+              <div class="flex items-center gap-4 text-xs font-medium text-slate-700">
+                <label class="flex items-center gap-1.5 cursor-pointer">
+                  <input type="radio" name="noteMode" value="all" checked onchange="toggleNoteMode()" class="text-[#1e3a5f]" />
+                  전체 회기 일괄 생성 (초기 계획 기준)
+                </label>
+                <label class="flex items-center gap-1.5 cursor-pointer">
+                  <input type="radio" name="noteMode" value="single" onchange="toggleNoteMode()" class="text-[#1e3a5f]" />
+                  특정 회기만 개별 생성 (회기 메모 반영)
+                </label>
+              </div>
+            </div>
+
+            <div id="singleNoteOptions" class="hidden space-y-2 pt-2 border-t border-slate-200">
+              <div class="flex items-center gap-2 text-xs">
+                <label class="font-semibold text-slate-700">대상 회기:</label>
+                <input id="targetSessionNum" type="number" min="1" max="30" value="1"
+                  class="w-16 px-2 py-1 border border-slate-300 rounded-md bg-white text-center" />
+                <span class="text-slate-600">회기</span>
+              </div>
+              <textarea id="sessionMemo" rows="2"
+                placeholder="실제 상담에서 다룬 내용이나 내담자 반응을 간단히 적어 주세요 (예: 지난 주 과제 수행함. 발표 전 불안 점수가 8→6으로 줄었다고 보고. 다음 회기엔 인지재구성 심화 예정)"
+                class="w-full px-3 py-2 text-xs border border-slate-300 rounded-md bg-white focus:ring-2 focus:ring-[#1e3a5f] focus:outline-none"></textarea>
+            </div>
+
+            <div class="flex justify-end gap-2">
+              <button type="button" onclick="generateNotes()"
+                class="bg-[#1e3a5f] hover:bg-[#162d4a] text-white text-xs font-semibold px-4 py-2 rounded-md transition">
+                상담일지 생성하기
+              </button>
+            </div>
+          </div>
+
+          <div id="content-notes" class="text-sm leading-relaxed">
+            <p class="text-xs text-slate-400 text-center py-10">위에서 <strong>전체 회기</strong> 또는 <strong>특정 회기</strong>를 선택하고 [상담일지 생성하기]를 눌러 주세요.</p>
+          </div>
+        </div>
+
       </div>
     </section>
   </main>
@@ -264,6 +377,7 @@
   <script>
     let currentTab = 'stage1';
     let stage1RawText = '';
+    let isEditingStage1 = false;
 
     function checkRiskBanner() {
       const val = document.getElementById('riskLevel').value;
@@ -324,25 +438,34 @@
       document.getElementById('loading').classList.toggle('hidden', !isLoading);
       if (text) document.getElementById('loadingText').textContent = text;
       if (isLoading) {
-        document.getElementById('view-stage1').classList.add('hidden');
-        document.getElementById('view-client').classList.add('hidden');
-        document.getElementById('view-counselor').classList.add('hidden');
+        ['stage1', 'client', 'counselor', 'notes'].forEach(t => {
+          document.getElementById(`view-${t}`).classList.add('hidden');
+        });
       }
     }
 
     function enableActionButtons() {
       const btnPrint = document.getElementById('btnPrint');
       const btnDownload = document.getElementById('btnDownload');
+      const btnDownloadDoc = document.getElementById('btnDownloadDoc');
       btnPrint.disabled = false;
       btnPrint.classList.remove('text-slate-400', 'cursor-not-allowed');
       btnPrint.classList.add('text-slate-700');
       btnDownload.disabled = false;
       btnDownload.classList.remove('opacity-50', 'cursor-not-allowed');
+      btnDownloadDoc.disabled = false;
+      btnDownloadDoc.classList.remove('opacity-50', 'cursor-not-allowed');
+    }
+
+    function enableTab(tabId) {
+      const btn = document.getElementById(`tab-${tabId}`);
+      btn.disabled = false;
+      btn.className = 'tab-btn px-3 py-1.5 text-xs font-semibold rounded-md bg-slate-100 text-slate-700 hover:bg-slate-200';
     }
 
     function switchTab(tab) {
       currentTab = tab;
-      ['stage1', 'client', 'counselor'].forEach(t => {
+      ['stage1', 'client', 'counselor', 'notes'].forEach(t => {
         document.getElementById(`view-${t}`).classList.toggle('hidden', t !== tab);
         const btn = document.getElementById(`tab-${t}`);
         if (t === tab) {
@@ -355,6 +478,27 @@
 
     function sanitizeHtml(raw) {
       return raw.replace(/```html/gi, '').replace(/```/g, '').trim();
+    }
+
+    function syncStage1Text() {
+      stage1RawText = document.getElementById('content-stage1').innerHTML;
+    }
+
+    function toggleDirectEdit() {
+      const el = document.getElementById('content-stage1');
+      const btn = document.getElementById('btnToggleEdit');
+      isEditingStage1 = !isEditingStage1;
+      el.contentEditable = isEditingStage1 ? 'true' : 'false';
+      el.classList.toggle('editable-active', isEditingStage1);
+      if (isEditingStage1) {
+        btn.textContent = '💾 직접 편집 완료';
+        btn.className = 'text-xs font-semibold px-3 py-1.5 rounded-md border border-emerald-600 text-emerald-700 bg-emerald-50 hover:bg-emerald-100 transition';
+        el.focus();
+      } else {
+        syncStage1Text();
+        btn.textContent = '✏️ 본문 직접 편집 켜기';
+        btn.className = 'text-xs font-medium px-3 py-1.5 rounded-md border border-slate-300 text-slate-700 bg-slate-50 hover:bg-slate-100 transition';
+      }
     }
 
     document.getElementById('caseForm').addEventListener('submit', async (e) => {
@@ -404,6 +548,7 @@
         stage1RawText = sanitizeHtml(raw);
         document.getElementById('content-stage1').innerHTML = stage1RawText;
         setLoading(false);
+        enableTab('notes');
         switchTab('stage1');
         enableActionButtons();
       } catch (err) {
@@ -413,7 +558,88 @@
       }
     });
 
+    async function reviseStage1() {
+      syncStage1Text();
+      const feedback = document.getElementById('revisionInput').value.trim();
+      if (!feedback) {
+        alert('수정 요청 내용을 먼저 입력해 주세요.');
+        document.getElementById('revisionInput').focus();
+        return;
+      }
+
+      const prompt = `
+당신은 15년 경력의 임상/상담심리 전문가이자 수퍼바이저입니다.
+아래 기존 [1단계 사례개념화 및 상담계획서]를 검토하고, 상담자의 수정 요청 사항을 정확히 반영하여 수정본을 순수 HTML 조각(\`\`\`html 없이)으로 다시 작성해 주세요.
+- 수정 요청으로 총 회기 수가 변경되면 로드맵 표도 그에 맞춰 조정하세요.
+- 기존 형식(.prose-table 등)과 [가설] 표기 원칙을 유지하세요.
+
+[기존 1단계 내용]
+${stage1RawText}
+
+[상담자의 수정 요청]
+${feedback}
+`;
+
+      try {
+        setLoading(true, '수정 요청을 반영해 사례개념화 및 상담계획서를 다시 작성하고 있습니다...');
+        const raw = await callGemini(prompt);
+        stage1RawText = sanitizeHtml(raw);
+        document.getElementById('content-stage1').innerHTML = stage1RawText;
+        document.getElementById('revisionInput').value = '';
+        setLoading(false);
+        switchTab('stage1');
+      } catch (err) {
+        setLoading(false);
+        switchTab('stage1');
+        if (err.message !== 'NO_KEY') alert('수정 중 오류가 발생했습니다: ' + err.message);
+      }
+    }
+
+    async function pivotStage1() {
+      syncStage1Text();
+      const completed = parseInt(document.getElementById('completedSessions').value, 10) || 1;
+      const reason = document.getElementById('pivotReason').value.trim();
+      const total = parseInt(document.getElementById('totalSessions').value, 10) || 6;
+
+      if (!reason) {
+        alert('중간 방향성 변경 사유와 새 방향성을 입력해 주세요.');
+        document.getElementById('pivotReason').focus();
+        return;
+      }
+
+      const prompt = `
+당신은 15년 경력의 임상/상담심리 전문가이자 수퍼바이저입니다.
+상담 진행 도중 중간 방향성 변경(재개념화)이 필요해졌습니다.
+아래 기존 사례개념화 및 상담계획서를 바탕으로:
+1. 1~${completed}회기까지의 기존 진행 맥락은 '[기존 진행 유지]'로 요약 보존하고,
+2. 맨 위에 '[중간 방향성 변경 반영: ${completed + 1}회기부터 새 계획 적용]' 배지를 표시한 뒤,
+3. 남은 ${completed + 1}~${total}회기의 사례개념화 보완, 상담 목표, 로드맵 표(.prose-table)를 새롭게 재구성해 주세요.
+(\`\`\`html 없이 순수 HTML 조각으로만 출력)
+
+[기존 1단계 내용]
+${stage1RawText}
+
+[중간 방향성 변경 사유 및 요청]
+${reason}
+`;
+
+      try {
+        setLoading(true, `${completed + 1}회기 이후 방향성 변경을 반영해 계획서를 재구성하고 있습니다...`);
+        const raw = await callGemini(prompt);
+        stage1RawText = sanitizeHtml(raw);
+        document.getElementById('content-stage1').innerHTML = stage1RawText;
+        document.getElementById('pivotReason').value = '';
+        setLoading(false);
+        switchTab('stage1');
+      } catch (err) {
+        setLoading(false);
+        switchTab('stage1');
+        if (err.message !== 'NO_KEY') alert('방향성 변경 중 오류가 발생했습니다: ' + err.message);
+      }
+    }
+
     async function runStage2() {
+      syncStage1Text();
       const initials = document.getElementById('initials').value.trim() || 'A';
       const totalSessions = parseInt(document.getElementById('totalSessions').value, 10) || 6;
 
@@ -459,11 +685,9 @@ ${stage1RawText}
         document.getElementById('content-client').innerHTML = sanitizeHtml(clientHtml);
         document.getElementById('content-counselor').innerHTML = sanitizeHtml(counselorHtml);
 
-        ['client', 'counselor'].forEach(t => {
-          const btn = document.getElementById(`tab-${t}`);
-          btn.disabled = false;
-          btn.className = 'tab-btn px-3 py-1.5 text-xs font-semibold rounded-md bg-slate-100 text-slate-700 hover:bg-slate-200';
-        });
+        enableTab('client');
+        enableTab('counselor');
+        enableTab('notes');
 
         setLoading(false);
         switchTab('client');
@@ -474,13 +698,104 @@ ${stage1RawText}
       }
     }
 
+    function toggleNoteMode() {
+      const mode = document.querySelector('input[name="noteMode"]:checked').value;
+      document.getElementById('singleNoteOptions').classList.toggle('hidden', mode !== 'single');
+    }
+
+    async function generateNotes() {
+      syncStage1Text();
+      const initials = document.getElementById('initials').value.trim() || 'A';
+      const totalSessions = parseInt(document.getElementById('totalSessions').value, 10) || 6;
+      const mode = document.querySelector('input[name="noteMode"]:checked').value;
+      const targetNum = parseInt(document.getElementById('targetSessionNum').value, 10) || 1;
+      const memo = document.getElementById('sessionMemo').value.trim();
+
+      const prompt = mode === 'all'
+        ? `
+당신은 15년 경력의 임상/상담심리 수퍼바이저입니다.
+아래 사례개념화·상담계획서를 바탕으로 1~${totalSessions}회기 [전체 상담일지(진행기록지)] 초안을 순수 HTML 조각(\`\`\`html 없이)으로 작성해 주세요.
+각 회기마다 <div class="page-break doc-card"> 로 감싸고, .prose-table 형식으로 작성하세요.
+
+필수 항목: 내담자(${initials}) | 회기 / 날짜 / 주 호소·회기 목표 / 실제 개입 요약(계획 기반 예시, 추후 수정 가능) / 내담자 반응 및 평가([가설]) / 부여 과제 및 다음 회기 계획 / 위험성 점검(자살·자해).
+
+[사례개념화 및 상담계획서]
+${stage1RawText}
+`
+        : `
+당신은 15년 경력의 임상/상담심리 수퍼바이저입니다.
+아래 사례개념화·상담계획서와 상담자의 메모를 바탕으로 [${targetNum}회기 상담일지(진행기록지)] 1부를 순수 HTML 조각(\`\`\`html 없이)으로 작성해 주세요.
+<div class="doc-card"> 안에 .prose-table 형식으로 깔끔하게 작성하세요.
+
+필수 항목: 내담자(${initials}) | ${targetNum}회기 / 날짜 / 회기 목표 / 상담 내용 요약 및 상담자 개입 / 내담자 반응·변화 및 평가 / 과제 및 다음 회기 계획 / 위험성 점검.
+
+[사례개념화 및 상담계획서]
+${stage1RawText}
+
+[${targetNum}회기 실제 진행 메모]
+${memo || '(별도 메모 없음 - 계획서 기준으로 작성)'}
+`;
+
+      try {
+        setLoading(true, mode === 'all' ? `전체(1~${totalSessions}회기) 상담일지를 생성하고 있습니다...` : `${targetNum}회기 맞춤형 상담일지를 생성하고 있습니다...`);
+        const raw = await callGemini(prompt);
+        document.getElementById('content-notes').innerHTML = sanitizeHtml(raw);
+        setLoading(false);
+        switchTab('notes');
+      } catch (err) {
+        setLoading(false);
+        switchTab('notes');
+        if (err.message !== 'NO_KEY') alert('상담일지 생성 중 오류가 발생했습니다: ' + err.message);
+      }
+    }
+
+    function downloadAsWord() {
+      const initials = document.getElementById('initials').value.trim() || 'A';
+      const content = document.getElementById(`content-${currentTab}`).innerHTML;
+      const names = {
+        stage1: `${initials}_1_사례개념화_상담계획서.doc`,
+        client: `${initials}_2_내담자용_활동지_전체.doc`,
+        counselor: `${initials}_3_상담자용_가이드_전체.doc`,
+        notes: `${initials}_4_상담일지.doc`
+      };
+
+      const wordHtml = `
+<html xmlns:o="urn:schemas-microsoft-com:office:office"
+      xmlns:w="urn:schemas-microsoft-com:office:word"
+      xmlns="http://www.w3.org/TR/REC-html40">
+<head>
+  <meta charset="utf-8">
+  <title>${names[currentTab]}</title>
+  <style>
+    @page { size: A4; margin: 18mm 15mm; }
+    body { font-family: 'Malgun Gothic', '맑은 고딕', sans-serif; color: #1e293b; font-size: 10pt; line-height: 1.5; }
+    h1, h2, h3, h4 { color: #1e3a5f; margin-top: 12pt; margin-bottom: 6pt; }
+    table, .prose-table { width: 100%; border-collapse: collapse; margin: 8pt 0; font-size: 9.5pt; }
+    th, td, .prose-table th, .prose-table td { border: 1pt solid #94a3b8; padding: 5pt 6pt; vertical-align: top; text-align: left; }
+    th, .prose-table th { background-color: #f1f5f9; font-weight: bold; }
+    .doc-card { margin-bottom: 14pt; }
+    .page-break { page-break-after: always; }
+  </style>
+</head>
+<body>${content}</body>
+</html>`;
+
+      const blob = new Blob(['\ufeff', wordHtml], { type: 'application/msword;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = names[currentTab];
+      a.click();
+      URL.revokeObjectURL(a.href);
+    }
+
     function downloadCurrentTab() {
       const initials = document.getElementById('initials').value.trim() || 'A';
       const content = document.getElementById(`content-${currentTab}`).innerHTML;
       const names = {
         stage1: `${initials}_1_사례개념화_상담계획서.html`,
         client: `${initials}_2_내담자용_활동지_전체.html`,
-        counselor: `${initials}_3_상담자용_가이드_전체.html`
+        counselor: `${initials}_3_상담자용_가이드_전체.html`,
+        notes: `${initials}_4_상담일지.html`
       };
       const fullHtml = `<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><title>${names[currentTab]}</title><style>body{font-family:'Noto Sans KR',sans-serif;color:#1e293b;padding:20px;line-height:1.5;} .prose-table{width:100%;border-collapse:collapse;margin:10px 0;font-size:13px;} .prose-table th,.prose-table td{border:1px solid #cbd5e1;padding:6px 8px;text-align:left;vertical-align:top;} .prose-table th{background:#f1f5f9;} .doc-card{border:1px solid #e2e8f0;border-radius:8px;padding:18px;margin-bottom:16px;} @media print{@page{size:A4;margin:15mm;} .page-break{page-break-after:always;break-after:page;} .page-break:last-child{page-break-after:auto;}}</style></head><body>${content}</body></html>`;
       const blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
