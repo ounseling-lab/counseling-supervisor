@@ -69,7 +69,6 @@
       font-weight: 700;
       flex-shrink: 0;
     }
-    /* 사례개념화 흐름도 (도형 다이어그램) */
     .cc-flow {
       display: grid;
       grid-template-columns: 1fr auto 1fr auto 1fr;
@@ -78,13 +77,8 @@
       margin-bottom: 0.85rem;
     }
     @media (max-width: 768px) {
-      .cc-flow {
-        grid-template-columns: 1fr;
-      }
-      .cc-arrow {
-        transform: rotate(90deg);
-        padding: 0.15rem 0;
-      }
+      .cc-flow { grid-template-columns: 1fr; }
+      .cc-arrow { transform: rotate(90deg); padding: 0.15rem 0; }
     }
     .cc-flow-box {
       border-radius: 0.625rem;
@@ -93,38 +87,14 @@
       border: 1px solid #cbd5e1;
       background: #f8fafc;
     }
-    .cc-flow-box.trigger {
-      background: #fffbeb;
-      border-color: #fcd34d;
-      border-top: 3px solid #f59e0b;
-    }
-    .cc-flow-box.core {
-      background: #fef2f2;
-      border-color: #fca5a5;
-      border-top: 3px solid #ef4444;
-    }
-    .cc-flow-box.maintain {
-      background: #f0f9ff;
-      border-color: #7dd3fc;
-      border-top: 3px solid #0284c7;
-    }
-    .cc-flow-label {
-      font-weight: 700;
-      font-size: 0.78rem;
-      margin-bottom: 0.35rem;
-      display: block;
-    }
+    .cc-flow-box.trigger { background: #fffbeb; border-color: #fcd34d; border-top: 3px solid #f59e0b; }
+    .cc-flow-box.core { background: #fef2f2; border-color: #fca5a5; border-top: 3px solid #ef4444; }
+    .cc-flow-box.maintain { background: #f0f9ff; border-color: #7dd3fc; border-top: 3px solid #0284c7; }
+    .cc-flow-label { font-weight: 700; font-size: 0.78rem; margin-bottom: 0.35rem; display: block; }
     .cc-flow-box.trigger .cc-flow-label { color: #b45309; }
     .cc-flow-box.core .cc-flow-label { color: #b91c1c; }
     .cc-flow-box.maintain .cc-flow-label { color: #0369a1; }
-    .cc-arrow {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.25rem;
-      font-weight: 700;
-      color: #64748b;
-    }
+    .cc-arrow { display: flex; align-items: center; justify-content: center; font-size: 1.25rem; font-weight: 700; color: #64748b; }
     .cc-strength-box {
       background: #ecfdf5;
       border: 1px solid #a7f3d0;
@@ -134,57 +104,15 @@
       font-size: 0.84rem;
       color: #064e3b;
     }
-    .cc-grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 0.75rem;
-    }
-    .cc-grid-2 {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 0.85rem;
-    }
-    @media (max-width: 768px) {
-      .cc-grid-3, .cc-grid-2 {
-        grid-template-columns: 1fr;
-      }
-    }
-    .cc-card {
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: 0.625rem;
-      padding: 0.85rem 1rem;
-      font-size: 0.83rem;
-    }
-    .cc-card-title {
-      font-weight: 700;
-      font-size: 0.8rem;
-      color: #334155;
-      margin-bottom: 0.4rem;
-    }
-    .cc-goal-short {
-      background: #eff6ff;
-      border: 1px solid #bfdbfe;
-      border-top: 3px solid #2563eb;
-      border-radius: 0.625rem;
-      padding: 0.9rem 1rem;
-      font-size: 0.84rem;
-    }
-    .cc-goal-long {
-      background: #f5f3ff;
-      border: 1px solid #ddd6fe;
-      border-top: 3px solid #7c3aed;
-      border-radius: 0.625rem;
-      padding: 0.9rem 1rem;
-      font-size: 0.84rem;
-    }
-    .cc-section ul {
-      margin: 0.25rem 0 0 1.15rem;
-      list-style-type: disc;
-    }
-    .cc-section li {
-      margin-bottom: 0.25rem;
-    }
+    .cc-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; }
+    .cc-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.85rem; }
+    @media (max-width: 768px) { .cc-grid-3, .cc-grid-2 { grid-template-columns: 1fr; } }
+    .cc-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 0.625rem; padding: 0.85rem 1rem; font-size: 0.83rem; }
+    .cc-card-title { font-weight: 700; font-size: 0.8rem; color: #334155; margin-bottom: 0.4rem; }
+    .cc-goal-short { background: #eff6ff; border: 1px solid #bfdbfe; border-top: 3px solid #2563eb; border-radius: 0.625rem; padding: 0.9rem 1rem; font-size: 0.84rem; }
+    .cc-goal-long { background: #f5f3ff; border: 1px solid #ddd6fe; border-top: 3px solid #7c3aed; border-radius: 0.625rem; padding: 0.9rem 1rem; font-size: 0.84rem; }
+    .cc-section ul { margin: 0.25rem 0 0 1.15rem; list-style-type: disc; }
+    .cc-section li { margin-bottom: 0.25rem; }
 
     /* ===== 4. 로드맵 아코디언 (클릭 시 열림, 인쇄 시 자동 펼침) ===== */
     details.roadmap-accordion {
@@ -209,96 +137,29 @@
       user-select: none;
       transition: background-color 0.15s ease;
     }
-    details.roadmap-accordion > summary:hover {
-      background: #e2e8f0;
-    }
-    details.roadmap-accordion > summary::-webkit-details-marker {
-      display: none;
-    }
-    details.roadmap-accordion > summary .accordion-icon {
-      transition: transform 0.2s ease;
-      font-size: 0.8rem;
-      color: #475569;
-      font-weight: 600;
-    }
-    details.roadmap-accordion[open] > summary .accordion-icon {
-      transform: rotate(180deg);
-    }
-    details.roadmap-accordion .accordion-body {
-      padding: 1rem 1.25rem;
-      border-top: 1px solid #cbd5e1;
-    }
+    details.roadmap-accordion > summary:hover { background: #e2e8f0; }
+    details.roadmap-accordion > summary::-webkit-details-marker { display: none; }
+    details.roadmap-accordion > summary .accordion-icon { transition: transform 0.2s ease; font-size: 0.8rem; color: #475569; font-weight: 600; }
+    details.roadmap-accordion[open] > summary .accordion-icon { transform: rotate(180deg); }
+    details.roadmap-accordion .accordion-body { padding: 1rem 1.25rem; border-top: 1px solid #cbd5e1; }
 
     @media print {
-      @page {
-        size: A4;
-        margin: 14mm;
-      }
-      body {
-        background: #fff !important;
-      }
-      .no-print {
-        display: none !important;
-      }
-      .print-area {
-        width: 100% !important;
-        margin: 0 !important;
-        padding: 0 !important;
-        box-shadow: none !important;
-        border: none !important;
-      }
-      /* 인쇄 시 접혀있는 로드맵도 항상 전체 내용이 보이도록 강제 표시 */
-      details.roadmap-accordion > .accordion-body {
-        display: block !important;
-      }
+      @page { size: A4; margin: 14mm; }
+      body { background: #fff !important; }
+      .no-print { display: none !important; }
+      .print-area { width: 100% !important; margin: 0 !important; padding: 0 !important; box-shadow: none !important; border: none !important; }
+      details.roadmap-accordion > .accordion-body { display: block !important; }
       details.roadmap-accordion > summary .accordion-icon,
-      details.roadmap-accordion > summary .accordion-hint {
-        display: none !important;
-      }
-      .cc-section, .cc-flow-box, .cc-card, .cc-goal-short, .cc-goal-long {
-        break-inside: avoid;
-        page-break-inside: avoid;
-      }
-      .page-break {
-        page-break-after: always;
-        break-after: page;
-      }
-      .page-break:last-child {
-        page-break-after: auto;
-        break-after: auto;
-      }
+      details.roadmap-accordion > summary .accordion-hint { display: none !important; }
+      .cc-section, .cc-flow-box, .cc-card, .cc-goal-short, .cc-goal-long { break-inside: avoid; page-break-inside: avoid; }
+      .page-break { page-break-after: always; break-after: page; }
+      .page-break:last-child { page-break-after: auto; break-after: auto; }
     }
-    .doc-card {
-      background: #fff;
-      border: 1px solid #e2e8f0;
-      border-radius: 0.75rem;
-      padding: 1.5rem;
-      margin-bottom: 1rem;
-    }
-    .prose-table, table {
-      width: 100%;
-      border-collapse: collapse;
-      margin: 0.75rem 0;
-      font-size: 0.85rem;
-    }
-    .prose-table th, .prose-table td, th, td {
-      border: 1px solid #cbd5e1;
-      padding: 0.5rem 0.625rem;
-      vertical-align: top;
-      text-align: left;
-    }
-    .prose-table th, th {
-      background-color: #f1f5f9;
-      font-weight: 600;
-      color: #334155;
-    }
-    .editable-active {
-      outline: 2px dashed #10b981;
-      outline-offset: 6px;
-      border-radius: 0.5rem;
-      background-color: #f0fdf4;
-      padding: 0.75rem;
-    }
+    .doc-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 0.75rem; padding: 1.5rem; margin-bottom: 1rem; }
+    .prose-table, table { width: 100%; border-collapse: collapse; margin: 0.75rem 0; font-size: 0.85rem; }
+    .prose-table th, .prose-table td, th, td { border: 1px solid #cbd5e1; padding: 0.5rem 0.625rem; vertical-align: top; text-align: left; }
+    .prose-table th, th { background-color: #f1f5f9; font-weight: 600; color: #334155; }
+    .editable-active { outline: 2px dashed #10b981; outline-offset: 6px; border-radius: 0.5rem; background-color: #f0fdf4; padding: 0.75rem; }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -308,7 +169,7 @@
     <div class="max-w-7xl mx-auto px-4 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
       <div>
         <h1 class="text-xl font-bold tracking-tight">상담-수퍼바이저 AI</h1>
-        <p class="text-xs text-slate-200 mt-0.5">시각화 사례개념화 흐름도 · 접기/펼치기 로드맵(인쇄 시 전체 출력) · 12회기 세트 병렬 생성</p>
+        <p class="text-xs text-slate-200 mt-0.5">시각화 사례개념화 · 로드맵 연동 활동지 자동 갱신 · 활동지 수정 의견 반영</p>
       </div>
       <div class="flex items-center gap-2">
         <input id="apiKeyInput" type="password" placeholder="Gemini API 키 입력"
@@ -324,7 +185,7 @@
   <!-- Main -->
   <main class="max-w-7xl w-full mx-auto px-4 py-6 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-6">
 
-    <!-- Left Sidebar: Saved Clients + Input Form -->
+    <!-- Left Sidebar -->
     <section class="no-print lg:col-span-4 space-y-4">
 
       <!-- Client Case Manager -->
@@ -373,7 +234,7 @@
         </div>
 
         <p class="text-[11px] text-slate-500 leading-tight">
-          ※ 데이터는 <strong>현재 PC 브라우저</strong>에만 보관되며 새로고침 시 자동 복원됩니다. <strong>[백업 저장]</strong> 시 저장 폴더를 직접 지정할 수 있습니다.
+          ※ 데이터는 <strong>현재 PC 브라우저</strong>에만 보관되며 새로고침 시 자동 복원됩니다.
         </p>
       </div>
 
@@ -488,7 +349,7 @@
     <!-- Right Output Panel -->
     <section class="lg:col-span-8 flex flex-col">
 
-      <!-- Safety Alert Banner -->
+      <!-- Safety Alert Banners -->
       <div id="riskBanner" class="hidden mb-4 bg-red-50 border-l-4 border-red-600 text-red-900 p-4 rounded-r-lg shadow-sm">
         <div class="font-bold text-sm">⚠️ 자살·자해 위기 신호 감지</div>
         <p class="text-xs mt-1 leading-relaxed">
@@ -595,14 +456,26 @@
           </div>
         </div>
 
-        <!-- Unified Session View (Worksheet + Counselor Guide in ONE room) -->
+        <!-- Unified Session View -->
         <div id="view-session" class="hidden space-y-4">
+          <!-- Outdated Roadmap Sync Banner -->
+          <div id="outdatedSyncBanner" class="hidden no-print bg-amber-50 border border-amber-300 rounded-lg p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+            <div class="text-xs text-amber-900">
+              <strong>⚠️ 사례개념화·로드맵이 변경되었습니다.</strong><br />
+              <span class="text-amber-800">노란색 표시된 회기는 변경 전 로드맵 기준으로 만들어진 활동지·가이드입니다. 새 로드맵에 맞게 다시 생성해 주세요.</span>
+            </div>
+            <button type="button" onclick="regenerateAllOutdatedSessions()"
+              class="px-3 py-1.5 text-xs font-semibold bg-amber-600 hover:bg-amber-700 text-white rounded-md whitespace-nowrap transition shadow-sm">
+              🔄 변경된 로드맵으로 전체 재생성
+            </button>
+          </div>
+
           <div class="no-print bg-emerald-50/70 border border-emerald-200 rounded-lg p-4 space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h3 class="text-sm font-bold text-emerald-900">🎯 회기별 내담자 활동지 · 상담자 가이드 (통합)</h3>
                 <p class="text-[11px] text-emerald-800 mt-0.5">
-                  회기 번호 버튼을 누르면 <strong>활동지 + 가이드 한 쌍</strong>이 생성됩니다. 아래 전환 버튼으로 원하는 쪽만 깔끔하게 볼 수 있습니다. <span class="text-emerald-700 font-semibold">✓</span>는 생성 완료된 회기입니다.
+                  회기 번호 버튼을 누르면 <strong>활동지 + 가이드 한 쌍</strong>이 생성됩니다. <span class="text-emerald-700 font-semibold">✓</span>는 최신 로드맵 기준 완료, <span class="text-amber-700 font-semibold">↻</span>는 이전 로드맵 버전입니다.
                 </p>
               </div>
               <span id="currentSessionBadge" class="text-xs font-bold px-2.5 py-1 rounded bg-white border border-emerald-300 text-emerald-800">회기 미선택</span>
@@ -632,9 +505,9 @@
             </div>
 
             <div class="pt-2 border-t border-emerald-200 space-y-1.5">
-              <label class="block text-[11px] font-semibold text-emerald-900">선택할 회기에 반영할 직전 회기 메모 (선택 입력)</label>
+              <label class="block text-[11px] font-semibold text-emerald-900">직전 회기 진행 메모 → 선택한(다음) 회기 활동지·가이드에 반영</label>
               <textarea id="prevSessionContextForWorksheet" rows="2"
-                placeholder="예: 지난 회기에서 발표 전 불안이 8→6으로 줄었고, 이번 회기엔 완벽주의 사고 다루기를 원함"
+                placeholder="예: 지난 회기에서 발표 전 불안이 8→6으로 줄었고, 다음 회기엔 완벽주의 사고 다루기를 원함 (새 회기 생성 시 반영됩니다)"
                 class="w-full px-3 py-1.5 text-xs border border-emerald-300 rounded-md bg-white focus:ring-2 focus:ring-emerald-500 focus:outline-none"></textarea>
             </div>
 
@@ -656,6 +529,28 @@
             </div>
             <div id="session-client-pane" class="hidden"></div>
             <div id="session-counselor-pane" class="hidden"></div>
+          </div>
+
+          <!-- Session Revision Box -->
+          <div id="sessionRevisionBox" class="hidden no-print mt-4 bg-slate-50 border border-slate-200 rounded-lg p-4 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-xs font-bold text-[#1e3a5f]">✏️ 현재 회기 활동지·가이드 수정 의견 반영</h3>
+              <span id="sessionRevisionTargetLabel" class="text-[11px] font-semibold text-emerald-700">대상: -</span>
+            </div>
+            <textarea id="sessionRevisionInput" rows="2"
+              placeholder="예: 내담자가 글쓰기를 부담스러워하니 체크리스트 위주로 바꿔 줘 / 발문 예시를 더 부드러운 말투로 수정해 줘"
+              class="w-full px-3 py-2 text-xs border border-slate-300 rounded-md bg-white focus:ring-2 focus:ring-emerald-500 focus:outline-none"></textarea>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <select id="sessionRevisionScope" class="px-2.5 py-1.5 text-xs border border-slate-300 rounded-md bg-white text-slate-700">
+                <option value="both">활동지 + 가이드 모두 반영</option>
+                <option value="client">내담자용 활동지만 수정</option>
+                <option value="counselor">상담자용 가이드만 수정</option>
+              </select>
+              <button type="button" onclick="reviseCurrentSession()"
+                class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold px-4 py-2 rounded-md transition shadow-sm">
+                수정 의견 반영해 재생성
+              </button>
+            </div>
           </div>
         </div>
 
@@ -760,6 +655,8 @@
     let currentTab = 'stage1';
     let currentCaseId = null;
     let stage1RawText = '';
+    let stage1Version = 1; // 사례개념화·로드맵 버전 추적
+    let sessionVersionsMap = {}; // 각 회기 활동지가 어떤 stage1Version에서 만들어졌는지 추적
     let isEditingStage1 = false;
     let sessionNotesMap = {};
 
@@ -768,7 +665,7 @@
     let selectedSession = null;
     let sessionSubView = 'client';
 
-    /* ===== Print helper: force-open details before printing ===== */
+    /* ===== Print helper ===== */
     function printWithAllExpanded() {
       const detailsList = document.querySelectorAll('details.roadmap-accordion');
       const prevStates = Array.from(detailsList).map(d => d.open);
@@ -813,6 +710,54 @@
       }
     }
 
+    /* ===== Sync / Outdated Detection ===== */
+    function getOutdatedSessionNums() {
+      const keys = new Set([...Object.keys(worksheetsMap), ...Object.keys(guidesMap)]);
+      return Array.from(keys)
+        .filter(k => (sessionVersionsMap[k] || 0) !== stage1Version)
+        .map(Number)
+        .sort((a, b) => a - b);
+    }
+
+    function updateOutdatedBanner() {
+      const banner = document.getElementById('outdatedSyncBanner');
+      if (!banner) return;
+      const outdated = getOutdatedSessionNums();
+      banner.classList.toggle('hidden', outdated.length === 0);
+    }
+
+    async function handleStage1Changed() {
+      stage1Version += 1;
+      renderSessionButtons();
+      updateOutdatedBanner();
+
+      const existingKeys = new Set([...Object.keys(worksheetsMap), ...Object.keys(guidesMap)]);
+      if (existingKeys.size > 0) {
+        const shouldRegen = confirm(
+          `사례개념화 또는 로드맵이 변경되었습니다.\n기존에 생성된 활동지·가이드(${existingKeys.size}개 회기)를 새 로드맵에 맞게 지금 바로 다시 생성할까요?\n\n(취소를 누르시면 [2. 회기별 활동지·가이드] 탭에서 노란색 배지로 표시되어 나중에 다시 생성할 수 있습니다.)`
+        );
+        if (shouldRegen) {
+          await regenerateAllOutdatedSessions();
+        }
+      }
+    }
+
+    async function regenerateAllOutdatedSessions() {
+      const outdated = getOutdatedSessionNums();
+      if (outdated.length === 0) return;
+      if (!getApiKey()) return;
+
+      for (let i = 0; i < outdated.length; i++) {
+        const sNum = outdated[i];
+        await generateSessionPair(sNum, true);
+      }
+      renderSessionButtons();
+      updateOutdatedBanner();
+      applySessionSubView();
+      switchTab('session');
+      alert(`총 ${outdated.length}개 회기의 활동지·가이드를 최신 로드맵 기준으로 다시 생성했습니다.`);
+    }
+
     /* ===== Unified Session Buttons & Sub-view Toggle ===== */
     function renderSessionButtons() {
       const total = Math.max(1, Math.min(30, parseInt(document.getElementById('totalSessions').value, 10) || 12));
@@ -820,16 +765,27 @@
       let html = '';
 
       for (let i = 1; i <= total; i++) {
-        const hasPair = Boolean(worksheetsMap[String(i)] || guidesMap[String(i)]);
+        const key = String(i);
+        const hasPair = Boolean(worksheetsMap[key] || guidesMap[key]);
+        const isOutdated = hasPair && (sessionVersionsMap[key] || 0) !== stage1Version;
         const isActive = selectedSession === i;
 
-        const cls = isActive
-          ? 'bg-emerald-600 text-white border-emerald-700'
-          : hasPair
-            ? 'bg-emerald-100 text-emerald-900 border-emerald-400 hover:bg-emerald-200'
-            : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-100';
+        let cls = 'bg-white text-slate-700 border-slate-300 hover:bg-slate-100';
+        let mark = '';
+        if (isActive) {
+          cls = isOutdated
+            ? 'bg-amber-600 text-white border-amber-700'
+            : 'bg-emerald-600 text-white border-emerald-700';
+          mark = isOutdated ? ' ↻' : (hasPair ? ' ✓' : '');
+        } else if (isOutdated) {
+          cls = 'bg-amber-100 text-amber-900 border-amber-400 hover:bg-amber-200';
+          mark = ' ↻';
+        } else if (hasPair) {
+          cls = 'bg-emerald-100 text-emerald-900 border-emerald-400 hover:bg-emerald-200';
+          mark = ' ✓';
+        }
 
-        html += `<button type="button" onclick="openSessionItem(${i})" class="px-2.5 py-1.5 text-xs font-semibold border rounded-md transition ${cls}">${i}회기${hasPair ? ' ✓' : ''}</button>`;
+        html += `<button type="button" onclick="openSessionItem(${i})" class="px-2.5 py-1.5 text-xs font-semibold border rounded-md transition ${cls}">${i}회기${mark}</button>`;
       }
       container.innerHTML = html;
     }
@@ -838,6 +794,8 @@
       const emptyMsg = document.getElementById('session-empty-msg');
       const clientPane = document.getElementById('session-client-pane');
       const counselorPane = document.getElementById('session-counselor-pane');
+      const revBox = document.getElementById('sessionRevisionBox');
+      const revLabel = document.getElementById('sessionRevisionTargetLabel');
 
       ['client', 'counselor', 'both'].forEach(mode => {
         const btn = document.getElementById(`subtab-${mode}`);
@@ -854,10 +812,14 @@
         emptyMsg.classList.remove('hidden');
         clientPane.classList.add('hidden');
         counselorPane.classList.add('hidden');
+        revBox.classList.add('hidden');
         return;
       }
 
       emptyMsg.classList.add('hidden');
+      revBox.classList.remove('hidden');
+      revLabel.textContent = `대상: ${selectedSession}회기`;
+
       const cHtml = worksheetsMap[String(selectedSession)] || '<p class="text-xs text-slate-400">아직 생성된 활동지가 없습니다.</p>';
       const gHtml = guidesMap[String(selectedSession)] || '<p class="text-xs text-slate-400">아직 생성된 상담자 가이드가 없습니다.</p>';
 
@@ -866,6 +828,7 @@
 
       clientPane.classList.toggle('hidden', sessionSubView === 'counselor');
       counselorPane.classList.toggle('hidden', sessionSubView === 'client');
+      updateOutdatedBanner();
     }
 
     function switchSessionSubView(mode) {
@@ -875,8 +838,17 @@
 
     async function openSessionItem(sessionNum) {
       selectedSession = sessionNum;
+      const key = String(sessionNum);
+      const isOutdated = Boolean(worksheetsMap[key] || guidesMap[key]) && (sessionVersionsMap[key] || 0) !== stage1Version;
+
       document.getElementById('currentSessionBadge').textContent = `${sessionNum}회기 선택됨`;
-      if (worksheetsMap[String(sessionNum)] && guidesMap[String(sessionNum)]) {
+
+      if (isOutdated) {
+        await generateSessionPair(sessionNum);
+        return;
+      }
+
+      if (worksheetsMap[key] && guidesMap[key]) {
         renderSessionButtons();
         applySessionSubView();
         return;
@@ -892,7 +864,7 @@
       await generateSessionPair(selectedSession);
     }
 
-    async function generateSessionPair(sessionNum) {
+    async function generateSessionPair(sessionNum, isBatch = false) {
       syncStage1Text();
       if (!stage1RawText) {
         alert('먼저 [1단계: 사례개념화 및 전체 회기 로드맵 생성]을 완료해 주세요.');
@@ -904,14 +876,16 @@
       const prevContext = (document.getElementById('prevSessionContextForWorksheet')?.value || '').trim();
       const initials = document.getElementById('initials').value.trim() || 'A';
 
-      if (!checkFieldsForPII([['직전 회기 참고 내용', prevContext]])) return;
+      if (!checkFieldsForPII([['직전 회기 진행 메모', prevContext]])) return;
 
       const clientPrompt = `
 당신은 15년 경력의 임상/상담심리 수퍼바이저입니다.
-아래 [사례개념화 및 전체 로드맵]과 [직전 회기 메모]를 반영하여 **[${sessionNum}회기 내담자용 활동지]** 1부를 순수 HTML 조각(\`\`\`html 없이)으로 작성해 주세요.
+아래 최신 [사례개념화 및 전체 로드맵]과 [직전 회기 진행 메모]를 반영하여 **[${sessionNum}회기 내담자용 활동지]** 1부를 순수 HTML 조각(\`\`\`html 없이)으로 작성해 주세요.
 A4 1장 분량으로 깔끔하고 컴팩트하게 작성하세요.
 
 [중요 규칙]
+- 반드시 최신 로드맵의 **${sessionNum}회기 주제·개입·과제**에 맞추어 작성하세요.
+- [직전 회기 진행 메모]가 있으면 그 흐름과 요구를 이번 ${sessionNum}회기 활동지에 자연스럽게 반영하세요.
 - 활동지 머리말의 이름 칸은 내담자가 손으로 직접 적을 수 있도록 반드시 **빈칸**("이름: ______________")으로 출력하세요.
 - 표는 모두 <table class="prose-table">로 작성하세요.
 
@@ -923,17 +897,21 @@ A4 1장 분량으로 깔끔하고 컴팩트하게 작성하세요.
 - 3. 이번 주 작은 실천 (체크박스 과제 2개)
 - 4. 돌아보기 (자유 기록 칸)
 
-[사례개념화 및 전체 로드맵 요약]
-${stage1RawText.slice(0, 6000)}
+[최신 사례개념화 및 전체 로드맵]
+${stage1RawText.slice(0, 6500)}
 
-[직전 회기 메모]
+[직전 회기 진행 메모 (다음 회기인 이번 활동지에 반영)]
 ${prevContext || '(별도 메모 없음 - 로드맵 기준으로 작성)'}
 `;
 
       const counselorPrompt = `
 당신은 15년 경력의 임상/상담심리 수퍼바이저입니다.
-아래 [사례개념화 및 전체 로드맵]과 [직전 회기 메모]를 반영하여 **[${sessionNum}회기 상담자용 가이드]** 1부를 순수 HTML 조각(\`\`\`html 없이)으로 작성해 주세요.
+아래 최신 [사례개념화 및 전체 로드맵]과 [직전 회기 진행 메모]를 반영하여 **[${sessionNum}회기 상담자용 가이드]** 1부를 순수 HTML 조각(\`\`\`html 없이)으로 작성해 주세요.
 표는 모두 <table class="prose-table">로 작성하세요.
+
+[중요 규칙]
+- 반드시 최신 로드맵의 **${sessionNum}회기 주제·개입·과제**에 맞추어 작성하세요.
+- [직전 회기 진행 메모]가 있으면 회기 도입 질문과 전개 방향에 반영하세요.
 
 필수 포함 항목:
 - 제목: [상담자 가이드] ${sessionNum}회기 : (로드맵의 ${sessionNum}회기 주제)
@@ -942,25 +920,86 @@ ${prevContext || '(별도 메모 없음 - 로드맵 기준으로 작성)'}
 - 2. 상담자 유의사항 (주의할 반응·저항 / 수퍼바이저 코멘트)
 - 3. 활동지 출처 및 이론적 근거 (특정 원전을 단정하기 어려우면 "[일반화된 임상 기법 기반 응용]"이라고 명시)
 
-[사례개념화 및 전체 로드맵 요약]
-${stage1RawText.slice(0, 6000)}
+[최신 사례개념화 및 전체 로드맵]
+${stage1RawText.slice(0, 6500)}
 
-[직전 회기 메모]
+[직전 회기 진행 메모 (다음 회기인 이번 가이드에 반영)]
 ${prevContext || '(별도 메모 없음 - 로드맵 기준으로 작성)'}
 `;
 
       try {
-        setLoading(true, `${sessionNum}회기 활동지와 상담자 가이드를 함께 생성하고 있습니다...`);
+        setLoading(true, `${sessionNum}회기 활동지와 상담자 가이드를 최신 로드맵 기준으로 생성하고 있습니다...`);
         const [clientRaw, counselorRaw] = await Promise.all([
           callGemini(clientPrompt),
           callGemini(counselorPrompt)
         ]);
 
-        worksheetsMap[String(sessionNum)] = sanitizeHtml(clientRaw);
-        guidesMap[String(sessionNum)] = sanitizeHtml(counselorRaw);
+        const key = String(sessionNum);
+        worksheetsMap[key] = sanitizeHtml(clientRaw);
+        guidesMap[key] = sanitizeHtml(counselorRaw);
+        sessionVersionsMap[key] = stage1Version;
         selectedSession = sessionNum;
 
         document.getElementById('currentSessionBadge').textContent = `${sessionNum}회기 선택됨`;
+        renderSessionButtons();
+        applySessionSubView();
+        if (!isBatch) {
+          setLoading(false);
+          switchTab('session');
+        }
+      } catch (err) {
+        setLoading(false);
+        switchTab('session');
+        if (err.message !== 'NO_KEY') alert(err.message);
+      }
+    }
+
+    /* ===== Revise Current Session Worksheet / Guide ===== */
+    async function reviseCurrentSession() {
+      if (!selectedSession) return alert('먼저 수정할 회기 번호 버튼을 선택해 주세요.');
+      const feedback = document.getElementById('sessionRevisionInput').value.trim();
+      if (!feedback) return alert('수정 의견을 입력해 주세요.');
+      if (!checkFieldsForPII([['활동지/가이드 수정 의견', feedback]])) return;
+      if (!getApiKey()) return;
+
+      const scope = document.getElementById('sessionRevisionScope').value; // 'both' | 'client' | 'counselor'
+      const key = String(selectedSession);
+
+      try {
+        setLoading(true, `${selectedSession}회기 수정 의견을 반영하고 있습니다...`);
+        const tasks = [];
+
+        if (scope === 'both' || scope === 'client') {
+          const clientRevPrompt = `
+아래 [${selectedSession}회기 내담자용 활동지]에 상담자의 **수정 의견**을 충실히 반영하여 순수 HTML 조각(\`\`\`html 없이)으로 다시 작성해 주세요.
+표는 모두 <table class="prose-table">로 작성하고, 이름 칸은 빈칸("이름: ______________")으로 유지하세요.
+
+[기존 활동지]
+${worksheetsMap[key] || ''}
+
+[상담자 수정 의견]
+${feedback}
+`;
+          tasks.push(callGemini(clientRevPrompt).then(r => { worksheetsMap[key] = sanitizeHtml(r); }));
+        }
+
+        if (scope === 'both' || scope === 'counselor') {
+          const counselorRevPrompt = `
+아래 [${selectedSession}회기 상담자용 가이드]에 상담자의 **수정 의견**을 충실히 반영하여 순수 HTML 조각(\`\`\`html 없이)으로 다시 작성해 주세요.
+표는 모두 <table class="prose-table">로 작성하세요.
+
+[기존 가이드]
+${guidesMap[key] || ''}
+
+[상담자 수정 의견]
+${feedback}
+`;
+          tasks.push(callGemini(counselorRevPrompt).then(r => { guidesMap[key] = sanitizeHtml(r); }));
+        }
+
+        await Promise.all(tasks);
+        sessionVersionsMap[key] = stage1Version;
+        document.getElementById('sessionRevisionInput').value = '';
         renderSessionButtons();
         applySessionSubView();
         setLoading(false);
@@ -995,11 +1034,7 @@ ${prevContext || '(별도 메모 없음 - 로드맵 기준으로 작성)'}
             ctx.drawImage(img, 0, 0, width, height);
 
             const dataUrl = canvas.toDataURL('image/jpeg', quality);
-            resolve({
-              mimeType: 'image/jpeg',
-              base64: dataUrl.split(',')[1],
-              previewUrl: dataUrl
-            });
+            resolve({ mimeType: 'image/jpeg', base64: dataUrl.split(',')[1], previewUrl: dataUrl });
           };
           img.src = e.target.result;
         };
@@ -1011,32 +1046,20 @@ ${prevContext || '(별도 메모 없음 - 로드맵 기준으로 작성)'}
     let testEntries = [];
 
     function createEmptyTestEntry() {
-      return {
-        id: 'test_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
-        name: '', date: '', notes: '', files: []
-      };
+      return { id: 'test_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6), name: '', date: '', notes: '', files: [] };
     }
 
-    function addTestEntry() {
-      testEntries.push(createEmptyTestEntry());
-      renderTestEntries();
-    }
-
+    function addTestEntry() { testEntries.push(createEmptyTestEntry()); renderTestEntries(); }
     function removeTestEntry(id) {
-      if (testEntries.length <= 1) {
-        alert('최소 1개의 검사 항목은 유지되어야 합니다.');
-        return;
-      }
+      if (testEntries.length <= 1) return alert('최소 1개의 검사 항목은 유지되어야 합니다.');
       testEntries = testEntries.filter(t => t.id !== id);
       renderTestEntries();
     }
-
     function resetTestEntries() {
       if (!confirm('입력한 모든 검사 항목과 첨부 파일을 초기화할까요?')) return;
       testEntries = [createEmptyTestEntry()];
       renderTestEntries();
     }
-
     function updateTestEntryField(id, field, value) {
       const entry = testEntries.find(t => t.id === id);
       if (entry) entry[field] = value;
@@ -1056,9 +1079,7 @@ ${prevContext || '(별도 메모 없음 - 로드맵 기준으로 작성)'}
             const compressed = await compressImageFile(file, 1200, 0.75);
             entry.files.push({
               name: (file.name || `캡처_${entry.files.length + 1}`).replace(/\.[^.]+$/, '') + '.jpg',
-              mimeType: compressed.mimeType,
-              base64: compressed.base64,
-              previewUrl: compressed.previewUrl
+              mimeType: compressed.mimeType, base64: compressed.base64, previewUrl: compressed.previewUrl
             });
           } else {
             const dataUrl = await new Promise((resolve, reject) => {
@@ -1067,12 +1088,7 @@ ${prevContext || '(별도 메모 없음 - 로드맵 기준으로 작성)'}
               r.onerror = () => reject(new Error('PDF 읽기 실패'));
               r.readAsDataURL(file);
             });
-            entry.files.push({
-              name: file.name || `문서_${entry.files.length + 1}.pdf`,
-              mimeType: file.type,
-              base64: dataUrl.split(',')[1],
-              previewUrl: null
-            });
+            entry.files.push({ name: file.name || `문서_${entry.files.length + 1}.pdf`, mimeType: file.type, base64: dataUrl.split(',')[1], previewUrl: null });
           }
           renderTestEntries();
         } catch (err) {
@@ -1098,38 +1114,32 @@ ${prevContext || '(별도 메모 없음 - 로드맵 기준으로 작성)'}
         <div class="bg-white border border-indigo-200 rounded-lg p-3 space-y-2.5 shadow-sm">
           <div class="flex items-center justify-between gap-2 pb-1.5 border-b border-slate-100">
             <span class="text-xs font-bold text-indigo-900">검사 #${idx + 1}</span>
-            ${testEntries.length > 1
-              ? `<button type="button" onclick="removeTestEntry('${entry.id}')" class="text-[11px] font-medium text-red-600 hover:underline">이 검사 삭제</button>`
-              : ''}
+            ${testEntries.length > 1 ? `<button type="button" onclick="removeTestEntry('${entry.id}')" class="text-[11px] font-medium text-red-600 hover:underline">이 검사 삭제</button>` : ''}
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
             <div class="sm:col-span-2">
               <label class="block text-[11px] font-semibold text-slate-600 mb-0.5">검사 이름</label>
-              <input type="text" value="${escapeAttr(entry.name)}"
-                oninput="updateTestEntryField('${entry.id}', 'name', this.value)"
+              <input type="text" value="${escapeAttr(entry.name)}" oninput="updateTestEntryField('${entry.id}', 'name', this.value)"
                 placeholder="예: MMPI-2, K-WAIS-IV, BDI-II, Rorschach, SCT"
                 class="w-full px-2.5 py-1.5 text-xs border border-slate-300 rounded-md focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
             </div>
             <div>
               <label class="block text-[11px] font-semibold text-slate-600 mb-0.5">실시 시점 (선택)</label>
-              <input type="text" value="${escapeAttr(entry.date)}"
-                oninput="updateTestEntryField('${entry.id}', 'date', this.value)"
+              <input type="text" value="${escapeAttr(entry.date)}" oninput="updateTestEntryField('${entry.id}', 'date', this.value)"
                 placeholder="예: 초기 / 4회기"
                 class="w-full px-2.5 py-1.5 text-xs border border-slate-300 rounded-md focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
             </div>
           </div>
           <div>
             <label class="block text-[11px] font-semibold text-slate-600 mb-0.5">점수 · 소견 직접 입력</label>
-            <textarea rows="2"
-              oninput="updateTestEntryField('${entry.id}', 'notes', this.value)"
+            <textarea rows="2" oninput="updateTestEntryField('${entry.id}', 'notes', this.value)"
               placeholder="예: T점수, 주요 지표, 수검 태도 관찰 메모 등"
               class="w-full px-2.5 py-1.5 text-xs border border-slate-300 rounded-md focus:ring-2 focus:ring-indigo-500 focus:outline-none">${escapeAttr(entry.notes)}</textarea>
           </div>
           <div class="flex flex-wrap items-center gap-2 pt-1">
             <label class="cursor-pointer inline-flex items-center gap-1 px-2.5 py-1.5 text-[11px] font-semibold bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 rounded-md transition">
               📎 이 검사 결과지 캡처 · PDF 올리기
-              <input type="file" accept="image/*,.pdf,application/pdf" multiple class="hidden"
-                onchange="handleEntryFiles('${entry.id}', this.files); this.value='';" />
+              <input type="file" accept="image/*,.pdf,application/pdf" multiple class="hidden" onchange="handleEntryFiles('${entry.id}', this.files); this.value='';" />
             </label>
             <span class="text-[11px] text-slate-400">첨부됨: ${entry.files.length}개</span>
           </div>
@@ -1151,10 +1161,7 @@ ${prevContext || '(별도 메모 없음 - 로드맵 기준으로 작성)'}
     /* ===== Form Draft Auto-Save ===== */
     function saveDraft() {
       const draft = { allowHypothesis: document.getElementById('allowHypothesis').checked };
-      DRAFT_FIELDS.forEach(id => {
-        const el = document.getElementById(id);
-        if (el) draft[id] = el.value;
-      });
+      DRAFT_FIELDS.forEach(id => { const el = document.getElementById(id); if (el) draft[id] = el.value; });
       localStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
     }
 
@@ -1163,23 +1170,14 @@ ${prevContext || '(별도 메모 없음 - 로드맵 기준으로 작성)'}
         const raw = localStorage.getItem(DRAFT_KEY);
         if (!raw) return false;
         const draft = JSON.parse(raw);
-        DRAFT_FIELDS.forEach(id => {
-          const el = document.getElementById(id);
-          if (el && draft[id] !== undefined) el.value = draft[id];
-        });
-        if (typeof draft.allowHypothesis === 'boolean') {
-          document.getElementById('allowHypothesis').checked = draft.allowHypothesis;
-        }
+        DRAFT_FIELDS.forEach(id => { const el = document.getElementById(id); if (el && draft[id] !== undefined) el.value = draft[id]; });
+        if (typeof draft.allowHypothesis === 'boolean') document.getElementById('allowHypothesis').checked = draft.allowHypothesis;
         checkRiskBanner();
         return true;
-      } catch {
-        return false;
-      }
+      } catch { return false; }
     }
 
-    function clearDraft() {
-      localStorage.removeItem(DRAFT_KEY);
-    }
+    function clearDraft() { localStorage.removeItem(DRAFT_KEY); }
 
     /* ===== Privacy Guard ===== */
     function detectPII(text) {
@@ -1244,11 +1242,7 @@ ${prevContext || '(별도 메모 없음 - 로드맵 기준으로 작성)'}
 
     /* ===== LocalStorage Case Management ===== */
     function getAllCases() {
-      try {
-        return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
-      } catch {
-        return {};
-      }
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch { return {}; }
     }
 
     function refreshSavedCasesDropdown(selectedId = '') {
@@ -1270,10 +1264,7 @@ ${prevContext || '(별도 메모 없음 - 로드맵 기준으로 작성)'}
     function saveCurrentCase() {
       syncStage1Text();
       const initials = document.getElementById('initials').value.trim();
-      if (!initials) {
-        alert('저장하려면 먼저 영문 이니셜을 입력해 주세요.');
-        return;
-      }
+      if (!initials) return alert('저장하려면 먼저 영문 이니셜을 입력해 주세요.');
       if (!validateInitials(initials)) return;
 
       const cases = getAllCases();
@@ -1283,8 +1274,7 @@ ${prevContext || '(별도 메모 없음 - 로드맵 기준으로 작성)'}
       clearDraft();
 
       cases[id] = {
-        id,
-        initials,
+        id, initials,
         demo: document.getElementById('demo').value.trim(),
         chiefComplaint: document.getElementById('chiefComplaint').value.trim(),
         onset: document.getElementById('onset').value.trim(),
@@ -1297,9 +1287,9 @@ ${prevContext || '(별도 메모 없음 - 로드맵 기준으로 작성)'}
         extraNotes: document.getElementById('extraNotes').value.trim(),
         allowHypothesis: document.getElementById('allowHypothesis').checked,
         stage1Html: document.getElementById('content-stage1').innerHTML,
-        worksheetsMap,
-        guidesMap,
-        notesMap: sessionNotesMap,
+        stage1Version,
+        sessionVersionsMap,
+        worksheetsMap, guidesMap, notesMap: sessionNotesMap,
         savedTestEntries: testEntries.map(t => ({ id: t.id, name: t.name, date: t.date, notes: t.notes, files: [] })),
         assessmentHtml: document.getElementById('content-assessment').innerHTML,
         updatedAt: Date.now()
@@ -1337,11 +1327,12 @@ ${prevContext || '(별도 메모 없음 - 로드맵 기준으로 작성)'}
       checkRiskBanner();
 
       testEntries = (Array.isArray(c.savedTestEntries) && c.savedTestEntries.length > 0)
-        ? c.savedTestEntries.map(t => ({ ...t, files: [] }))
-        : [createEmptyTestEntry()];
+        ? c.savedTestEntries.map(t => ({ ...t, files: [] })) : [createEmptyTestEntry()];
       renderTestEntries();
 
       stage1RawText = c.stage1Html || '';
+      stage1Version = c.stage1Version || 1;
+      sessionVersionsMap = (c.sessionVersionsMap && typeof c.sessionVersionsMap === 'object') ? { ...c.sessionVersionsMap } : {};
       document.getElementById('content-stage1').innerHTML = stage1RawText;
       worksheetsMap = (c.worksheetsMap && typeof c.worksheetsMap === 'object') ? { ...c.worksheetsMap } : {};
       guidesMap = (c.guidesMap && typeof c.guidesMap === 'object') ? { ...c.guidesMap } : {};
@@ -1369,13 +1360,11 @@ ${prevContext || '(별도 메모 없음 - 로드맵 기준으로 작성)'}
         ['stage1', 'session', 'notes', 'assessment'].forEach(t => {
           document.getElementById(`view-${t}`).classList.add('hidden');
           const btn = document.getElementById(`tab-${t}`);
-          if (t === 'stage1') {
-            btn.className = 'tab-btn px-2.5 py-1.5 text-xs font-semibold rounded-md bg-[#1e3a5f] text-white';
-          } else if (t === 'assessment') {
-            btn.className = 'tab-btn px-2.5 py-1.5 text-xs font-semibold rounded-md bg-indigo-50 text-indigo-700 hover:bg-indigo-100 border border-indigo-200';
-          } else {
-            btn.className = 'tab-btn px-2.5 py-1.5 text-xs font-semibold rounded-md bg-slate-100 text-slate-700 hover:bg-slate-200';
-          }
+          btn.className = t === 'stage1'
+            ? 'tab-btn px-2.5 py-1.5 text-xs font-semibold rounded-md bg-[#1e3a5f] text-white'
+            : t === 'assessment'
+              ? 'tab-btn px-2.5 py-1.5 text-xs font-semibold rounded-md bg-indigo-50 text-indigo-700 hover:bg-indigo-100 border border-indigo-200'
+              : 'tab-btn px-2.5 py-1.5 text-xs font-semibold rounded-md bg-slate-100 text-slate-700 hover:bg-slate-200';
         });
       }
     }
@@ -1384,10 +1373,8 @@ ${prevContext || '(별도 메모 없음 - 로드맵 기준으로 작성)'}
       currentCaseId = null;
       localStorage.removeItem(LAST_CASE_KEY);
       clearDraft();
-      sessionNotesMap = {};
-      worksheetsMap = {};
-      guidesMap = {};
-      selectedSession = null;
+      sessionNotesMap = {}; worksheetsMap = {}; guidesMap = {}; sessionVersionsMap = {};
+      stage1Version = 1; selectedSession = null;
       testEntries = [createEmptyTestEntry()];
       renderTestEntries();
       document.getElementById('caseForm').reset();
@@ -1402,9 +1389,7 @@ ${prevContext || '(별도 메모 없음 - 로드맵 기준으로 작성)'}
       document.getElementById('currentCaseBadge').textContent = '새 케이스';
       document.getElementById('currentCaseBadge').className = 'text-[11px] font-medium px-2 py-0.5 rounded bg-slate-100 text-slate-600';
       document.getElementById('placeholder').classList.remove('hidden');
-      ['stage1', 'session', 'notes', 'assessment'].forEach(t => {
-        document.getElementById(`view-${t}`).classList.add('hidden');
-      });
+      ['stage1', 'session', 'notes', 'assessment'].forEach(t => document.getElementById(`view-${t}`).classList.add('hidden'));
       checkRiskBanner();
     }
 
@@ -1415,44 +1400,28 @@ ${prevContext || '(별도 메모 없음 - 로드맵 기준으로 작성)'}
       if (!confirm(`[${cases[id]?.initials}] 내담자를 삭제할까요?`)) return;
       delete cases[id];
       localStorage.setItem(STORAGE_KEY, JSON.stringify(cases));
-      if (currentCaseId === id) {
-        currentCaseId = null;
-        localStorage.removeItem(LAST_CASE_KEY);
-      }
+      if (currentCaseId === id) { currentCaseId = null; localStorage.removeItem(LAST_CASE_KEY); }
       refreshSavedCasesDropdown();
       alert('삭제되었습니다.');
     }
 
-    /* ===== JSON Backup with Folder Picker ===== */
+    /* ===== JSON Backup ===== */
     async function exportCasesJson() {
       const cases = getAllCases();
-      if (Object.keys(cases).length === 0) {
-        alert('백업할 저장된 내담자 케이스가 없습니다. 먼저 [현재 저장]을 눌러 주세요.');
-        return;
-      }
+      if (Object.keys(cases).length === 0) return alert('백업할 저장된 내담자 케이스가 없습니다.');
       const fileName = `상담수퍼바이저_백업_${new Date().toISOString().slice(0, 10)}.json`;
       const jsonText = JSON.stringify(cases, null, 2);
 
       if (window.showSaveFilePicker) {
         try {
-          const handle = await window.showSaveFilePicker({
-            suggestedName: fileName,
-            types: [{
-              description: 'JSON 백업 파일',
-              accept: { 'application/json': ['.json'] }
-            }]
-          });
+          const handle = await window.showSaveFilePicker({ suggestedName: fileName, types: [{ description: 'JSON 백업 파일', accept: { 'application/json': ['.json'] } }] });
           const writable = await handle.createWritable();
           await writable.write(jsonText);
           await writable.close();
           alert('선택하신 폴더에 백업 파일이 저장되었습니다.');
           return;
-        } catch (err) {
-          if (err.name === 'AbortError') return;
-          console.warn('저장 위치 선택 창 실패, 일반 다운로드로 전환:', err);
-        }
+        } catch (err) { if (err.name === 'AbortError') return; }
       }
-
       const blob = new Blob([jsonText], { type: 'application/json;charset=utf-8' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
@@ -1470,20 +1439,12 @@ ${prevContext || '(별도 메모 없음 - 로드맵 기준으로 작성)'}
           const imported = JSON.parse(e.target.result);
           const existing = getAllCases();
           let count = 0;
-          Object.keys(imported).forEach(id => {
-            if (imported[id] && typeof imported[id] === 'object') {
-              existing[id] = imported[id];
-              count++;
-            }
-          });
+          Object.keys(imported).forEach(id => { if (imported[id] && typeof imported[id] === 'object') { existing[id] = imported[id]; count++; } });
           localStorage.setItem(STORAGE_KEY, JSON.stringify(existing));
           refreshSavedCasesDropdown();
           alert(`총 ${count}건의 케이스를 복원했습니다.`);
-        } catch (err) {
-          alert('복원 오류: ' + err.message);
-        } finally {
-          event.target.value = '';
-        }
+        } catch (err) { alert('복원 오류: ' + err.message); }
+        finally { event.target.value = ''; }
       };
       reader.readAsText(file, 'utf-8');
     }
@@ -1513,67 +1474,29 @@ ${prevContext || '(별도 메모 없음 - 로드맵 기준으로 작성)'}
 
     function getApiKey() {
       const key = document.getElementById('apiKeyInput').value.trim();
-      if (!key) {
-        alert('상단에 Gemini API 키를 먼저 입력해 주세요.');
-        document.getElementById('apiKeyInput').focus();
-        return null;
-      }
+      if (!key) { alert('상단에 Gemini API 키를 먼저 입력해 주세요.'); document.getElementById('apiKeyInput').focus(); return null; }
       return key;
     }
 
-    /* ===== 친절한 한글 에러 해석기 ===== */
+    /* ===== Friendly Error Handler ===== */
     function formatFriendlyError(status, rawMsg) {
       const msg = (rawMsg || '').toLowerCase();
-
       if (status === 404 || /not found|not supported/i.test(msg)) {
-        return `[원인] 현재 프로그램에 설정된 AI 모델을 구글 서버에서 찾을 수 없습니다. (모델 이름 변경 또는 지원 종료)\n\n` +
-               `[해결 방법]\n` +
-               `1) 잠시 후 다시 시도해 보시고, 그래도 같은 오류가 뜨면\n` +
-               `2) 아래 원본 오류 코드를 확인해 이 웹페이지 배포자(관리자)에게 "404 오류로 AI 모델 업데이트가 필요하다"고 알려 주세요.\n\n` +
-               `(원본 오류 코드: 404 / ${rawMsg})`;
+        return `[원인] 현재 프로그램에 설정된 AI 모델을 구글 서버에서 찾을 수 없습니다.\n\n[해결 방법]\n1) 잠시 후 다시 시도해 보시고, 같은 오류가 뜨면\n2) 아래 원본 오류 코드를 배포자(관리자)에게 전달해 주세요.\n\n(원본 오류 코드: 404 / ${rawMsg})`;
       }
-
       if (/quota|exceeded|rate limit|per day/i.test(msg)) {
-        return `[원인] 오늘 사용할 수 있는 무료 API 호출 한도를 모두 사용했습니다.\n\n` +
-               `[해결 방법]\n` +
-               `1) 우측 상단 [키 발급 ↗]에서 새 API 키(새 프로젝트)를 발급받아 입력해 주세요.\n` +
-               `2) 또는 다음 날 한도가 초기화된 뒤 다시 이용해 주세요.\n` +
-               `3) 자주 사용하신다면 AI Studio에서 결제 계정을 연결해 한도를 늘릴 수 있습니다.\n\n` +
-               `(참고용 원본 오류: ${rawMsg})`;
+        return `[원인] 오늘 사용할 수 있는 무료 API 호출 한도를 모두 사용했습니다.\n\n[해결 방법]\n1) 우측 상단 [키 발급 ↗]에서 새 프로젝트로 새 API 키를 발급받아 입력해 주세요.\n2) 또는 다음 날 한도가 초기화된 뒤 다시 이용해 주세요.\n\n(참고용 원본 오류: ${rawMsg})`;
       }
-
       if (status === 503 || status === 504 || status === 429 || /high demand|overloaded|unavailable|시간 초과/i.test(msg)) {
-        return `[원인] 현재 AI 서버에 사용자가 몰려 일시적으로 응답이 지연되고 있습니다.\n\n` +
-               `[해결 방법]\n` +
-               `1) 1~2분 정도 기다린 뒤 다시 버튼을 눌러 주세요.\n` +
-               `2) 계속 지연된다면 [회기 수]를 12회기 이하로 줄여서 다시 시도해 보세요.\n\n` +
-               `(참고용 원본 오류: ${rawMsg})`;
+        return `[원인] 현재 AI 서버에 사용자가 몰려 응답이 지연되고 있습니다.\n\n[해결 방법]\n1) 1~2분 뒤 다시 눌러 주세요.\n2) 계속 지연된다면 [회기 수]를 12회기 이하로 줄여서 시도해 보세요.\n\n(참고용 원본 오류: ${rawMsg})`;
       }
-
       if (status === 400 || status === 401 || status === 403 || /api key|invalid|permission|unauthenticated/i.test(msg)) {
-        return `[원인] 입력하신 Gemini API 키가 잘못되었거나, 복사할 때 공백이 들어갔을 수 있습니다.\n\n` +
-               `[해결 방법]\n` +
-               `1) 화면 맨 위 [Gemini API 키 입력] 칸의 키를 모두 지우고 다시 정확히 붙여넣어 주세요.\n` +
-               `2) 우측 상단 [키 발급 ↗]에서 키가 정상적으로 활성화되어 있는지 확인하세요.\n\n` +
-               `(참고용 원본 오류: ${rawMsg})`;
+        return `[원인] 입력하신 Gemini API 키가 잘못되었거나 공백이 포함되었습니다.\n\n[해결 방법]\n상단 API 키를 모두 지우고 다시 정확히 붙여넣어 주세요.\n\n(참고용 원본 오류: ${rawMsg})`;
       }
-
-      if (/failed to fetch|network|timeout/i.test(msg)) {
-        return `[원인] 인터넷 연결이 불안정하거나 브라우저가 요청을 차단했습니다.\n\n` +
-               `[해결 방법]\n` +
-               `1) 와이파이/인터넷 연결 상태를 확인해 주세요.\n` +
-               `2) 새로고침(Ctrl + Shift + R) 후 다시 시도해 주세요.\n\n` +
-               `(참고용 원본 오류: ${rawMsg})`;
-      }
-
-      return `[원인] 요청을 처리하는 중 일시적인 오류가 발생했습니다.\n\n` +
-             `[해결 방법]\n` +
-             `1) 페이지를 새로고침(Ctrl + Shift + R)한 뒤 다시 시도해 주세요.\n` +
-             `2) 같은 문제가 계속되면 아래 오류 코드를 이 웹페이지 배포자(관리자)에게 전달해 주세요.\n\n` +
-             `(원본 오류 코드: ${status || '없음'} / ${rawMsg})`;
+      return `[원인] 요청을 처리하는 중 일시적인 오류가 발생했습니다.\n\n[해결 방법]\n새로고침(Ctrl + Shift + R) 후 다시 시도해 주세요.\n\n(원본 오류 코드: ${status || '없음'} / ${rawMsg})`;
     }
 
-    /* ===== Gemini API Call (12초 타임아웃 + 빠른 모델 전환: 3.8-flash → 3.5-flash-lite) ===== */
+    /* ===== Gemini API Call ===== */
     async function callGemini(promptOrParts) {
       const apiKey = getApiKey();
       if (!apiKey) throw new Error('NO_KEY');
@@ -1583,8 +1506,7 @@ ${prevContext || '(별도 메모 없음 - 로드맵 기준으로 작성)'}
         { model: 'gemini-3.5-flash-lite', timeoutMs: 12000, label: '대체 모델(3.5-flash-lite)' }
       ];
       const parts = Array.isArray(promptOrParts) ? promptOrParts : [{ text: promptOrParts }];
-      let lastStatus = 0;
-      let lastErrMsg = '';
+      let lastStatus = 0, lastErrMsg = '';
 
       for (let i = 0; i < attempts.length; i++) {
         const { model, timeoutMs, label } = attempts[i];
@@ -1599,13 +1521,8 @@ ${prevContext || '(별도 메모 없음 - 로드맵 기준으로 작성)'}
         try {
           const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
           const res = await fetch(url, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            signal: controller.signal,
-            body: JSON.stringify({
-              contents: [{ parts }],
-              generationConfig: { temperature: 0.4 }
-            })
+            method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: controller.signal,
+            body: JSON.stringify({ contents: [{ parts }], generationConfig: { temperature: 0.4 } })
           });
           clearTimeout(timer);
 
@@ -1617,24 +1534,16 @@ ${prevContext || '(별도 메모 없음 - 로드맵 기준으로 작성)'}
           const err = await res.json().catch(() => ({}));
           lastStatus = res.status;
           lastErrMsg = err?.error?.message || `API 오류 (${res.status})`;
-
           if (!(res.status === 404 || res.status === 503 || res.status === 429 || /high demand|overloaded|unavailable|quota|rate limit/i.test(lastErrMsg))) {
             throw new Error(formatFriendlyError(lastStatus, lastErrMsg));
           }
         } catch (networkErr) {
           clearTimeout(timer);
-          if (networkErr.name === 'AbortError') {
-            lastStatus = 504;
-            lastErrMsg = `${label} 응답 시간 초과 (${timeoutMs / 1000}초)`;
-            continue;
-          }
+          if (networkErr.name === 'AbortError') { lastStatus = 504; lastErrMsg = `${label} 응답 시간 초과 (${timeoutMs / 1000}초)`; continue; }
           if (networkErr.message.startsWith('[원인]')) throw networkErr;
-          lastStatus = 0;
-          lastErrMsg = networkErr.message || 'Failed to fetch';
-          throw new Error(formatFriendlyError(lastStatus, lastErrMsg));
+          throw new Error(formatFriendlyError(0, networkErr.message || 'Failed to fetch'));
         }
       }
-
       throw new Error(formatFriendlyError(lastStatus, lastErrMsg));
     }
 
@@ -1650,25 +1559,17 @@ ${prevContext || '(별도 메모 없음 - 로드맵 기준으로 작성)'}
       ['stage1', 'session', 'notes', 'assessment'].forEach(t => {
         document.getElementById(`view-${t}`).classList.toggle('hidden', t !== tab);
         const btn = document.getElementById(`tab-${t}`);
-        if (t === tab) {
-          btn.className = 'tab-btn px-2.5 py-1.5 text-xs font-semibold rounded-md bg-[#1e3a5f] text-white';
-        } else if (t === 'assessment') {
-          btn.className = 'tab-btn px-2.5 py-1.5 text-xs font-semibold rounded-md bg-indigo-50 text-indigo-700 hover:bg-indigo-100 border border-indigo-200';
-        } else {
-          btn.className = 'tab-btn px-2.5 py-1.5 text-xs font-semibold rounded-md bg-slate-100 text-slate-700 hover:bg-slate-200';
-        }
+        if (t === tab) btn.className = 'tab-btn px-2.5 py-1.5 text-xs font-semibold rounded-md bg-[#1e3a5f] text-white';
+        else if (t === 'assessment') btn.className = 'tab-btn px-2.5 py-1.5 text-xs font-semibold rounded-md bg-indigo-50 text-indigo-700 hover:bg-indigo-100 border border-indigo-200';
+        else btn.className = 'tab-btn px-2.5 py-1.5 text-xs font-semibold rounded-md bg-slate-100 text-slate-700 hover:bg-slate-200';
       });
+      if (tab === 'session') updateOutdatedBanner();
     }
 
-    function sanitizeHtml(raw) {
-      return raw.replace(/```html/gi, '').replace(/```/g, '').trim();
-    }
+    function sanitizeHtml(raw) { return raw.replace(/```html/gi, '').replace(/```/g, '').trim(); }
+    function syncStage1Text() { stage1RawText = document.getElementById('content-stage1').innerHTML; }
 
-    function syncStage1Text() {
-      stage1RawText = document.getElementById('content-stage1').innerHTML;
-    }
-
-    function toggleDirectEdit() {
+    async function toggleDirectEdit() {
       const el = document.getElementById('content-stage1');
       const btn = document.getElementById('btnToggleEdit');
       isEditingStage1 = !isEditingStage1;
@@ -1682,19 +1583,19 @@ ${prevContext || '(별도 메모 없음 - 로드맵 기준으로 작성)'}
         syncStage1Text();
         btn.textContent = '✏️ 본문 직접 편집 켜기';
         btn.className = 'text-xs font-medium px-3 py-1.5 rounded-md border border-slate-300 text-slate-700 bg-slate-50';
+        await handleStage1Changed();
       }
     }
 
-    /* ===== Stage 1 Visual Template Prompt Helper ===== */
+    /* ===== Stage 1 Visual Template ===== */
     function getVisualConceptPrompt(infoText, totalSessions, extraInstruction = '') {
       return `
 당신은 15년 경력의 임상/상담심리 전문가이자 수퍼바이저입니다.
 아래 내용을 바탕으로 [1단계] 사례개념화(1~3번)를 **반드시 아래 HTML 클래스 구조 그대로** 사용하여 시각적으로 깔끔하고 가독성 높게 작성해 주세요.
-(주의: **회기별 로드맵 표는 따로 생성하므로 여기서는 절대 작성하지 마세요.** 코드블록(\`\`\`html) 없이 순수 HTML만 출력하세요.)
+(주의: 회기별 로드맵 표는 따로 생성하므로 여기서는 절대 작성하지 마세요. 코드블록(\`\`\`html) 없이 순수 HTML만 출력하세요.)
 
 ${extraInstruction}
 
-[반드시 지킬 HTML 구조]
 <div class="cc-header">
   <h2>[상담-이니셜] 연령/직업 - 핵심 호소 키워드 (총 ${totalSessions}회기)</h2>
   <div class="cc-meta">위험성 수준 · 권장 이론 · 핵심 요약 한 줄</div>
@@ -1703,55 +1604,29 @@ ${extraInstruction}
 <div class="cc-section">
   <div class="cc-section-title"><span class="cc-badge">1</span> 사례개념화 요약 (핵심 도식)</div>
   <div class="cc-flow">
-    <div class="cc-flow-box trigger">
-      <span class="cc-flow-label">⚡ 촉발 요인</span>
-      <ul><li>(핵심 사건/배경 1~2줄 요약)</li></ul>
-    </div>
+    <div class="cc-flow-box trigger"><span class="cc-flow-label">⚡ 촉발 요인</span><ul><li>(핵심 사건/배경 1~2줄 요약)</li></ul></div>
     <div class="cc-arrow">→</div>
-    <div class="cc-flow-box core">
-      <span class="cc-flow-label">🎯 핵심 문제</span>
-      <ul><li>(중심 증상/인지·정서 패턴 1~2줄 요약)</li></ul>
-    </div>
+    <div class="cc-flow-box core"><span class="cc-flow-label">🎯 핵심 문제</span><ul><li>(중심 증상/인지·정서 패턴 1~2줄 요약)</li></ul></div>
     <div class="cc-arrow">→</div>
-    <div class="cc-flow-box maintain">
-      <span class="cc-flow-label">🔄 유지 요인</span>
-      <ul><li>(악순환 행동/회피/환경 요인 1~2줄 요약)</li></ul>
-    </div>
+    <div class="cc-flow-box maintain"><span class="cc-flow-label">🔄 유지 요인</span><ul><li>(악순환 행동/회피/환경 요인 1~2줄 요약)</li></ul></div>
   </div>
-  <div class="cc-strength-box">
-    <strong>🌱 강점 및 보호 요인:</strong> (내담자의 자원, 지지체계, 상담 동기 등 핵심만 간결히)
-  </div>
+  <div class="cc-strength-box"><strong>🌱 강점 및 보호 요인:</strong> (내담자의 자원, 지지체계, 상담 동기 등 핵심만 간결히)</div>
 </div>
 
 <div class="cc-section">
   <div class="cc-section-title"><span class="cc-badge">2</span> 권장 상담이론 및 임상적·학술적 근거</div>
   <div class="cc-grid-3">
-    <div class="cc-card">
-      <div class="cc-card-title">💡 핵심 치료 기제</div>
-      (이론명과 핵심 작용 원리를 2~3줄로 명확히)
-    </div>
-    <div class="cc-card">
-      <div class="cc-card-title">📚 연구 및 임상 근거</div>
-      (근거 기반 효과성을 핵심만 2~3줄로 요약)
-    </div>
-    <div class="cc-card">
-      <div class="cc-card-title">⏱️ ${totalSessions}회기 적합성</div>
-      (왜 ${totalSessions}회기 구조에 적합한지 2~3줄로 설명)
-    </div>
+    <div class="cc-card"><div class="cc-card-title">💡 핵심 치료 기제</div>(이론명과 핵심 작용 원리를 2~3줄로 명확히)</div>
+    <div class="cc-card"><div class="cc-card-title">📚 연구 및 임상 근거</div>(근거 기반 효과성을 핵심만 2~3줄로 요약)</div>
+    <div class="cc-card"><div class="cc-card-title">⏱️ ${totalSessions}회기 적합성</div>(왜 ${totalSessions}회기 구조에 적합한지 2~3줄로 설명)</div>
   </div>
 </div>
 
 <div class="cc-section">
   <div class="cc-section-title"><span class="cc-badge">3</span> 단기 / 장기 상담 목표</div>
   <div class="cc-grid-2">
-    <div class="cc-goal-short">
-      <div class="cc-card-title" style="color:#1d4ed8;">🚩 단기 목표 (초·중기)</div>
-      <ul><li>(구체적·측정 가능한 목표 2~3개)</li></ul>
-    </div>
-    <div class="cc-goal-long">
-      <div class="cc-card-title" style="color:#6d28d9;">🏆 장기 목표 (중·종결기)</div>
-      <ul><li>(지속 가능한 변화 목표 2~3개)</li></ul>
-    </div>
+    <div class="cc-goal-short"><div class="cc-card-title" style="color:#1d4ed8;">🚩 단기 목표 (초·중기)</div><ul><li>(구체적·측정 가능한 목표 2~3개)</li></ul></div>
+    <div class="cc-goal-long"><div class="cc-card-title" style="color:#6d28d9;">🏆 장기 목표 (중·종결기)</div><ul><li>(지속 가능한 변화 목표 2~3개)</li></ul></div>
   </div>
 </div>
 
@@ -1759,14 +1634,11 @@ ${infoText}
 `;
     }
 
-    /* ===== Stage 1: 12회기 세트 병렬 분할 로드맵 (접기/펼치기 아코디언) ===== */
     async function buildFullRoadmapTable(totalSessions, conceptSummary) {
       const CHUNK_SIZE = 12;
       const chunks = [];
-
       for (let start = 1; start <= totalSessions; start += CHUNK_SIZE) {
-        const end = Math.min(start + CHUNK_SIZE - 1, totalSessions);
-        chunks.push({ start, end });
+        chunks.push({ start, end: Math.min(start + CHUNK_SIZE - 1, totalSessions) });
       }
 
       loadingBaseText = `전체 ${totalSessions}회기 로드맵 표를 동시에 작성 중...`;
@@ -1791,8 +1663,6 @@ ${conceptSummary.slice(0, 2500)}
         })
       );
 
-      const allRowsHtml = chunkResults.join('\n');
-
       return `
 <div id="roadmap-section">
   <details class="roadmap-accordion">
@@ -1808,16 +1678,10 @@ ${conceptSummary.slice(0, 2500)}
       <table class="prose-table">
         <thead>
           <tr>
-            <th style="width:10%;">회기</th>
-            <th style="width:12%;">단계</th>
-            <th style="width:24%;">핵심 주제</th>
-            <th style="width:32%;">주요 개입·기법</th>
-            <th style="width:22%;">과제 및 척도</th>
+            <th style="width:10%;">회기</th><th style="width:12%;">단계</th><th style="width:24%;">핵심 주제</th><th style="width:32%;">주요 개입·기법</th><th style="width:22%;">과제 및 척도</th>
           </tr>
         </thead>
-        <tbody>
-          ${allRowsHtml}
-        </tbody>
+        <tbody>${chunkResults.join('\n')}</tbody>
       </table>
     </div>
   </details>
@@ -1827,33 +1691,28 @@ ${conceptSummary.slice(0, 2500)}
     document.getElementById('caseForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       if (!getApiKey()) return;
-
       const initials = document.getElementById('initials').value.trim();
       if (!validateInitials(initials)) return;
 
       const totalSessions = Math.max(1, Math.min(30, parseInt(document.getElementById('totalSessions').value, 10) || 12));
       const info = {
-        initials,
-        demo: document.getElementById('demo').value.trim(),
+        initials, demo: document.getElementById('demo').value.trim(),
         chiefComplaint: document.getElementById('chiefComplaint').value.trim(),
         onset: document.getElementById('onset').value.trim(),
         symptoms: document.getElementById('symptoms').value.trim(),
         riskLevel: document.getElementById('riskLevel').value,
-        totalSessions,
-        theory: document.getElementById('theory').value,
+        totalSessions, theory: document.getElementById('theory').value,
         strengths: document.getElementById('strengths').value.trim(),
         initialTestInfo: document.getElementById('initialTestInfo').value.trim(),
         extraNotes: document.getElementById('extraNotes').value.trim(),
         allowHypothesis: document.getElementById('allowHypothesis').checked
       };
 
-      const fieldsToCheck = [
-        ['이니셜', info.initials], ['성별/연령대/직업', info.demo],
-        ['주 호소문제', info.chiefComplaint], ['촉발 사건', info.onset],
-        ['주요 증상', info.symptoms], ['강점', info.strengths],
+      if (!checkFieldsForPII([
+        ['이니셜', info.initials], ['성별/연령대/직업', info.demo], ['주 호소문제', info.chiefComplaint],
+        ['촉발 사건', info.onset], ['주요 증상', info.symptoms], ['강점', info.strengths],
         ['초기 검사', info.initialTestInfo], ['기타 정보', info.extraNotes]
-      ];
-      if (!checkFieldsForPII(fieldsToCheck)) return;
+      ])) return;
 
       const infoBlock = `
 [입력 정보]
@@ -1866,7 +1725,7 @@ ${conceptSummary.slice(0, 2500)}
 - 강점/보호 요인: ${info.strengths}
 - 초기 심리검사: ${info.initialTestInfo || '없음'}
 - 기타 정보: ${info.extraNotes || '없음'}
-- 가설 추론 허용: ${info.allowHypothesis ? '예 (부족한 정보는 [가설] 표시)' : '아니오'}
+- 가설 추론 허용: ${info.allowHypothesis ? '예' : '아니오'}
 `;
 
       try {
@@ -1876,9 +1735,9 @@ ${conceptSummary.slice(0, 2500)}
 
         stage1RawText = conceptHtml + '\n' + roadmapHtml;
         document.getElementById('content-stage1').innerHTML = stage1RawText;
-        renderSessionButtons();
         setLoading(false);
         switchTab('stage1');
+        await handleStage1Changed();
       } catch (err) {
         setLoading(false);
         document.getElementById('placeholder').classList.remove('hidden');
@@ -1898,9 +1757,9 @@ ${conceptSummary.slice(0, 2500)}
         const roadmapHtml = await buildFullRoadmapTable(totalSessions, conceptOnly);
         stage1RawText = conceptOnly + '\n' + roadmapHtml;
         document.getElementById('content-stage1').innerHTML = stage1RawText;
-        renderSessionButtons();
         setLoading(false);
         switchTab('stage1');
+        await handleStage1Changed();
       } catch (err) {
         setLoading(false);
         switchTab('stage1');
@@ -1925,6 +1784,7 @@ ${conceptSummary.slice(0, 2500)}
         document.getElementById('revisionInput').value = '';
         setLoading(false);
         switchTab('stage1');
+        await handleStage1Changed();
       } catch (err) {
         setLoading(false);
         switchTab('stage1');
@@ -1988,12 +1848,8 @@ ${memo || '(별도 메모 없음)'}
       }];
 
       validEntries.forEach((entry, idx) => {
-        parts.push({
-          text: `\n[검사 #${idx + 1}] 검사명: ${entry.name || '파일 판독'} | 시점: ${entry.date || '미기재'}\n메모: ${entry.notes || '(첨부 파일 참조)'}`
-        });
-        entry.files.forEach(file => {
-          parts.push({ inlineData: { mimeType: file.mimeType, data: file.base64 } });
-        });
+        parts.push({ text: `\n[검사 #${idx + 1}] 검사명: ${entry.name || '파일 판독'} | 시점: ${entry.date || '미기재'}\n메모: ${entry.notes || '(첨부 파일 참조)'}` });
+        entry.files.forEach(file => parts.push({ inlineData: { mimeType: file.mimeType, data: file.base64 } }));
       });
 
       try {
@@ -2025,6 +1881,7 @@ ${memo || '(별도 메모 없음)'}
         document.getElementById('content-stage1').innerHTML = stage1RawText;
         setLoading(false);
         switchTab('stage1');
+        await handleStage1Changed();
       } catch (err) {
         setLoading(false);
         switchTab('assessment');
@@ -2032,13 +1889,12 @@ ${memo || '(별도 메모 없음)'}
       }
     }
 
-    /* ===== Word Export Helper (always shows full roadmap content) ===== */
+    /* ===== Word Export Helper ===== */
     function formatHtmlForWord(rawHtml) {
       const temp = document.createElement('div');
       temp.innerHTML = rawHtml;
       temp.querySelectorAll('.no-print, button, .accordion-icon, .accordion-hint').forEach(el => el.remove());
 
-      // 워드 내보내기 시 <details>를 일반 <div>로 풀어서 전체 로드맵 표가 보이게 처리
       temp.querySelectorAll('details').forEach(det => {
         const wrapper = document.createElement('div');
         wrapper.innerHTML = det.innerHTML;
@@ -2053,9 +1909,7 @@ ${memo || '(별도 메모 없음)'}
       });
 
       temp.querySelectorAll('table').forEach(tbl => {
-        tbl.setAttribute('border', '1');
-        tbl.setAttribute('cellspacing', '0');
-        tbl.setAttribute('cellpadding', '6');
+        tbl.setAttribute('border', '1'); tbl.setAttribute('cellspacing', '0'); tbl.setAttribute('cellpadding', '6');
         tbl.style.cssText = 'width:100%; border-collapse:collapse; border:1pt solid #64748b; margin:8pt 0; font-size:9.5pt; table-layout:fixed; word-wrap:break-word;';
       });
       temp.querySelectorAll('th').forEach(th => {
@@ -2064,40 +1918,18 @@ ${memo || '(별도 메모 없음)'}
       temp.querySelectorAll('td').forEach(td => {
         td.style.cssText = 'border:1pt solid #64748b; padding:5pt 6pt; text-align:left; vertical-align:top; color:#1e293b;';
       });
-      temp.querySelectorAll('h1, h2, h3, h4').forEach(h => {
-        h.style.cssText = 'color:#1e3a5f; margin-top:12pt; margin-bottom:6pt; font-weight:bold;';
-      });
-      temp.querySelectorAll('p').forEach(p => {
-        p.style.cssText = 'margin:4pt 0; line-height:1.5;';
-      });
+      temp.querySelectorAll('h1, h2, h3, h4').forEach(h => { h.style.cssText = 'color:#1e3a5f; margin-top:12pt; margin-bottom:6pt; font-weight:bold;'; });
+      temp.querySelectorAll('p').forEach(p => { p.style.cssText = 'margin:4pt 0; line-height:1.5;'; });
       return temp.innerHTML;
     }
 
     function exportWordFile(htmlBody, fileName) {
       const styledBody = formatHtmlForWord(htmlBody);
       const wordHtml = `
-<html xmlns:o="urn:schemas-microsoft-com:office:office"
-      xmlns:w="urn:schemas-microsoft-com:office:word"
-      xmlns="http://www.w3.org/TR/REC-html40">
-<head>
-  <meta charset="utf-8">
-  <title>${fileName}</title>
-  <!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom></w:WordDocument></xml><![endif]-->
-  <style>
-    @page { size: A4 portrait; margin: 18mm 15mm; }
-    body { font-family: 'Malgun Gothic', '맑은 고딕', sans-serif; color: #1e293b; font-size: 10pt; line-height: 1.5; }
-    .page-break { page-break-after: always; }
-    .cc-header { background:#1e3a5f; color:#fff; padding:10pt 12pt; margin-bottom:10pt; }
-    .cc-header h2 { color:#fff; margin:0; }
-    .cc-section { border:1pt solid #cbd5e1; padding:10pt; margin-bottom:10pt; }
-    .cc-section-title { font-weight:bold; color:#1e3a5f; border-bottom:1pt solid #cbd5e1; padding-bottom:4pt; margin-bottom:6pt; }
-    .cc-flow-box, .cc-card, .cc-goal-short, .cc-goal-long { border:1pt solid #cbd5e1; background:#f8fafc; padding:6pt 8pt; margin-bottom:6pt; }
-    .cc-strength-box { border:1pt solid #10b981; background:#ecfdf5; padding:6pt 8pt; }
-  </style>
-</head>
-<body>${styledBody}</body>
-</html>`;
-
+<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">
+<head><meta charset="utf-8"><title>${fileName}</title>
+<style>@page{size:A4 portrait;margin:18mm 15mm;} body{font-family:'Malgun Gothic','맑은 고딕',sans-serif;color:#1e293b;font-size:10pt;line-height:1.5;} .page-break{page-break-after:always;} .cc-header{background:#1e3a5f;color:#fff;padding:10pt 12pt;margin-bottom:10pt;} .cc-header h2{color:#fff;margin:0;} .cc-section{border:1pt solid #cbd5e1;padding:10pt;margin-bottom:10pt;} .cc-section-title{font-weight:bold;color:#1e3a5f;border-bottom:1pt solid #cbd5e1;padding-bottom:4pt;margin-bottom:6pt;} .cc-flow-box,.cc-card,.cc-goal-short,.cc-goal-long{border:1pt solid #cbd5e1;background:#f8fafc;padding:6pt 8pt;margin-bottom:6pt;} .cc-strength-box{border:1pt solid #10b981;background:#ecfdf5;padding:6pt 8pt;}</style>
+</head><body>${styledBody}</body></html>`;
       const blob = new Blob(['\ufeff', wordHtml], { type: 'application/msword;charset=utf-8' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
@@ -2110,55 +1942,30 @@ ${memo || '(별도 메모 없음)'}
       const initials = document.getElementById('initials').value.trim() || 'A';
       if (currentTab === 'session') {
         if (!selectedSession) return alert('먼저 회기 버튼을 눌러 내용을 생성해 주세요.');
-        let html = '';
-        let label = '';
-        if (sessionSubView === 'client') {
-          html = worksheetsMap[String(selectedSession)] || '';
-          label = `내담자용_활동지_${selectedSession}회기`;
-        } else if (sessionSubView === 'counselor') {
-          html = guidesMap[String(selectedSession)] || '';
-          label = `상담자용_가이드_${selectedSession}회기`;
-        } else {
-          html = `<div class="page-break">${worksheetsMap[String(selectedSession)] || ''}</div><div>${guidesMap[String(selectedSession)] || ''}</div>`;
-          label = `활동지_가이드_통합_${selectedSession}회기`;
-        }
+        let html = '', label = '';
+        if (sessionSubView === 'client') { html = worksheetsMap[String(selectedSession)] || ''; label = `내담자용_활동지_${selectedSession}회기`; }
+        else if (sessionSubView === 'counselor') { html = guidesMap[String(selectedSession)] || ''; label = `상담자용_가이드_${selectedSession}회기`; }
+        else { html = `<div class="page-break">${worksheetsMap[String(selectedSession)] || ''}</div><div>${guidesMap[String(selectedSession)] || ''}</div>`; label = `활동지_가이드_통합_${selectedSession}회기`; }
         exportWordFile(html, `${initials}_${label}.doc`);
         return;
       }
-
-      const content = document.getElementById(`content-${currentTab}`).innerHTML;
-      const names = {
-        stage1: `${initials}_1_사례개념화_전체로드맵.doc`,
-        notes: `${initials}_3_상담일지.doc`,
-        assessment: `${initials}_4_심리검사_분석결과.doc`
-      };
-      exportWordFile(content, names[currentTab]);
+      const names = { stage1: `${initials}_1_사례개념화_전체로드맵.doc`, notes: `${initials}_3_상담일지.doc`, assessment: `${initials}_4_심리검사_분석결과.doc` };
+      exportWordFile(document.getElementById(`content-${currentTab}`).innerHTML, names[currentTab]);
     }
 
     function downloadAllGeneratedAsWord(type) {
       const map = type === 'client' ? worksheetsMap : guidesMap;
       const keys = Object.keys(map).map(Number).sort((a, b) => a - b);
-      if (keys.length === 0) return alert('아직 생성된 회기가 없습니다. 먼저 회기 버튼을 눌러 생성해 주세요.');
-
+      if (keys.length === 0) return alert('아직 생성된 회기가 없습니다.');
       const initials = document.getElementById('initials').value.trim() || 'A';
-      const combined = keys.map((num, idx) =>
-        `<div class="${idx < keys.length - 1 ? 'page-break' : ''}">${map[String(num)]}</div>`
-      ).join('\n');
-
+      const combined = keys.map((num, idx) => `<div class="${idx < keys.length - 1 ? 'page-break' : ''}">${map[String(num)]}</div>`).join('\n');
       exportWordFile(combined, `${initials}_${type === 'client' ? '활동지_전체모음' : '가이드_전체모음'}.doc`);
     }
 
     function downloadCurrentTab() {
       const initials = document.getElementById('initials').value.trim() || 'A';
-      const content = currentTab === 'session'
-        ? document.getElementById('content-session').innerHTML
-        : document.getElementById(`content-${currentTab}`).innerHTML;
-      const names = {
-        stage1: `${initials}_1_사례개념화_전체로드맵.html`,
-        session: `${initials}_2_회기별_활동지_가이드.html`,
-        notes: `${initials}_3_상담일지.html`,
-        assessment: `${initials}_4_심리검사_분석결과.html`
-      };
+      const content = document.getElementById(`content-${currentTab}`).innerHTML;
+      const names = { stage1: `${initials}_1_사례개념화_전체로드맵.html`, session: `${initials}_2_회기별_활동지_가이드.html`, notes: `${initials}_3_상담일지.html`, assessment: `${initials}_4_심리검사_분석결과.html` };
       const fullHtml = `<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><title>${names[currentTab]}</title><style>body{font-family:'Noto Sans KR',sans-serif;color:#1e293b;padding:20px;line-height:1.6;} table,.prose-table{width:100%;border-collapse:collapse;margin:10px 0;font-size:13px;} th,td{border:1px solid #cbd5e1;padding:6px 8px;text-align:left;vertical-align:top;} th{background:#f1f5f9;} .cc-header{background:#1e3a5f;color:#fff;padding:16px;border-radius:10px;margin-bottom:16px;} .cc-header h2{margin:0;color:#fff;} .cc-section{border:1px solid #e2e8f0;border-radius:10px;padding:16px;margin-bottom:16px;} .cc-section-title{font-weight:bold;color:#1e3a5f;border-bottom:2px solid #e2e8f0;padding-bottom:8px;margin-bottom:12px;} .cc-flow{display:flex;gap:8px;align-items:stretch;margin-bottom:10px;} .cc-flow-box{flex:1;border:1px solid #cbd5e1;border-radius:8px;padding:10px;background:#f8fafc;font-size:13px;} .cc-strength-box{background:#ecfdf5;border:1px solid #a7f3d0;border-left:4px solid #10b981;border-radius:6px;padding:10px;font-size:13px;} .cc-grid-3,.cc-grid-2{display:flex;gap:10px;} .cc-card,.cc-goal-short,.cc-goal-long{flex:1;border:1px solid #cbd5e1;border-radius:8px;padding:10px;font-size:13px;}</style></head><body>${content}</body></html>`;
       const blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
       const a = document.createElement('a');
