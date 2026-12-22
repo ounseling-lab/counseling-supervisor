@@ -79,7 +79,7 @@
     <div class="max-w-7xl mx-auto px-4 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
       <div>
         <h1 class="text-xl font-bold tracking-tight">상담-수퍼바이저 AI</h1>
-        <p class="text-xs text-slate-200 mt-0.5">비식별 사례개념화 · 상담계획서 · 회기별 맞춤 활동지/가이드 · 선택형 상담일지 · 심리검사 분석</p>
+        <p class="text-xs text-slate-200 mt-0.5">비식별 사례개념화 · 이론적 근거 · 출처 포함 활동지/가이드 · 선택형 상담일지 · 단일/풀배터리 심리검사 분석</p>
       </div>
       <div class="flex items-center gap-2">
         <input id="apiKeyInput" type="password" placeholder="Gemini API 키 입력"
@@ -145,7 +145,7 @@
         </div>
 
         <p class="text-[11px] text-slate-500 leading-tight">
-          ※ 데이터는 <strong>현재 PC 브라우저</strong>에만 보관됩니다. 다른 PC에서 쓰시려면 <strong>[백업 저장]</strong> 파일을 개인 구글 드라이브 등에 올려두고 <strong>[백업 복원]</strong>으로 불러오세요.
+          ※ 데이터는 <strong>현재 PC 브라우저</strong>에만 보관됩니다. 다른 PC에서 쓰시려면 <strong>[백업 저장]</strong>으로 원하는 위치(구글 드라이브 폴더 등)에 저장하고 <strong>[백업 복원]</strong>으로 불러오세요.
         </p>
       </div>
 
@@ -425,7 +425,7 @@
         <!-- Counselor Guide View -->
         <div id="view-counselor" class="hidden">
           <div id="content-counselor" class="text-sm leading-relaxed">
-            <p class="text-xs text-slate-400 text-center py-10">활동지와 함께 상담자용 가이드가 여기에 표시됩니다.</p>
+            <p class="text-xs text-slate-400 text-center py-10">활동지와 함께 상담자용 가이드(활동지 출처·이론적 근거 포함)가 여기에 표시됩니다.</p>
           </div>
         </div>
 
@@ -478,35 +478,82 @@
           </div>
         </div>
 
-        <!-- Psychological Assessment Analysis View -->
+        <!-- Psychological Assessment Analysis View (Single & Full Battery) -->
         <div id="view-assessment" class="hidden space-y-4">
           <div class="no-print bg-indigo-50/70 border border-indigo-200 rounded-lg p-4 space-y-3">
-            <div class="flex items-center justify-between">
-              <h3 class="text-sm font-bold text-indigo-900">심리검사 결과 입력 및 AI 해석 (중간 추가 검사 가능)</h3>
-              <span class="text-[11px] text-indigo-700 font-medium">BDI-II · BAI · PHQ-9 · GAD-7 · MMPI-2 · TCI · SCT 등</span>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-sm font-bold text-indigo-900">심리검사 결과 입력 및 AI 해석 (단일 검사 / 풀배터리)</h3>
+              <div class="flex items-center gap-3 text-xs font-semibold text-indigo-900">
+                <label class="flex items-center gap-1 cursor-pointer">
+                  <input type="radio" name="testType" value="single" checked onchange="toggleTestType()" class="text-indigo-600" />
+                  단일 / 소수 검사
+                </label>
+                <label class="flex items-center gap-1 cursor-pointer">
+                  <input type="radio" name="testType" value="battery" onchange="toggleTestType()" class="text-indigo-600" />
+                  풀배터리 (종합심리평가)
+                </label>
+              </div>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-              <div class="sm:col-span-2">
-                <label class="block text-xs font-semibold text-slate-700 mb-1">실시한 검사명</label>
-                <input id="testName" type="text" placeholder="예: BDI-II, BAI, GAD-7, TCI"
-                  class="w-full px-3 py-1.5 text-xs border border-indigo-200 rounded-md bg-white focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
+            <!-- Single Test Inputs -->
+            <div id="singleTestFields" class="space-y-2.5">
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                <div class="sm:col-span-2">
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">실시한 검사명</label>
+                  <input id="testName" type="text" placeholder="예: BDI-II, BAI, GAD-7, TCI"
+                    class="w-full px-3 py-1.5 text-xs border border-indigo-200 rounded-md bg-white focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">실시 시점</label>
+                  <input id="testDate" type="text" placeholder="예: 초기 / 4회기 / 2026-12"
+                    class="w-full px-3 py-1.5 text-xs border border-indigo-200 rounded-md bg-white focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
+                </div>
               </div>
               <div>
-                <label class="block text-xs font-semibold text-slate-700 mb-1">실시 시점</label>
-                <input id="testDate" type="text" placeholder="예: 초기 / 4회기 / 2026-12"
-                  class="w-full px-3 py-1.5 text-xs border border-indigo-200 rounded-md bg-white focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
+                <label class="block text-xs font-semibold text-slate-700 mb-1">점수 및 주요 소견 입력</label>
+                <textarea id="testScores" rows="4"
+                  placeholder="예: BDI-II 24점(중등도 우울), BAI 28점(심한 불안), GAD-7 15점(심한 불안). 수면 문항과 자기비난 문항 점수가 높고, 자살사고 문항은 0점."
+                  class="w-full px-3 py-2 text-xs border border-indigo-200 rounded-md bg-white focus:ring-2 focus:ring-indigo-500 focus:outline-none"></textarea>
               </div>
             </div>
 
-            <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1">점수 및 주요 소견 입력</label>
-              <textarea id="testScores" rows="4"
-                placeholder="예: BDI-II 24점(중등도 우울), BAI 28점(심한 불안), GAD-7 15점(심한 불안). 수면 문항과 자기비난 문항 점수가 높고, 자살사고 문항은 0점."
-                class="w-full px-3 py-2 text-xs border border-indigo-200 rounded-md bg-white focus:ring-2 focus:ring-indigo-500 focus:outline-none"></textarea>
+            <!-- Full Battery Inputs -->
+            <div id="batteryTestFields" class="hidden space-y-2.5">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">실시 시점 / 의뢰 사유</label>
+                  <input id="batteryDate" type="text" placeholder="예: 초기 종합평가 / 정서·인지 기능 확인"
+                    class="w-full px-3 py-1.5 text-xs border border-indigo-200 rounded-md bg-white focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">수검 태도 관찰 (선택)</label>
+                  <input id="batteryAttitude" type="text" placeholder="예: 협조적이나 평가 상황에 긴장감 보임"
+                    class="w-full px-3 py-1.5 text-xs border border-indigo-200 rounded-md bg-white focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">1. 인지·지능 검사 (예: K-WAIS-IV / K-WISC-V)</label>
+                <textarea id="batteryCognitive" rows="2" placeholder="예: FSIQ 108(평균), VCI 115, PRI 102, WMI 96, PSI 100. 하위지표 간 유의미한 불균형 소견 등"
+                  class="w-full px-3 py-1.5 text-xs border border-indigo-200 rounded-md bg-white focus:ring-2 focus:ring-indigo-500 focus:outline-none"></textarea>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">2. 객관적 성격·정서 검사 (예: MMPI-2, TCI, PAI, BDI-II, BAI)</label>
+                <textarea id="batteryObjective" rows="2" placeholder="예: MMPI-2 (F 65, D 72, Pt 70, Si 68), TCI (자극추구 낮음, 위험회피 높음, 인내력 높음)"
+                  class="w-full px-3 py-1.5 text-xs border border-indigo-200 rounded-md bg-white focus:ring-2 focus:ring-indigo-500 focus:outline-none"></textarea>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">3. 투사 검사 (예: Rorschach, HTP, KFD, SCT, TAT)</label>
+                <textarea id="batteryProjective" rows="2" placeholder="예: Rorschach (R=18, F+% 높음, 불안·우울 지표 상승), HTP (창문 없음, 과도한 지우기), SCT (타인 평가에 민감함)"
+                  class="w-full px-3 py-1.5 text-xs border border-indigo-200 rounded-md bg-white focus:ring-2 focus:ring-indigo-500 focus:outline-none"></textarea>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">4. 기타 검사 및 추가 소견 (선택)</label>
+                <textarea id="batteryOther" rows="2" placeholder="예: CAT(주의력), 신경심리검사, 척도별 특이 응답 등"
+                  class="w-full px-3 py-1.5 text-xs border border-indigo-200 rounded-md bg-white focus:ring-2 focus:ring-indigo-500 focus:outline-none"></textarea>
+              </div>
             </div>
 
-            <div class="flex flex-wrap justify-end gap-2">
+            <div class="flex flex-wrap justify-end gap-2 pt-1">
               <button type="button" onclick="applyAssessmentToStage1()" id="btnApplyTest" disabled
                 class="px-3 py-2 text-xs font-semibold rounded-md border border-emerald-600 text-emerald-700 bg-emerald-50 opacity-50 cursor-not-allowed hover:bg-emerald-100 transition">
                 분석 결과를 1단계 사례개념화에 반영
@@ -519,7 +566,7 @@
           </div>
 
           <div id="content-assessment" class="text-sm leading-relaxed">
-            <p class="text-xs text-slate-400 text-center py-10">위 입력 칸에 심리검사 점수와 소견을 넣고 <strong>[심리검사 결과 분석하기]</strong>를 눌러 주세요.</p>
+            <p class="text-xs text-slate-400 text-center py-10">위에서 <strong>단일 검사</strong> 또는 <strong>풀배터리(종합심리평가)</strong>를 선택해 입력하고 <strong>[심리검사 결과 분석하기]</strong>를 눌러 주세요.</p>
           </div>
         </div>
 
@@ -567,6 +614,13 @@
         }
       }
       return true;
+    }
+
+    /* ===== Test Type Toggle (Single vs Full Battery) ===== */
+    function toggleTestType() {
+      const type = document.querySelector('input[name="testType"]:checked').value;
+      document.getElementById('singleTestFields').classList.toggle('hidden', type !== 'single');
+      document.getElementById('batteryTestFields').classList.toggle('hidden', type !== 'battery');
     }
 
     /* ===== Session Notes Accumulation Renderer ===== */
@@ -645,7 +699,11 @@
         ['강점/보호 요인', document.getElementById('strengths').value],
         ['초기 심리검사 결과', document.getElementById('initialTestInfo').value],
         ['기타 상담자가 알고 있는 정보', document.getElementById('extraNotes').value],
-        ['심리검사 점수/소견', document.getElementById('testScores').value]
+        ['심리검사 점수/소견', document.getElementById('testScores').value],
+        ['풀배터리 인지', document.getElementById('batteryCognitive').value],
+        ['풀배터리 객관적', document.getElementById('batteryObjective').value],
+        ['풀배터리 투사', document.getElementById('batteryProjective').value],
+        ['풀배터리 기타', document.getElementById('batteryOther').value]
       ];
       if (!checkFieldsForPII(fieldsToCheck)) return;
 
@@ -672,9 +730,16 @@
         counselorHtml: document.getElementById('content-counselor').innerHTML,
         notesHtml: document.getElementById('content-notes').innerHTML,
         notesMap: sessionNotesMap,
+        testType: document.querySelector('input[name="testType"]:checked').value,
         testName: document.getElementById('testName').value.trim(),
         testDate: document.getElementById('testDate').value.trim(),
         testScores: document.getElementById('testScores').value.trim(),
+        batteryDate: document.getElementById('batteryDate').value.trim(),
+        batteryAttitude: document.getElementById('batteryAttitude').value.trim(),
+        batteryCognitive: document.getElementById('batteryCognitive').value.trim(),
+        batteryObjective: document.getElementById('batteryObjective').value.trim(),
+        batteryProjective: document.getElementById('batteryProjective').value.trim(),
+        batteryOther: document.getElementById('batteryOther').value.trim(),
         assessmentHtml: document.getElementById('content-assessment').innerHTML,
         updatedAt: Date.now()
       };
@@ -709,9 +774,21 @@
       document.getElementById('initialTestInfo').value = c.initialTestInfo || '';
       document.getElementById('extraNotes').value = c.extraNotes || '';
       document.getElementById('allowHypothesis').checked = c.allowHypothesis !== false;
+
+      const tType = c.testType || 'single';
+      const radio = document.querySelector(`input[name="testType"][value="${tType}"]`);
+      if (radio) radio.checked = true;
+      toggleTestType();
+
       document.getElementById('testName').value = c.testName || '';
       document.getElementById('testDate').value = c.testDate || '';
       document.getElementById('testScores').value = c.testScores || '';
+      document.getElementById('batteryDate').value = c.batteryDate || '';
+      document.getElementById('batteryAttitude').value = c.batteryAttitude || '';
+      document.getElementById('batteryCognitive').value = c.batteryCognitive || '';
+      document.getElementById('batteryObjective').value = c.batteryObjective || '';
+      document.getElementById('batteryProjective').value = c.batteryProjective || '';
+      document.getElementById('batteryOther').value = c.batteryOther || '';
       checkRiskBanner();
 
       stage1RawText = c.stage1Html || '';
@@ -726,7 +803,7 @@
         document.getElementById('content-notes').innerHTML = c.notesHtml || '<p class="text-xs text-slate-400 text-center py-10">상담일지는 선택 사항입니다. 필요할 때만 위에서 <strong>특정 회기</strong> 또는 <strong>전체 회기</strong>를 선택하고 [상담일지 생성하기]를 눌러 주세요.</p>';
       }
 
-      document.getElementById('content-assessment').innerHTML = c.assessmentHtml || '<p class="text-xs text-slate-400 text-center py-10">위 입력 칸에 심리검사 점수와 소견을 넣고 <strong>[심리검사 결과 분석하기]</strong>를 눌러 주세요.</p>';
+      document.getElementById('content-assessment').innerHTML = c.assessmentHtml || '<p class="text-xs text-slate-400 text-center py-10">위에서 <strong>단일 검사</strong> 또는 <strong>풀배터리(종합심리평가)</strong>를 선택해 입력하고 <strong>[심리검사 결과 분석하기]</strong>를 눌러 주세요.</p>';
 
       document.getElementById('placeholder').classList.add('hidden');
       if (stage1RawText) {
@@ -756,12 +833,18 @@
       document.getElementById('testName').value = '';
       document.getElementById('testDate').value = '';
       document.getElementById('testScores').value = '';
+      document.getElementById('batteryDate').value = '';
+      document.getElementById('batteryAttitude').value = '';
+      document.getElementById('batteryCognitive').value = '';
+      document.getElementById('batteryObjective').value = '';
+      document.getElementById('batteryProjective').value = '';
+      document.getElementById('batteryOther').value = '';
       stage1RawText = '';
       document.getElementById('content-stage1').innerHTML = '';
       document.getElementById('content-client').innerHTML = '<p class="text-xs text-slate-400 text-center py-10">1단계에서 <strong>[2단계: 전체 활동지·가이드 생성]</strong>을 누르거나, 위에서 <strong>특정 회기만 개별 생성</strong>할 수 있습니다.</p>';
       document.getElementById('content-counselor').innerHTML = '<p class="text-xs text-slate-400 text-center py-10">활동지와 함께 상담자용 가이드가 여기에 표시됩니다.</p>';
       renderNotesFromMap();
-      document.getElementById('content-assessment').innerHTML = '<p class="text-xs text-slate-400 text-center py-10">위 입력 칸에 심리검사 점수와 소견을 넣고 <strong>[심리검사 결과 분석하기]</strong>를 눌러 주세요.</p>';
+      document.getElementById('content-assessment').innerHTML = '<p class="text-xs text-slate-400 text-center py-10">위에서 <strong>단일 검사</strong> 또는 <strong>풀배터리(종합심리평가)</strong>를 선택해 입력하고 <strong>[심리검사 결과 분석하기]</strong>를 눌러 주세요.</p>';
       document.getElementById('currentCaseBadge').textContent = '새 케이스';
       document.getElementById('currentCaseBadge').className = 'text-[11px] font-medium px-2 py-0.5 rounded bg-slate-100 text-slate-600';
       document.getElementById('placeholder').classList.remove('hidden');
@@ -787,18 +870,41 @@
       alert('삭제되었습니다.');
     }
 
-    /* ===== JSON Backup & Restore ===== */
-    function exportCasesJson() {
+    /* ===== JSON Backup (Save Location Picker) & Restore ===== */
+    async function exportCasesJson() {
       const cases = getAllCases();
       if (Object.keys(cases).length === 0) {
         alert('백업할 저장된 내담자 케이스가 없습니다. 먼저 [현재 저장]을 눌러 케이스를 저장해 주세요.');
         return;
       }
       const today = new Date().toISOString().slice(0, 10);
-      const blob = new Blob([JSON.stringify(cases, null, 2)], { type: 'application/json;charset=utf-8' });
+      const fileName = `상담수퍼바이저_백업_${today}.json`;
+      const jsonText = JSON.stringify(cases, null, 2);
+
+      if (window.showSaveFilePicker) {
+        try {
+          const handle = await window.showSaveFilePicker({
+            suggestedName: fileName,
+            types: [{
+              description: 'JSON 백업 파일',
+              accept: { 'application/json': ['.json'] }
+            }]
+          });
+          const writable = await handle.createWritable();
+          await writable.write(jsonText);
+          await writable.close();
+          alert('선택하신 위치에 백업 파일이 저장되었습니다.');
+          return;
+        } catch (err) {
+          if (err.name === 'AbortError') return;
+          console.warn('저장 위치 선택 창 실패, 일반 다운로드로 전환:', err);
+        }
+      }
+
+      const blob = new Blob([jsonText], { type: 'application/json;charset=utf-8' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
-      a.download = `상담수퍼바이저_백업_${today}.json`;
+      a.download = fileName;
       a.click();
       URL.revokeObjectURL(a.href);
     }
@@ -866,25 +972,56 @@
       return key;
     }
 
+    /* ===== Gemini API Call with Auto-Retry & Lite Fallback ===== */
     async function callGemini(prompt) {
       const apiKey = getApiKey();
       if (!apiKey) throw new Error('NO_KEY');
 
-      const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash-lite:generateContent?key=${encodeURIComponent(apiKey)}`;
-      const res = await fetch(url, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          contents: [{ parts: [{ text: prompt }] }],
-          generationConfig: { temperature: 0.5 }
-        })
-      });
-      if (!res.ok) {
+      const attempts = [
+        { model: 'gemini-3.8-flash', waitMs: 0, label: '기본 모델' },
+        { model: 'gemini-3.8-flash', waitMs: 2500, label: '혼잡으로 재시도' },
+        { model: 'gemini-3.8-flash-lite', waitMs: 1000, label: '경량 모델 자동 전환' }
+      ];
+
+      let lastErrMsg = '';
+
+      for (let i = 0; i < attempts.length; i++) {
+        const { model, waitMs, label } = attempts[i];
+        if (waitMs > 0) {
+          document.getElementById('loadingText').textContent =
+            `서버 혼잡이 감지되어 잠시 후 다시 시도합니다... (${label})`;
+          await new Promise(r => setTimeout(r, waitMs));
+        }
+
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
+        const res = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: prompt }] }],
+            generationConfig: { temperature: 0.5 }
+          })
+        });
+
+        if (res.ok) {
+          const data = await res.json();
+          return data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+        }
+
         const err = await res.json().catch(() => ({}));
-        throw new Error(err?.error?.message || `API 오류 (${res.status})`);
+        lastErrMsg = err?.error?.message || `API 오류 (${res.status})`;
+
+        const isBusyError =
+          res.status === 503 ||
+          res.status === 429 ||
+          /high demand|overloaded|unavailable|quota|rate limit/i.test(lastErrMsg);
+
+        if (!isBusyError) {
+          throw new Error(lastErrMsg);
+        }
       }
-      const data = await res.json();
-      return data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+
+      throw new Error(`모든 재시도 후에도 서버 혼잡이 계속됩니다: ${lastErrMsg}`);
     }
 
     function setLoading(isLoading, text = '') {
@@ -964,7 +1101,7 @@
       }
     }
 
-    /* ===== Stage 1: Case Conceptualization ===== */
+    /* ===== Stage 1: Case Conceptualization (Enhanced Theory Rationale) ===== */
     document.getElementById('caseForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       if (!getApiKey()) return;
@@ -1010,7 +1147,15 @@
 - 자살·자해 위험성이 '중간' 또는 '높음'이면 최우선으로 안전계획(Safety Plan)을 포함하세요.
 - 자살·자해 위험성이 '모름'이면 1회기 최우선 점검 항목으로 자살·자해 위험성 선별(스크리닝) 질문을 포함하세요.
 - 추천 대화방 제목은 반드시 '[상담-${info.initials}] ${info.demo || '연령대'} - 핵심 키워드 (총 ${info.totalSessions}회기)' 형식으로 맨 위에 표시하세요.
-- 반드시 포함할 섹션: 1. 사례개념화 요약(핵심 문제, 촉발 요인, 유지 요인, 강점 및 보호 요인), 2. 권장 이론 및 근거, 3. 단기/장기 상담 목표, 4. 전체 ${info.totalSessions}회기 로드맵 표(.prose-table 클래스 사용).
+- 반드시 포함할 섹션:
+  1. 사례개념화 요약 (핵심 문제, 촉발 요인, 유지 요인, 강점 및 보호 요인)
+  2. 권장 상담이론 및 임상적·학술적 근거 (반드시 아래 내용을 구체적으로 작성):
+     - 핵심 작용 기제 (이 이론이 내담자의 유지 요인을 어떻게 변화시키는지)
+     - 연구 및 임상 근거 (예: 해당 호소문제에 대한 근거기반 치료(EBT)로서의 효과성, 대표 이론가·학파 등)
+     - 내담자 특성·강점·${info.totalSessions}회기 단기/중기 구조와의 적합성
+     - 대안 이론 비교 (필요 시 병행·전환 고려할 수 있는 다른 이론 1가지와 이유)
+  3. 단기/장기 상담 목표
+  4. 전체 ${info.totalSessions}회기 로드맵 표 (.prose-table 클래스 사용).
 
 [입력 정보]
 - 이니셜: ${info.initials}
@@ -1028,7 +1173,7 @@
 `;
 
       try {
-        setLoading(true, '1단계: 사례개념화 및 상담계획서를 작성하고 있습니다...');
+        setLoading(true, '1단계: 사례개념화, 이론적 근거 및 상담계획서를 작성하고 있습니다...');
         const raw = await callGemini(prompt);
         stage1RawText = sanitizeHtml(raw);
         document.getElementById('content-stage1').innerHTML = stage1RawText;
@@ -1058,7 +1203,7 @@
       const prompt = `
 당신은 15년 경력의 임상/상담심리 전문가이자 수퍼바이저입니다.
 아래 기존 [1단계 사례개념화 및 상담계획서]를 검토하고, 상담자의 수정 요청 사항을 정확히 반영하여 수정본을 순수 HTML 조각(\`\`\`html 없이)으로 다시 작성해 주세요.
-- 수정 요청으로 총 회기 수가 변경되면 로드맵 표도 그에 맞춰 조정하세요.
+- 수정 요청으로 총 회기 수나 이론이 변경되면 이론적 근거와 로드맵 표도 그에 맞춰 조정하세요.
 - 기존 형식(.prose-table 등)과 [가설] 표기 원칙을 유지하세요.
 
 [기존 1단계 내용]
@@ -1102,7 +1247,7 @@ ${feedback}
 아래 기존 사례개념화 및 상담계획서를 바탕으로:
 1. 1~${completed}회기까지의 기존 진행 맥락은 '[기존 진행 유지]'로 요약 보존하고,
 2. 맨 위에 '[중간 방향성 변경 반영: ${completed + 1}회기부터 새 계획 적용]' 배지를 표시한 뒤,
-3. 남은 ${completed + 1}~${total}회기의 사례개념화 보완, 상담 목표, 로드맵 표(.prose-table)를 새롭게 재구성해 주세요.
+3. 남은 ${completed + 1}~${total}회기의 사례개념화 보완, 이론적 근거 업데이트, 상담 목표, 로드맵 표(.prose-table)를 새롭게 재구성해 주세요.
 (\`\`\`html 없이 순수 HTML 조각으로만 출력)
 
 [기존 1단계 내용]
@@ -1127,7 +1272,7 @@ ${reason}
       }
     }
 
-    /* ===== Stage 2: Full Worksheets & Counselor Guides ===== */
+    /* ===== Stage 2: Full Worksheets & Counselor Guides (with Worksheet Sources) ===== */
     async function runStage2() {
       syncStage1Text();
       const initials = document.getElementById('initials').value.trim() || 'A';
@@ -1163,13 +1308,14 @@ ${stage1RawText}
 - 머리말: 내담자(${initials}) | 권장 이론 | 소요 시간(약 50분) / 핵심 목표 / 추천 심리척도
 - 1. 회기 진행표 (.prose-table: 도입 5~10분 / 전개 25~30분 / 과제 부여 5~10분 / 마무리 5분 — 각 단계별 핵심 내용 및 발문 예시)
 - 2. 상담자 유의사항 (주의할 반응·저항 / 수퍼바이저 코멘트)
+- 3. 활동지 출처 및 이론적 근거 (필수: 해당 회기 활동지가 어떤 이론·기법·대표 저서/워크시트/척도에서 유래했는지 구체적으로 명시. 예: "Beck(2011) Cognitive Behavior Therapy의 사고기록지 기반 응용", "Hayes et al.(1999) ACT 가치 나침반 기법 응용" 등. 특정 원전을 단정하기 어려우면 "[일반화된 임상 기법 기반 응용]"이라고 투명하게 표기)
 
 [1단계 사례개념화]
 ${stage1RawText}
 `;
 
       try {
-        setLoading(true, `2단계: 내담자용 활동지(1~${totalSessions}회기)와 상담자용 가이드를 생성하고 있습니다...`);
+        setLoading(true, `2단계: 내담자용 활동지(1~${totalSessions}회기)와 출처가 포함된 상담자용 가이드를 생성하고 있습니다...`);
         const [clientHtml, counselorHtml] = await Promise.all([
           callGemini(clientPrompt),
           callGemini(counselorPrompt)
@@ -1191,7 +1337,7 @@ ${stage1RawText}
       }
     }
 
-    /* ===== Single Next-Session Worksheet Generator ===== */
+    /* ===== Single Next-Session Worksheet Generator (with Worksheet Sources) ===== */
     async function generateSingleWorksheet() {
       syncStage1Text();
       if (!stage1RawText) {
@@ -1237,6 +1383,7 @@ ${prevContext || '(별도 메모 없음 - 계획서 로드맵 기준으로 작�
 - 머리말: 내담자(${initials}) | 권장 이론 | 소요 시간(약 50분) / 핵심 목표 / 추천 심리척도
 - 1. 회기 진행표 (.prose-table: 도입 / 전개 / 과제 부여 / 마무리)
 - 2. 상담자 유의사항 (직전 회기 반응 고려한 코멘트)
+- 3. 활동지 출처 및 이론적 근거 (필수: 해당 활동지가 어떤 이론·기법·대표 저서/워크시트/척도에서 유래했는지 구체적으로 명시. 특정 원전을 단정하기 어려우면 "[일반화된 임상 기법 기반 응용]"이라고 표기)
 
 [사례개념화 및 계획서]
 ${stage1RawText}
@@ -1246,7 +1393,7 @@ ${prevContext || '(별도 메모 없음 - 계획서 로드맵 기준으로 작�
 `;
 
       try {
-        setLoading(true, `직전 회기 내용을 반영해 ${sessionNum}회기 맞춤형 활동지·가이드를 생성하고 있습니다...`);
+        setLoading(true, `직전 회기 내용을 반영해 ${sessionNum}회기 맞춤형 활동지·가이드(출처 포함)를 생성하고 있습니다...`);
         const [clientHtml, counselorHtml] = await Promise.all([
           callGemini(clientPrompt),
           callGemini(counselorPrompt)
@@ -1334,22 +1481,28 @@ ${memo || '(별도 메모 없음 - 계획서 기준으로 작성)'}
       }
     }
 
-    /* ===== Stage 5: Psychological Assessment Analysis ===== */
+    /* ===== Stage 5: Psychological Assessment Analysis (Single & Full Battery) ===== */
     async function analyzeAssessment() {
-      const testName = document.getElementById('testName').value.trim();
-      const testDate = document.getElementById('testDate').value.trim();
-      const testScores = document.getElementById('testScores').value.trim();
+      const testType = document.querySelector('input[name="testType"]:checked').value;
       const initials = document.getElementById('initials').value.trim() || 'A';
+      let prompt = '';
+      let loadingLabel = '';
 
-      if (!testName || !testScores) {
-        alert('검사명과 점수(소견)를 입력해 주세요.');
-        return;
-      }
-      if (!checkFieldsForPII([['검사명', testName], ['점수 및 주요 소견', testScores]])) return;
+      if (testType === 'single') {
+        const testName = document.getElementById('testName').value.trim();
+        const testDate = document.getElementById('testDate').value.trim();
+        const testScores = document.getElementById('testScores').value.trim();
 
-      const prompt = `
+        if (!testName || !testScores) {
+          alert('검사명과 점수(소견)를 입력해 주세요.');
+          return;
+        }
+        if (!checkFieldsForPII([['검사명', testName], ['점수 및 주요 소견', testScores]])) return;
+
+        loadingLabel = `${testName} 심리검사 결과를 분석하고 있습니다...`;
+        prompt = `
 당신은 15년 경력의 임상심리전문가 및 상담 수퍼바이저입니다.
-아래 비식별 내담자(${initials})의 심리검사 결과를 임상적으로 객관적이고 균형 있게 분석해 순수 HTML 조각(\`\`\`html 없이)으로 작성해 주세요.
+아래 비식별 내담자(${initials})의 단일/소수 심리검사 결과를 임상적으로 객관적이고 균형 있게 분석해 순수 HTML 조각(\`\`\`html 없이)으로 작성해 주세요.
 
 [주의사항]
 - 의학적 최종 진단명을 단정하지 말고, 반드시 '수준 시사', '[가설]', '추가 탐색 필요' 등의 전문적 표현을 사용하세요.
@@ -1370,9 +1523,62 @@ ${memo || '(별도 메모 없음 - 계획서 기준으로 작성)'}
 [참고: 현재 사례개념화 요약]
 ${stage1RawText ? stage1RawText.slice(0, 1500) : '(아직 1단계 사례개념화 없음)'}
 `;
+      } else {
+        const bDate = document.getElementById('batteryDate').value.trim();
+        const bAtt = document.getElementById('batteryAttitude').value.trim();
+        const bCog = document.getElementById('batteryCognitive').value.trim();
+        const bObj = document.getElementById('batteryObjective').value.trim();
+        const bProj = document.getElementById('batteryProjective').value.trim();
+        const bOther = document.getElementById('batteryOther').value.trim();
+
+        if (!bCog && !bObj && !bProj && !bOther) {
+          alert('풀배터리 검사 영역 중 최소 1개 이상 입력해 주세요.');
+          return;
+        }
+        if (!checkFieldsForPII([
+          ['실시 시점/사유', bDate],
+          ['수검 태도', bAtt],
+          ['인지·지능 검사', bCog],
+          ['객관적 성격·정서 검사', bObj],
+          ['투사 검사', bProj],
+          ['기타 검사', bOther]
+        ])) return;
+
+        loadingLabel = '풀배터리(종합심리평가) 결과를 통합 분석하고 있습니다...';
+        prompt = `
+당신은 15년 경력의 임상심리전문가 및 상담 수퍼바이저입니다.
+아래 비식별 내담자(${initials})의 **풀배터리(종합심리평가)** 결과를 영역 간 교차 검증하며 통합적으로 분석해 순수 HTML 조각(\`\`\`html 없이)으로 작성해 주세요.
+
+[주의사항]
+- 의학적 최종 진단명을 단정하지 말고, 반드시 '가능성 시사', '[가설]', '추가 탐색 필요' 등의 전문적 표현을 사용하세요.
+- 자살·자해·중증 위험 지표가 보이면 최우선으로 안전 확인 권고 박스를 띄우세요.
+
+[필수 포함 섹션]
+1. 풀배터리 검사 요약 표 (.prose-table: 영역 / 실시 검사 / 핵심 결과 및 특징)
+2. 영역별 통합 임상 해석
+   - 인지적 기능 및 자원 (잠재력 대비 현재 기능 효율성)
+   - 정서 상태, 스트레스 취약성 및 방어기제
+   - 대인관계 양상, 애착/대상관계 및 자기상
+3. 검사 간 일치·불일치 분석 (예: 객관적 검사 vs 투사 검사, 표면적 태도 vs 내면 역동)
+4. 내담자의 강점 및 보호 요인
+5. 상담 전략 및 우선순위 제안 (수퍼바이저 코멘트, 주의할 전이/저항)
+6. 향후 추적 평가 및 의뢰(필요 시 정신건강의학과 협진 등) 제안
+
+[풀배터리 입력 정보]
+- 실시 시점 / 의뢰 사유: ${bDate || '미기재'}
+- 수검 태도 관찰: ${bAtt || '미기재'}
+- 인지·지능 검사: ${bCog || '미입력'}
+- 객관적 성격·정서 검사: ${bObj || '미입력'}
+- 투사 검사: ${bProj || '미입력'}
+- 기타 검사/소견: ${bOther || '미입력'}
+
+[참고: 현재 사례개념화 요약]
+${stage1RawText ? stage1RawText.slice(0, 1500) : '(아직 1단계 사례개념화 없음)'}
+`;
+      }
 
       try {
-        setLoading(true, `${testName} 심리검사 결과를 분석하고 있습니다...`);
+        setLoading(true, loadingLabel);
         const raw = await callGemini(prompt);
         document.getElementById('content-assessment').innerHTML = sanitizeHtml(raw);
         enableApplyTestBtn();
@@ -1396,7 +1602,7 @@ ${stage1RawText ? stage1RawText.slice(0, 1500) : '(아직 1단계 사례개념�
 
       const prompt = `
 당신은 15년 경력의 임상/상담심리 수퍼바이저입니다.
-아래 기존 [1단계 사례개념화 및 상담계획서]에 새로 분석된 [심리검사 결과]를 통합 반영하여 사례개념화와 회기별 로드맵(.prose-table)을 업데이트해 주세요.
+아래 기존 [1단계 사례개념화 및 상담계획서]에 새로 분석된 [심리검사 결과]를 통합 반영하여 사례개념화, 이론적 근거, 회기별 로드맵(.prose-table)을 업데이트해 주세요.
 - 맨 위에 '[심리검사 결과 통합 반영됨]' 배지를 표시하세요.
 - 순수 HTML 조각(\`\`\`html 없이)으로 출력하세요.
 
