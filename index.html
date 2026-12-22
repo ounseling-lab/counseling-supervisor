@@ -12,10 +12,227 @@
       background-color: #f6f7f9;
       color: #1e293b;
     }
+
+    /* ===== 사례개념화(1~3번) 전용 시각화 스타일 ===== */
+    #content-stage1 {
+      color: #1e293b;
+      line-height: 1.65;
+    }
+    .cc-header {
+      background: linear-gradient(135deg, #1e3a5f 0%, #2c5282 100%);
+      color: #ffffff;
+      padding: 1.15rem 1.4rem;
+      border-radius: 0.75rem;
+      margin-bottom: 1.25rem;
+      box-shadow: 0 2px 6px rgba(30, 58, 95, 0.15);
+    }
+    .cc-header h2 {
+      font-size: 1.125rem;
+      font-weight: 700;
+      margin: 0;
+      color: #fff;
+    }
+    .cc-header .cc-meta {
+      font-size: 0.78rem;
+      color: #dbeafe;
+      margin-top: 0.35rem;
+    }
+    .cc-section {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 0.75rem;
+      padding: 1.25rem 1.35rem;
+      margin-bottom: 1.25rem;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+    .cc-section-title {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: #1e3a5f;
+      padding-bottom: 0.65rem;
+      margin-bottom: 0.95rem;
+      border-bottom: 2px solid #e2e8f0;
+    }
+    .cc-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 1.5rem;
+      height: 1.5rem;
+      border-radius: 9999px;
+      background-color: #1e3a5f;
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    /* 사례개념화 흐름도 (도형 다이어그램) */
+    .cc-flow {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr auto 1fr;
+      gap: 0.5rem;
+      align-items: stretch;
+      margin-bottom: 0.85rem;
+    }
+    @media (max-width: 768px) {
+      .cc-flow {
+        grid-template-columns: 1fr;
+      }
+      .cc-arrow {
+        transform: rotate(90deg);
+        padding: 0.15rem 0;
+      }
+    }
+    .cc-flow-box {
+      border-radius: 0.625rem;
+      padding: 0.85rem 0.95rem;
+      font-size: 0.83rem;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+    }
+    .cc-flow-box.trigger {
+      background: #fffbeb;
+      border-color: #fcd34d;
+      border-top: 3px solid #f59e0b;
+    }
+    .cc-flow-box.core {
+      background: #fef2f2;
+      border-color: #fca5a5;
+      border-top: 3px solid #ef4444;
+    }
+    .cc-flow-box.maintain {
+      background: #f0f9ff;
+      border-color: #7dd3fc;
+      border-top: 3px solid #0284c7;
+    }
+    .cc-flow-label {
+      font-weight: 700;
+      font-size: 0.78rem;
+      margin-bottom: 0.35rem;
+      display: block;
+    }
+    .cc-flow-box.trigger .cc-flow-label { color: #b45309; }
+    .cc-flow-box.core .cc-flow-label { color: #b91c1c; }
+    .cc-flow-box.maintain .cc-flow-label { color: #0369a1; }
+    .cc-arrow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #64748b;
+    }
+    .cc-strength-box {
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      border-left: 4px solid #10b981;
+      border-radius: 0.5rem;
+      padding: 0.75rem 1rem;
+      font-size: 0.84rem;
+      color: #064e3b;
+    }
+    .cc-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+    }
+    .cc-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.85rem;
+    }
+    @media (max-width: 768px) {
+      .cc-grid-3, .cc-grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+    .cc-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 0.625rem;
+      padding: 0.85rem 1rem;
+      font-size: 0.83rem;
+    }
+    .cc-card-title {
+      font-weight: 700;
+      font-size: 0.8rem;
+      color: #334155;
+      margin-bottom: 0.4rem;
+    }
+    .cc-goal-short {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-top: 3px solid #2563eb;
+      border-radius: 0.625rem;
+      padding: 0.9rem 1rem;
+      font-size: 0.84rem;
+    }
+    .cc-goal-long {
+      background: #f5f3ff;
+      border: 1px solid #ddd6fe;
+      border-top: 3px solid #7c3aed;
+      border-radius: 0.625rem;
+      padding: 0.9rem 1rem;
+      font-size: 0.84rem;
+    }
+    .cc-section ul {
+      margin: 0.25rem 0 0 1.15rem;
+      list-style-type: disc;
+    }
+    .cc-section li {
+      margin-bottom: 0.25rem;
+    }
+
+    /* ===== 4. 로드맵 아코디언 (클릭 시 열림, 인쇄 시 자동 펼침) ===== */
+    details.roadmap-accordion {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 0.75rem;
+      overflow: hidden;
+      margin-top: 1rem;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+    details.roadmap-accordion > summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 1rem 1.25rem;
+      background: #f1f5f9;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 700;
+      color: #1e3a5f;
+      font-size: 0.95rem;
+      user-select: none;
+      transition: background-color 0.15s ease;
+    }
+    details.roadmap-accordion > summary:hover {
+      background: #e2e8f0;
+    }
+    details.roadmap-accordion > summary::-webkit-details-marker {
+      display: none;
+    }
+    details.roadmap-accordion > summary .accordion-icon {
+      transition: transform 0.2s ease;
+      font-size: 0.8rem;
+      color: #475569;
+      font-weight: 600;
+    }
+    details.roadmap-accordion[open] > summary .accordion-icon {
+      transform: rotate(180deg);
+    }
+    details.roadmap-accordion .accordion-body {
+      padding: 1rem 1.25rem;
+      border-top: 1px solid #cbd5e1;
+    }
+
     @media print {
       @page {
         size: A4;
-        margin: 15mm;
+        margin: 14mm;
       }
       body {
         background: #fff !important;
@@ -29,6 +246,18 @@
         padding: 0 !important;
         box-shadow: none !important;
         border: none !important;
+      }
+      /* 인쇄 시 접혀있는 로드맵도 항상 전체 내용이 보이도록 강제 표시 */
+      details.roadmap-accordion > .accordion-body {
+        display: block !important;
+      }
+      details.roadmap-accordion > summary .accordion-icon,
+      details.roadmap-accordion > summary .accordion-hint {
+        display: none !important;
+      }
+      .cc-section, .cc-flow-box, .cc-card, .cc-goal-short, .cc-goal-long {
+        break-inside: avoid;
+        page-break-inside: avoid;
       }
       .page-break {
         page-break-after: always;
@@ -50,7 +279,7 @@
       width: 100%;
       border-collapse: collapse;
       margin: 0.75rem 0;
-      font-size: 0.875rem;
+      font-size: 0.85rem;
     }
     .prose-table th, .prose-table td, th, td {
       border: 1px solid #cbd5e1;
@@ -79,7 +308,7 @@
     <div class="max-w-7xl mx-auto px-4 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
       <div>
         <h1 class="text-xl font-bold tracking-tight">상담-수퍼바이저 AI</h1>
-        <p class="text-xs text-slate-200 mt-0.5">12회기 세트 병렬 로드맵 · 활동지/가이드 통합 방 · 친절한 한글 에러 안내 · 12초 타임아웃 빠른 전환</p>
+        <p class="text-xs text-slate-200 mt-0.5">시각화 사례개념화 흐름도 · 접기/펼치기 로드맵(인쇄 시 전체 출력) · 12회기 세트 병렬 생성</p>
       </div>
       <div class="flex items-center gap-2">
         <input id="apiKeyInput" type="password" placeholder="Gemini API 키 입력"
@@ -274,7 +503,7 @@
         </p>
       </div>
 
-      <!-- Toolbar & Tabs (Merged into 4 clean tabs) -->
+      <!-- Toolbar & Tabs -->
       <div id="outputControls" class="no-print bg-white border border-slate-200 rounded-t-xl px-4 py-3 flex flex-wrap items-center justify-between gap-2">
         <div class="flex flex-wrap gap-1.5">
           <button onclick="switchTab('stage1')" id="tab-stage1"
@@ -295,7 +524,7 @@
           </button>
         </div>
         <div class="flex flex-wrap items-center gap-1.5">
-          <button onclick="window.print()" id="btnPrint"
+          <button onclick="printWithAllExpanded()" id="btnPrint"
             class="text-xs font-medium px-2.5 py-1.5 rounded-md border border-slate-300 bg-white text-slate-700 hover:bg-slate-50">
             인쇄 / PDF
           </button>
@@ -315,7 +544,7 @@
         <div id="placeholder" class="h-full flex flex-col items-center justify-center text-center text-slate-400 py-16">
           <div class="text-4xl mb-3">📋</div>
           <p class="text-sm font-medium text-slate-600">왼쪽에 비식별 내담자 정보를 입력한 뒤<br /><strong>[1단계: 사례개념화 및 전체 회기 로드맵 생성]</strong>을 눌러 주세요.</p>
-          <p class="text-xs mt-2">12회기 단위로 세트가 구성되며, 13회기 이상은 병렬로 동시에 생성됩니다.</p>
+          <p class="text-xs mt-2">1~3번은 도형과 카드로 한눈에 정리되고, 4번 로드맵은 클릭 시 펼쳐집니다.</p>
         </div>
 
         <div id="loading" class="hidden h-full flex flex-col items-center justify-center text-center py-16">
@@ -379,10 +608,8 @@
               <span id="currentSessionBadge" class="text-xs font-bold px-2.5 py-1 rounded bg-white border border-emerald-300 text-emerald-800">회기 미선택</span>
             </div>
 
-            <!-- Single unified row of session buttons -->
             <div id="sessionButtons" class="flex flex-wrap gap-1.5"></div>
 
-            <!-- View toggle buttons inside the unified room -->
             <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-emerald-200">
               <div class="flex flex-wrap gap-1.5">
                 <button type="button" id="subtab-client" onclick="switchSessionSubView('client')"
@@ -539,7 +766,18 @@
     let worksheetsMap = {};
     let guidesMap = {};
     let selectedSession = null;
-    let sessionSubView = 'client'; // 'client' | 'counselor' | 'both'
+    let sessionSubView = 'client';
+
+    /* ===== Print helper: force-open details before printing ===== */
+    function printWithAllExpanded() {
+      const detailsList = document.querySelectorAll('details.roadmap-accordion');
+      const prevStates = Array.from(detailsList).map(d => d.open);
+      detailsList.forEach(d => { d.open = true; });
+      window.print();
+      setTimeout(() => {
+        detailsList.forEach((d, idx) => { d.open = prevStates[idx]; });
+      }, 300);
+    }
 
     /* ===== Loading Live Elapsed Timer ===== */
     let loadingTimerId = null;
@@ -1122,7 +1360,6 @@ ${prevContext || '(별도 메모 없음 - 로드맵 기준으로 작성)'}
       document.getElementById('currentCaseBadge').textContent = `불러옴: ${c.initials}`;
       document.getElementById('currentCaseBadge').className = 'text-[11px] font-semibold px-2 py-0.5 rounded bg-blue-100 text-blue-800';
 
-      // 항상 1번 사례개념화 화면(없으면 안내 문구)이 첫 화면으로 열리도록 고정
       if (stage1RawText) {
         document.getElementById('placeholder').classList.add('hidden');
         switchTab('stage1');
@@ -1284,11 +1521,10 @@ ${prevContext || '(별도 메모 없음 - 로드맵 기준으로 작성)'}
       return key;
     }
 
-    /* ===== 친절한 한글 에러 해석기 (사용자 입장 안내) ===== */
+    /* ===== 친절한 한글 에러 해석기 ===== */
     function formatFriendlyError(status, rawMsg) {
       const msg = (rawMsg || '').toLowerCase();
 
-      // 1. 404 오류: 모델 이름 변경 또는 지원 종료
       if (status === 404 || /not found|not supported/i.test(msg)) {
         return `[원인] 현재 프로그램에 설정된 AI 모델을 구글 서버에서 찾을 수 없습니다. (모델 이름 변경 또는 지원 종료)\n\n` +
                `[해결 방법]\n` +
@@ -1297,7 +1533,6 @@ ${prevContext || '(별도 메모 없음 - 로드맵 기준으로 작성)'}
                `(원본 오류 코드: 404 / ${rawMsg})`;
       }
 
-      // 2. 무료 API 일일 사용량(Quota) 초과
       if (/quota|exceeded|rate limit|per day/i.test(msg)) {
         return `[원인] 오늘 사용할 수 있는 무료 API 호출 한도를 모두 사용했습니다.\n\n` +
                `[해결 방법]\n` +
@@ -1307,7 +1542,6 @@ ${prevContext || '(별도 메모 없음 - 로드맵 기준으로 작성)'}
                `(참고용 원본 오류: ${rawMsg})`;
       }
 
-      // 3. 서버 일시 혼잡 / 과부하 / 타임아웃
       if (status === 503 || status === 504 || status === 429 || /high demand|overloaded|unavailable|시간 초과/i.test(msg)) {
         return `[원인] 현재 AI 서버에 사용자가 몰려 일시적으로 응답이 지연되고 있습니다.\n\n` +
                `[해결 방법]\n` +
@@ -1316,7 +1550,6 @@ ${prevContext || '(별도 메모 없음 - 로드맵 기준으로 작성)'}
                `(참고용 원본 오류: ${rawMsg})`;
       }
 
-      // 4. API 키가 틀렸거나 권한이 없는 경우
       if (status === 400 || status === 401 || status === 403 || /api key|invalid|permission|unauthenticated/i.test(msg)) {
         return `[원인] 입력하신 Gemini API 키가 잘못되었거나, 복사할 때 공백이 들어갔을 수 있습니다.\n\n` +
                `[해결 방법]\n` +
@@ -1325,7 +1558,6 @@ ${prevContext || '(별도 메모 없음 - 로드맵 기준으로 작성)'}
                `(참고용 원본 오류: ${rawMsg})`;
       }
 
-      // 5. 네트워크 / 인터넷 연결 끊김
       if (/failed to fetch|network|timeout/i.test(msg)) {
         return `[원인] 인터넷 연결이 불안정하거나 브라우저가 요청을 차단했습니다.\n\n` +
                `[해결 방법]\n` +
@@ -1334,7 +1566,6 @@ ${prevContext || '(별도 메모 없음 - 로드맵 기준으로 작성)'}
                `(참고용 원본 오류: ${rawMsg})`;
       }
 
-      // 6. 그 외 알 수 없는 오류
       return `[원인] 요청을 처리하는 중 일시적인 오류가 발생했습니다.\n\n` +
              `[해결 방법]\n` +
              `1) 페이지를 새로고침(Ctrl + Shift + R)한 뒤 다시 시도해 주세요.\n` +
@@ -1454,9 +1685,83 @@ ${prevContext || '(별도 메모 없음 - 로드맵 기준으로 작성)'}
       }
     }
 
-    /* ===== Stage 1: 12회기 세트 병렬 분할 로드맵 생성 ===== */
+    /* ===== Stage 1 Visual Template Prompt Helper ===== */
+    function getVisualConceptPrompt(infoText, totalSessions, extraInstruction = '') {
+      return `
+당신은 15년 경력의 임상/상담심리 전문가이자 수퍼바이저입니다.
+아래 내용을 바탕으로 [1단계] 사례개념화(1~3번)를 **반드시 아래 HTML 클래스 구조 그대로** 사용하여 시각적으로 깔끔하고 가독성 높게 작성해 주세요.
+(주의: **회기별 로드맵 표는 따로 생성하므로 여기서는 절대 작성하지 마세요.** 코드블록(\`\`\`html) 없이 순수 HTML만 출력하세요.)
+
+${extraInstruction}
+
+[반드시 지킬 HTML 구조]
+<div class="cc-header">
+  <h2>[상담-이니셜] 연령/직업 - 핵심 호소 키워드 (총 ${totalSessions}회기)</h2>
+  <div class="cc-meta">위험성 수준 · 권장 이론 · 핵심 요약 한 줄</div>
+</div>
+
+<div class="cc-section">
+  <div class="cc-section-title"><span class="cc-badge">1</span> 사례개념화 요약 (핵심 도식)</div>
+  <div class="cc-flow">
+    <div class="cc-flow-box trigger">
+      <span class="cc-flow-label">⚡ 촉발 요인</span>
+      <ul><li>(핵심 사건/배경 1~2줄 요약)</li></ul>
+    </div>
+    <div class="cc-arrow">→</div>
+    <div class="cc-flow-box core">
+      <span class="cc-flow-label">🎯 핵심 문제</span>
+      <ul><li>(중심 증상/인지·정서 패턴 1~2줄 요약)</li></ul>
+    </div>
+    <div class="cc-arrow">→</div>
+    <div class="cc-flow-box maintain">
+      <span class="cc-flow-label">🔄 유지 요인</span>
+      <ul><li>(악순환 행동/회피/환경 요인 1~2줄 요약)</li></ul>
+    </div>
+  </div>
+  <div class="cc-strength-box">
+    <strong>🌱 강점 및 보호 요인:</strong> (내담자의 자원, 지지체계, 상담 동기 등 핵심만 간결히)
+  </div>
+</div>
+
+<div class="cc-section">
+  <div class="cc-section-title"><span class="cc-badge">2</span> 권장 상담이론 및 임상적·학술적 근거</div>
+  <div class="cc-grid-3">
+    <div class="cc-card">
+      <div class="cc-card-title">💡 핵심 치료 기제</div>
+      (이론명과 핵심 작용 원리를 2~3줄로 명확히)
+    </div>
+    <div class="cc-card">
+      <div class="cc-card-title">📚 연구 및 임상 근거</div>
+      (근거 기반 효과성을 핵심만 2~3줄로 요약)
+    </div>
+    <div class="cc-card">
+      <div class="cc-card-title">⏱️ ${totalSessions}회기 적합성</div>
+      (왜 ${totalSessions}회기 구조에 적합한지 2~3줄로 설명)
+    </div>
+  </div>
+</div>
+
+<div class="cc-section">
+  <div class="cc-section-title"><span class="cc-badge">3</span> 단기 / 장기 상담 목표</div>
+  <div class="cc-grid-2">
+    <div class="cc-goal-short">
+      <div class="cc-card-title" style="color:#1d4ed8;">🚩 단기 목표 (초·중기)</div>
+      <ul><li>(구체적·측정 가능한 목표 2~3개)</li></ul>
+    </div>
+    <div class="cc-goal-long">
+      <div class="cc-card-title" style="color:#6d28d9;">🏆 장기 목표 (중·종결기)</div>
+      <ul><li>(지속 가능한 변화 목표 2~3개)</li></ul>
+    </div>
+  </div>
+</div>
+
+${infoText}
+`;
+    }
+
+    /* ===== Stage 1: 12회기 세트 병렬 분할 로드맵 (접기/펼치기 아코디언) ===== */
     async function buildFullRoadmapTable(totalSessions, conceptSummary) {
-      const CHUNK_SIZE = 12; // 12회기 1세트 기준
+      const CHUNK_SIZE = 12;
       const chunks = [];
 
       for (let start = 1; start <= totalSessions; start += CHUNK_SIZE) {
@@ -1490,21 +1795,32 @@ ${conceptSummary.slice(0, 2500)}
 
       return `
 <div id="roadmap-section">
-  <h3>4. 전체 ${totalSessions}회기 상담 로드맵</h3>
-  <table class="prose-table">
-    <thead>
-      <tr>
-        <th style="width:10%;">회기</th>
-        <th style="width:12%;">단계</th>
-        <th style="width:24%;">핵심 주제</th>
-        <th style="width:32%;">주요 개입·기법</th>
-        <th style="width:22%;">과제 및 척도</th>
-      </tr>
-    </thead>
-    <tbody>
-      ${allRowsHtml}
-    </tbody>
-  </table>
+  <details class="roadmap-accordion">
+    <summary>
+      <span class="flex items-center gap-2">
+        <span class="cc-badge" style="background-color:#334155;">4</span>
+        <span>전체 ${totalSessions}회기 상담 로드맵</span>
+        <span class="accordion-hint text-[11px] font-medium text-slate-500 ml-1">(클릭하여 펼치기 / 인쇄 시 전체 자동 출력)</span>
+      </span>
+      <span class="accordion-icon">▼</span>
+    </summary>
+    <div class="accordion-body">
+      <table class="prose-table">
+        <thead>
+          <tr>
+            <th style="width:10%;">회기</th>
+            <th style="width:12%;">단계</th>
+            <th style="width:24%;">핵심 주제</th>
+            <th style="width:32%;">주요 개입·기법</th>
+            <th style="width:22%;">과제 및 척도</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${allRowsHtml}
+        </tbody>
+      </table>
+    </div>
+  </details>
 </div>`;
     }
 
@@ -1539,17 +1855,7 @@ ${conceptSummary.slice(0, 2500)}
       ];
       if (!checkFieldsForPII(fieldsToCheck)) return;
 
-      const conceptPrompt = `
-당신은 15년 경력의 임상/상담심리 전문가이자 수퍼바이저입니다.
-아래 비식별 내담자 정보를 바탕으로 [1단계] 사례개념화, 이론적 근거, 상담 목표를 순수 HTML 조각(\`\`\`html 없이)으로 작성해 주세요.
-(주의: **회기별 로드맵 표는 다음 단계에서 따로 생성할 것이므로 여기서는 절대 작성하지 마세요.**)
-
-필수 섹션:
-- 추천 제목: [상담-${info.initials}] ${info.demo || '내담자'} - 핵심 키워드 (총 ${totalSessions}회기)
-- 1. 사례개념화 요약 (핵심 문제, 촉발 요인, 유지 요인, 강점 및 보호 요인)
-- 2. 권장 상담이론 및 임상적·학술적 근거 (핵심 기제, 연구 근거, ${totalSessions}회기 적합성)
-- 3. 단기/장기 상담 목표
-
+      const infoBlock = `
 [입력 정보]
 - 이니셜: ${info.initials} / 성별·연령·직업: ${info.demo}
 - 주 호소문제: ${info.chiefComplaint}
@@ -1560,11 +1866,12 @@ ${conceptSummary.slice(0, 2500)}
 - 강점/보호 요인: ${info.strengths}
 - 초기 심리검사: ${info.initialTestInfo || '없음'}
 - 기타 정보: ${info.extraNotes || '없음'}
+- 가설 추론 허용: ${info.allowHypothesis ? '예 (부족한 정보는 [가설] 표시)' : '아니오'}
 `;
 
       try {
-        setLoading(true, '1단계: 사례개념화 및 이론적 근거를 작성하고 있습니다...');
-        const conceptHtml = sanitizeHtml(await callGemini(conceptPrompt));
+        setLoading(true, '1단계: 사례개념화 흐름도 및 이론적 근거를 작성하고 있습니다...');
+        const conceptHtml = sanitizeHtml(await callGemini(getVisualConceptPrompt(infoBlock, totalSessions)));
         const roadmapHtml = await buildFullRoadmapTable(totalSessions, conceptHtml);
 
         stage1RawText = conceptHtml + '\n' + roadmapHtml;
@@ -1587,7 +1894,7 @@ ${conceptSummary.slice(0, 2500)}
       const totalSessions = Math.max(1, Math.min(30, parseInt(document.getElementById('totalSessions').value, 10) || 12));
       try {
         setLoading(true, `전체 ${totalSessions}회기 로드맵 표를 병렬 생성하고 있습니다...`);
-        const conceptOnly = stage1RawText.replace(/<div id="roadmap-section">[\s\S]*?<\/div>/i, '').trim();
+        const conceptOnly = stage1RawText.replace(/<div id="roadmap-section">[\s\S]*?<\/div>\s*$/i, '').trim();
         const roadmapHtml = await buildFullRoadmapTable(totalSessions, conceptOnly);
         stage1RawText = conceptOnly + '\n' + roadmapHtml;
         document.getElementById('content-stage1').innerHTML = stage1RawText;
@@ -1608,18 +1915,10 @@ ${conceptSummary.slice(0, 2500)}
       if (!checkFieldsForPII([['수정 요청', feedback]])) return;
 
       const totalSessions = Math.max(1, Math.min(30, parseInt(document.getElementById('totalSessions').value, 10) || 12));
-      const prompt = `
-기존 사례개념화에 상담자의 수정 요청을 반영하여 **1~3번 섹션(사례개념화·이론적 근거·목표)**만 순수 HTML로 다시 작성해 주세요. (로드맵 표는 자동 재생성되므로 생략)
-
-[기존 내용]
-${stage1RawText.slice(0, 4000)}
-
-[수정 요청]
-${feedback}
-`;
+      const infoBlock = `[기존 내용]\n${stage1RawText.slice(0, 4000)}\n\n[상담자 수정 요청]\n${feedback}`;
       try {
         setLoading(true, '수정 요청 반영 중...');
-        const conceptHtml = sanitizeHtml(await callGemini(prompt));
+        const conceptHtml = sanitizeHtml(await callGemini(getVisualConceptPrompt(infoBlock, totalSessions, '상담자의 수정 요청을 충실히 반영하여 업데이트하세요.')));
         const roadmapHtml = await buildFullRoadmapTable(totalSessions, conceptHtml);
         stage1RawText = conceptHtml + '\n' + roadmapHtml;
         document.getElementById('content-stage1').innerHTML = stage1RawText;
@@ -1717,20 +2016,12 @@ ${memo || '(별도 메모 없음)'}
       const totalSessions = Math.max(1, Math.min(30, parseInt(document.getElementById('totalSessions').value, 10) || 12));
       const assessmentHtml = document.getElementById('content-assessment').innerHTML;
 
-      const prompt = `
-기존 사례개념화에 아래 심리검사 분석 결과를 통합해 **1~3번 섹션(사례개념화·이론적 근거·목표)**을 업데이트해 주세요. (순수 HTML만, 로드맵 표는 생략)
-
-[기존 사례개념화]
-${stage1RawText.slice(0, 3000)}
-
-[심리검사 분석 결과]
-${assessmentHtml.slice(0, 4000)}
-`;
+      const infoBlock = `[기존 사례개념화]\n${stage1RawText.slice(0, 3000)}\n\n[심리검사 분석 결과]\n${assessmentHtml.slice(0, 4000)}`;
       try {
         setLoading(true, '심리검사 결과를 1단계에 통합 반영 중...');
-        const conceptHtml = sanitizeHtml(await callGemini(prompt));
+        const conceptHtml = sanitizeHtml(await callGemini(getVisualConceptPrompt(infoBlock, totalSessions, '기존 사례개념화에 심리검사 분석 결과를 통합 반영하여 업데이트하세요.')));
         const roadmapHtml = await buildFullRoadmapTable(totalSessions, conceptHtml);
-        stage1RawText = `<p><strong>[심리검사 결과 통합 반영됨]</strong></p>` + conceptHtml + '\n' + roadmapHtml;
+        stage1RawText = `<div style="background:#eef2ff;border:1px solid #c7d2fe;color:#3730a3;padding:8px 12px;border-radius:8px;margin-bottom:10px;font-size:12px;font-weight:700;">✅ 심리검사 분석 결과가 통합 반영되었습니다.</div>` + conceptHtml + '\n' + roadmapHtml;
         document.getElementById('content-stage1').innerHTML = stage1RawText;
         setLoading(false);
         switchTab('stage1');
@@ -1741,11 +2032,25 @@ ${assessmentHtml.slice(0, 4000)}
       }
     }
 
-    /* ===== Word Export Helper ===== */
+    /* ===== Word Export Helper (always shows full roadmap content) ===== */
     function formatHtmlForWord(rawHtml) {
       const temp = document.createElement('div');
       temp.innerHTML = rawHtml;
-      temp.querySelectorAll('.no-print, button').forEach(el => el.remove());
+      temp.querySelectorAll('.no-print, button, .accordion-icon, .accordion-hint').forEach(el => el.remove());
+
+      // 워드 내보내기 시 <details>를 일반 <div>로 풀어서 전체 로드맵 표가 보이게 처리
+      temp.querySelectorAll('details').forEach(det => {
+        const wrapper = document.createElement('div');
+        wrapper.innerHTML = det.innerHTML;
+        const sum = wrapper.querySelector('summary');
+        if (sum) {
+          const heading = document.createElement('h3');
+          heading.textContent = sum.textContent.trim();
+          heading.style.cssText = 'color:#1e3a5f; margin-top:14pt; margin-bottom:6pt; font-weight:bold;';
+          sum.replaceWith(heading);
+        }
+        det.replaceWith(wrapper);
+      });
 
       temp.querySelectorAll('table').forEach(tbl => {
         tbl.setAttribute('border', '1');
@@ -1782,6 +2087,12 @@ ${assessmentHtml.slice(0, 4000)}
     @page { size: A4 portrait; margin: 18mm 15mm; }
     body { font-family: 'Malgun Gothic', '맑은 고딕', sans-serif; color: #1e293b; font-size: 10pt; line-height: 1.5; }
     .page-break { page-break-after: always; }
+    .cc-header { background:#1e3a5f; color:#fff; padding:10pt 12pt; margin-bottom:10pt; }
+    .cc-header h2 { color:#fff; margin:0; }
+    .cc-section { border:1pt solid #cbd5e1; padding:10pt; margin-bottom:10pt; }
+    .cc-section-title { font-weight:bold; color:#1e3a5f; border-bottom:1pt solid #cbd5e1; padding-bottom:4pt; margin-bottom:6pt; }
+    .cc-flow-box, .cc-card, .cc-goal-short, .cc-goal-long { border:1pt solid #cbd5e1; background:#f8fafc; padding:6pt 8pt; margin-bottom:6pt; }
+    .cc-strength-box { border:1pt solid #10b981; background:#ecfdf5; padding:6pt 8pt; }
   </style>
 </head>
 <body>${styledBody}</body>
@@ -1848,7 +2159,7 @@ ${assessmentHtml.slice(0, 4000)}
         notes: `${initials}_3_상담일지.html`,
         assessment: `${initials}_4_심리검사_분석결과.html`
       };
-      const fullHtml = `<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><title>${names[currentTab]}</title><style>body{font-family:'Noto Sans KR',sans-serif;color:#1e293b;padding:20px;line-height:1.5;} table,.prose-table{width:100%;border-collapse:collapse;margin:10px 0;font-size:13px;} th,td{border:1px solid #cbd5e1;padding:6px 8px;text-align:left;vertical-align:top;} th{background:#f1f5f9;}</style></head><body>${content}</body></html>`;
+      const fullHtml = `<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><title>${names[currentTab]}</title><style>body{font-family:'Noto Sans KR',sans-serif;color:#1e293b;padding:20px;line-height:1.6;} table,.prose-table{width:100%;border-collapse:collapse;margin:10px 0;font-size:13px;} th,td{border:1px solid #cbd5e1;padding:6px 8px;text-align:left;vertical-align:top;} th{background:#f1f5f9;} .cc-header{background:#1e3a5f;color:#fff;padding:16px;border-radius:10px;margin-bottom:16px;} .cc-header h2{margin:0;color:#fff;} .cc-section{border:1px solid #e2e8f0;border-radius:10px;padding:16px;margin-bottom:16px;} .cc-section-title{font-weight:bold;color:#1e3a5f;border-bottom:2px solid #e2e8f0;padding-bottom:8px;margin-bottom:12px;} .cc-flow{display:flex;gap:8px;align-items:stretch;margin-bottom:10px;} .cc-flow-box{flex:1;border:1px solid #cbd5e1;border-radius:8px;padding:10px;background:#f8fafc;font-size:13px;} .cc-strength-box{background:#ecfdf5;border:1px solid #a7f3d0;border-left:4px solid #10b981;border-radius:6px;padding:10px;font-size:13px;} .cc-grid-3,.cc-grid-2{display:flex;gap:10px;} .cc-card,.cc-goal-short,.cc-goal-long{flex:1;border:1px solid #cbd5e1;border-radius:8px;padding:10px;font-size:13px;}</style></head><body>${content}</body></html>`;
       const blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
