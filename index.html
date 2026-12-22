@@ -1119,10 +1119,28 @@ ${prevContext || '(별도 메모 없음 - 로드맵 기준으로 작성)'}
         if (!c.assessmentHtml.includes('분석 버튼을 눌러')) enableApplyTestBtn();
       }
 
-      document.getElementById('placeholder').classList.add('hidden');
       document.getElementById('currentCaseBadge').textContent = `불러옴: ${c.initials}`;
       document.getElementById('currentCaseBadge').className = 'text-[11px] font-semibold px-2 py-0.5 rounded bg-blue-100 text-blue-800';
-      switchTab(stage1RawText ? 'stage1' : 'assessment');
+
+      // 항상 1번 사례개념화 화면(없으면 안내 문구)이 첫 화면으로 열리도록 수정
+      if (stage1RawText) {
+        document.getElementById('placeholder').classList.add('hidden');
+        switchTab('stage1');
+      } else {
+        currentTab = 'stage1';
+        document.getElementById('placeholder').classList.remove('hidden');
+        ['stage1', 'session', 'notes', 'assessment'].forEach(t => {
+          document.getElementById(`view-${t}`).classList.add('hidden');
+          const btn = document.getElementById(`tab-${t}`);
+          if (t === 'stage1') {
+            btn.className = 'tab-btn px-2.5 py-1.5 text-xs font-semibold rounded-md bg-[#1e3a5f] text-white';
+          } else if (t === 'assessment') {
+            btn.className = 'tab-btn px-2.5 py-1.5 text-xs font-semibold rounded-md bg-indigo-50 text-indigo-700 hover:bg-indigo-100 border border-indigo-200';
+          } else {
+            btn.className = 'tab-btn px-2.5 py-1.5 text-xs font-semibold rounded-md bg-slate-100 text-slate-700 hover:bg-slate-200';
+          }
+        });
+      }
     }
 
     function startNewCase() {
