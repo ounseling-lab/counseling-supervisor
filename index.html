@@ -1349,8 +1349,8 @@ ${prevContext || '(별도 메모 없음 - 로드맵 기준으로 작성)'}
 
       const attempts = [
         { model: 'gemini-3.8-flash', waitMs: 0, label: '기본 모델(3.8-flash)' },
-        { model: 'gemini-2.5-flash', waitMs: 800, label: '대체 모델(2.5-flash)' },
-        { model: 'gemini-2.0-flash', waitMs: 1200, label: '보조 모델(2.0-flash)' }
+        { model: 'gemini-2.5-flash', waitMs: 1000, label: '대체 모델(2.5-flash)' },
+        { model: 'gemini-3.8-flash', waitMs: 2500, label: '기본 모델 재시도(3.8-flash)' }
       ];
       const parts = Array.isArray(promptOrParts) ? promptOrParts : [{ text: promptOrParts }];
       let lastStatus = 0;
