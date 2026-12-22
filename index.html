@@ -979,8 +979,8 @@
 
       const attempts = [
         { model: 'gemini-3.8-flash', waitMs: 0, label: '기본 모델' },
-        { model: 'gemini-3.8-flash', waitMs: 2500, label: '혼잡으로 재시도' },
-        { model: 'gemini-3.8-flash-lite', waitMs: 1000, label: '경량 모델 자동 전환' }
+        { model: 'gemini-3.8-flash', waitMs: 3000, label: '혼잡으로 1차 재시도' },
+        { model: 'gemini-3.8-flash', waitMs: 6000, label: '혼잡으로 2차 재시도' }
       ];
 
       let lastErrMsg = '';
