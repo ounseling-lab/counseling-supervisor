@@ -114,7 +114,7 @@
     .cc-section ul { margin: 0.25rem 0 0 1.15rem; list-style-type: disc; }
     .cc-section li { margin-bottom: 0.25rem; }
 
-    /* ===== 4. 로드맵 아코디언 (클릭 시 열림, 인쇄 시 자동 펼침) ===== */
+    /* ===== 4. 로드맵 아코디언 ===== */
     details.roadmap-accordion {
       background: #ffffff;
       border: 1px solid #cbd5e1;
@@ -169,7 +169,7 @@
     <div class="max-w-7xl mx-auto px-4 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
       <div>
         <h1 class="text-xl font-bold tracking-tight">상담-수퍼바이저 AI</h1>
-        <p class="text-xs text-slate-200 mt-0.5">시각화 사례개념화 · 로드맵 연동 활동지 자동 갱신 · 활동지 수정 의견 반영</p>
+        <p class="text-xs text-slate-200 mt-0.5">시각화 사례개념화 · 분리형 로드맵 · 연령/특성 맞춤형 활동지 &amp; 상담계획 통합 가이드</p>
       </div>
       <div class="flex items-center gap-2">
         <input id="apiKeyInput" type="password" placeholder="Gemini API 키 입력"
@@ -206,11 +206,19 @@
           </button>
         </div>
 
-        <div class="grid grid-cols-3 gap-1.5">
-          <button type="button" onclick="saveCurrentCase()"
-            class="px-2 py-1.5 text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white rounded-md transition">
-            현재 저장
+        <div class="grid grid-cols-2 gap-1.5">
+          <button type="button" onclick="saveAndBackupCase()"
+            class="px-2 py-2 text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white rounded-md transition shadow-sm">
+            💾 백업 저장(.json)
           </button>
+          <button type="button" onclick="document.getElementById('importJsonInput').click()"
+            class="px-2 py-2 text-xs font-semibold bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 rounded-md transition">
+            📥 백업 복원
+          </button>
+          <input id="importJsonInput" type="file" accept=".json,application/json" class="hidden" onchange="importCasesJson(event)" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-1.5">
           <button type="button" onclick="startNewCase()"
             class="px-2 py-1.5 text-xs font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 rounded-md transition">
             새 내담자
@@ -221,20 +229,8 @@
           </button>
         </div>
 
-        <div class="pt-2 border-t border-slate-200 grid grid-cols-2 gap-1.5">
-          <button type="button" onclick="exportCasesJson()"
-            class="px-2 py-1.5 text-xs font-semibold bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 rounded-md transition">
-            💾 백업 저장(.json)
-          </button>
-          <button type="button" onclick="document.getElementById('importJsonInput').click()"
-            class="px-2 py-1.5 text-xs font-semibold bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 rounded-md transition">
-            📥 백업 복원
-          </button>
-          <input id="importJsonInput" type="file" accept=".json,application/json" class="hidden" onchange="importCasesJson(event)" />
-        </div>
-
         <p class="text-[11px] text-slate-500 leading-tight">
-          ※ 데이터는 <strong>현재 PC 브라우저</strong>에만 보관되며 새로고침 시 자동 복원됩니다.
+          ※ <strong>[백업 저장(.json)]</strong>을 누르면 브라우저에 즉시 저장됨과 동시에 지정한 폴더에 백업 파일로 저장됩니다.
         </p>
       </div>
 
@@ -261,7 +257,7 @@
             </div>
             <div>
               <label class="block text-xs font-semibold text-slate-600 mb-1">성별/연령대/직업</label>
-              <input id="demo" type="text" placeholder="예: 여/20대/대학생"
+              <input id="demo" type="text" placeholder="예: 여/초등 3학년, 여/20대"
                 class="w-full px-3 py-1.5 border border-slate-300 rounded-md focus:ring-2 focus:ring-[#1e3a5f] focus:outline-none" />
             </div>
           </div>
@@ -328,8 +324,8 @@
           </div>
 
           <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">기타 상담자가 알고 있는 정보 (선택 입력)</label>
-            <textarea id="extraNotes" rows="3" placeholder="예: 과거 상담·약물치료 경험, 가족력, 의뢰 경로, 초기 면담 관찰 태도"
+            <label class="block text-xs font-semibold text-slate-700 mb-1">기타 내담자 특성 / 알고 있는 정보 (선택)</label>
+            <textarea id="extraNotes" rows="3" placeholder="예: 읽기/쓰기 부담 여부, 놀이·대화 선호도, 과거 상담·약물 경험, 가족력 등"
               class="w-full px-3 py-1.5 border border-slate-300 rounded-md bg-slate-50/50 focus:ring-2 focus:ring-[#1e3a5f] focus:outline-none"></textarea>
           </div>
 
@@ -340,7 +336,7 @@
 
           <button type="submit" id="btnStage1"
             class="w-full mt-2 bg-[#1e3a5f] hover:bg-[#162d4a] text-white font-semibold py-2.5 rounded-lg transition shadow-sm">
-            1단계: 사례개념화 및 전체 회기 로드맵 생성
+            1단계: 사례개념화 먼저 생성하기
           </button>
         </form>
       </div>
@@ -362,6 +358,12 @@
         <p class="text-xs mt-1 leading-relaxed">
           초기 회기(1회기)에서 안전 선별 질문을 통해 자살·자해 사고 및 계획 여부를 반드시 확인해 주세요.
         </p>
+      </div>
+
+      <!-- Non-blocking Slim Loading Banner (keeps current content visible!) -->
+      <div id="loadingBanner" class="hidden no-print mb-3 bg-[#1e3a5f] text-white px-4 py-2.5 rounded-lg shadow-sm flex items-center gap-3">
+        <div class="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin flex-shrink-0"></div>
+        <p id="loadingText" class="text-xs font-medium">수퍼바이저가 사례를 분석하고 있습니다...</p>
       </div>
 
       <!-- Toolbar & Tabs -->
@@ -404,21 +406,16 @@
       <div class="print-area bg-white border border-t-0 border-slate-200 rounded-b-xl shadow-sm p-6 flex-1 min-h-[480px]">
         <div id="placeholder" class="h-full flex flex-col items-center justify-center text-center text-slate-400 py-16">
           <div class="text-4xl mb-3">📋</div>
-          <p class="text-sm font-medium text-slate-600">왼쪽에 비식별 내담자 정보를 입력한 뒤<br /><strong>[1단계: 사례개념화 및 전체 회기 로드맵 생성]</strong>을 눌러 주세요.</p>
-          <p class="text-xs mt-2">1~3번은 도형과 카드로 한눈에 정리되고, 4번 로드맵은 클릭 시 펼쳐집니다.</p>
-        </div>
-
-        <div id="loading" class="hidden h-full flex flex-col items-center justify-center text-center py-16">
-          <div class="w-8 h-8 border-4 border-[#1e3a5f] border-t-transparent rounded-full animate-spin mb-3"></div>
-          <p id="loadingText" class="text-sm font-medium text-[#1e3a5f]">수퍼바이저가 사례를 분석하고 있습니다...</p>
+          <p class="text-sm font-medium text-slate-600">왼쪽에 비식별 내담자 정보를 입력한 뒤<br /><strong>[1단계: 사례개념화 먼저 생성하기]</strong>를 눌러 주세요.</p>
+          <p class="text-xs mt-2">사례개념화가 먼저 빠르게 뜨며, 확인 후 원하는 때에 로드맵을 따로 생성할 수 있습니다.</p>
         </div>
 
         <!-- Stage 1 View -->
         <div id="view-stage1" class="hidden space-y-4">
-          <div class="no-print flex justify-end gap-2">
-            <button type="button" onclick="regenerateRoadmapOnly()"
-              class="text-xs font-medium px-3 py-1.5 rounded-md border border-indigo-300 text-indigo-700 bg-indigo-50 hover:bg-indigo-100 transition">
-              🔄 전체 로드맵 표만 다시 생성
+          <div class="no-print flex flex-wrap justify-end gap-2">
+            <button type="button" onclick="generateRoadmapSeparate()"
+              class="text-xs font-semibold px-3 py-1.5 rounded-md border border-indigo-400 text-indigo-800 bg-indigo-50 hover:bg-indigo-100 transition shadow-sm">
+              📅 4. 전체 로드맵 표 생성 / 갱신
             </button>
             <button type="button" onclick="toggleDirectEdit()" id="btnToggleEdit"
               class="text-xs font-medium px-3 py-1.5 rounded-md border border-slate-300 text-slate-700 bg-slate-50 hover:bg-slate-100 transition">
@@ -428,25 +425,36 @@
 
           <div id="content-stage1" class="text-sm leading-relaxed space-y-3 overflow-x-auto"></div>
 
+          <!-- Roadmap missing prompt helper -->
+          <div id="roadmapPromptBox" class="hidden no-print bg-indigo-50 border border-indigo-200 rounded-lg p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div class="text-xs text-indigo-900">
+              <strong>💡 사례개념화가 준비되었습니다!</strong> 위 내용을 확인하신 뒤 전체 회기 로드맵 표를 생성해 보세요.
+            </div>
+            <button type="button" onclick="generateRoadmapSeparate()"
+              class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold px-3.5 py-2 rounded-md whitespace-nowrap transition shadow-sm">
+              전체 로드맵 표 생성하기 →
+            </button>
+          </div>
+
           <!-- Revision & Next Step -->
           <div class="no-print mt-6 pt-5 border-t border-slate-200 space-y-4">
             <div class="bg-slate-50 border border-slate-200 rounded-lg p-4 space-y-2.5">
-              <h3 class="text-xs font-bold text-[#1e3a5f]">1단계 수정 요청 (보완할 부분 입력)</h3>
+              <h3 class="text-xs font-bold text-[#1e3a5f]">1단계 수정 요청 (사례개념화 보완)</h3>
               <textarea id="revisionInput" rows="2"
                 placeholder="예: CBT 대신 수용전념치료(ACT) 관점으로 다시 써줘 / 가족 갈등 요인을 더 강조해 줘"
                 class="w-full px-3 py-2 text-xs border border-slate-300 rounded-md bg-white focus:ring-2 focus:ring-[#1e3a5f] focus:outline-none"></textarea>
               <div class="flex justify-end">
                 <button type="button" onclick="reviseStage1()"
                   class="bg-[#1e3a5f] hover:bg-[#162d4a] text-white text-xs font-semibold px-4 py-2 rounded-md transition">
-                  수정 요청 반영해 재생성
+                  수정 요청 반영해 사례개념화 재생성
                 </button>
               </div>
             </div>
 
             <div class="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-emerald-50 border border-emerald-200 rounded-lg p-4">
               <p class="text-xs text-emerald-900">
-                <strong>✅ 회기별 활동지·가이드를 한곳에서 확인하세요:</strong><br />
-                <strong>[2. 회기별 활동지·가이드]</strong> 탭에서 회기 버튼만 누르면 활동지와 가이드 한 쌍이 동시에 생성됩니다.
+                <strong>✅ 회기별 활동지·가이드 생성 중에도 사례개념화 탭을 계속 볼 수 있습니다.</strong><br />
+                회기 버튼을 누르면 연령·특성을 반영한 활동지(필요 시)와 상담계획이 포함된 가이드가 생성됩니다.
               </p>
               <button type="button" onclick="switchTab('session')"
                 class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold px-4 py-2.5 rounded-lg whitespace-nowrap transition shadow-sm">
@@ -462,7 +470,7 @@
           <div id="outdatedSyncBanner" class="hidden no-print bg-amber-50 border border-amber-300 rounded-lg p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
             <div class="text-xs text-amber-900">
               <strong>⚠️ 사례개념화·로드맵이 변경되었습니다.</strong><br />
-              <span class="text-amber-800">노란색 표시된 회기는 변경 전 로드맵 기준으로 만들어진 활동지·가이드입니다. 새 로드맵에 맞게 다시 생성해 주세요.</span>
+              <span class="text-amber-800">노란색 표시된 회기는 변경 전 로드맵 기준입니다. 새 로드맵에 맞게 다시 생성해 주세요.</span>
             </div>
             <button type="button" onclick="regenerateAllOutdatedSessions()"
               class="px-3 py-1.5 text-xs font-semibold bg-amber-600 hover:bg-amber-700 text-white rounded-md whitespace-nowrap transition shadow-sm">
@@ -473,12 +481,21 @@
           <div class="no-print bg-emerald-50/70 border border-emerald-200 rounded-lg p-4 space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <h3 class="text-sm font-bold text-emerald-900">🎯 회기별 내담자 활동지 · 상담자 가이드 (통합)</h3>
+                <h3 class="text-sm font-bold text-emerald-900">🎯 회기별 내담자 활동지 · 상담자 가이드(상담계획 포함)</h3>
                 <p class="text-[11px] text-emerald-800 mt-0.5">
-                  회기 번호 버튼을 누르면 <strong>활동지 + 가이드 한 쌍</strong>이 생성됩니다. <span class="text-emerald-700 font-semibold">✓</span>는 최신 로드맵 기준 완료, <span class="text-amber-700 font-semibold">↻</span>는 이전 로드맵 버전입니다.
+                  <span class="text-emerald-700 font-semibold">✓</span> 최신 로드맵 완료 · <span class="text-amber-700 font-semibold">↻</span> 이전 버전 · 생성 중에도 1번 탭을 자유롭게 볼 수 있습니다.
                 </p>
               </div>
               <span id="currentSessionBadge" class="text-xs font-bold px-2.5 py-1 rounded bg-white border border-emerald-300 text-emerald-800">회기 미선택</span>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2 text-xs bg-white/80 border border-emerald-200 rounded-md px-3 py-2">
+              <label class="font-semibold text-emerald-900">활동지 생성 방식:</label>
+              <select id="worksheetMode" class="px-2 py-1 border border-emerald-300 rounded bg-white text-slate-700 text-xs focus:outline-none">
+                <option value="auto">자동 판단 (연령·특성상 불필요하면 생략하고 대체 활동 안내)</option>
+                <option value="include">활동지 반드시 포함 (연령·특성 맞춤)</option>
+                <option value="skip">활동지 생략 (상담계획 + 대체 활동 가이드만)</option>
+              </select>
             </div>
 
             <div id="sessionButtons" class="flex flex-wrap gap-1.5"></div>
@@ -491,7 +508,7 @@
                 </button>
                 <button type="button" id="subtab-counselor" onclick="switchSessionSubView('counselor')"
                   class="px-3 py-1.5 text-xs font-semibold rounded-md bg-white text-slate-700 border border-slate-300 hover:bg-slate-100 transition">
-                  📘 상담자용 가이드
+                  📘 상담자용 가이드·상담계획
                 </button>
                 <button type="button" id="subtab-both" onclick="switchSessionSubView('both')"
                   class="px-3 py-1.5 text-xs font-semibold rounded-md bg-white text-slate-700 border border-slate-300 hover:bg-slate-100 transition">
@@ -500,14 +517,14 @@
               </div>
               <button type="button" onclick="regenerateCurrentSession()"
                 class="text-xs font-medium text-emerald-800 hover:underline">
-                현재 회기(활동지·가이드) 다시 생성
+                현재 회기 다시 생성
               </button>
             </div>
 
             <div class="pt-2 border-t border-emerald-200 space-y-1.5">
               <label class="block text-[11px] font-semibold text-emerald-900">직전 회기 진행 메모 → 선택한(다음) 회기 활동지·가이드에 반영</label>
               <textarea id="prevSessionContextForWorksheet" rows="2"
-                placeholder="예: 지난 회기에서 발표 전 불안이 8→6으로 줄었고, 다음 회기엔 완벽주의 사고 다루기를 원함 (새 회기 생성 시 반영됩니다)"
+                placeholder="예: 지난 회기에서 글쓰기를 부담스러워했음. 다음 회기는 대화·신체 이완 위주로 진행 희망"
                 class="w-full px-3 py-1.5 text-xs border border-emerald-300 rounded-md bg-white focus:ring-2 focus:ring-emerald-500 focus:outline-none"></textarea>
             </div>
 
@@ -525,7 +542,7 @@
 
           <div id="content-session" class="text-sm leading-relaxed overflow-x-auto space-y-6">
             <div id="session-empty-msg" class="text-xs text-slate-400 text-center py-10">
-              위의 <strong>회기 버튼(1회기, 2회기...)</strong>을 클릭하면 해당 회기 활동지와 가이드가 생성되어 여기에 표시됩니다.
+              위의 <strong>회기 버튼(1회기, 2회기...)</strong>을 클릭하면 해당 회기 활동지와 상담계획 통합 가이드가 생성되어 여기에 표시됩니다.
             </div>
             <div id="session-client-pane" class="hidden"></div>
             <div id="session-counselor-pane" class="hidden"></div>
@@ -538,7 +555,7 @@
               <span id="sessionRevisionTargetLabel" class="text-[11px] font-semibold text-emerald-700">대상: -</span>
             </div>
             <textarea id="sessionRevisionInput" rows="2"
-              placeholder="예: 내담자가 글쓰기를 부담스러워하니 체크리스트 위주로 바꿔 줘 / 발문 예시를 더 부드러운 말투로 수정해 줘"
+              placeholder="예: 활동지를 빼고 대체 활동으로 바꿔 줘 / 초등학생 눈높이에 맞게 말투를 더 쉽게 수정해 줘"
               class="w-full px-3 py-2 text-xs border border-slate-300 rounded-md bg-white focus:ring-2 focus:ring-emerald-500 focus:outline-none"></textarea>
             <div class="flex flex-wrap items-center justify-between gap-2">
               <select id="sessionRevisionScope" class="px-2.5 py-1.5 text-xs border border-slate-300 rounded-md bg-white text-slate-700">
@@ -557,11 +574,9 @@
         <!-- Counseling Progress Notes View -->
         <div id="view-notes" class="hidden space-y-4">
           <div class="no-print bg-slate-50 border border-slate-200 rounded-lg p-4 space-y-3">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div>
-                <h3 class="text-sm font-bold text-[#1e3a5f]">상담일지 생성 (필요할 때만 선택해서 사용)</h3>
-                <p class="text-[11px] text-slate-500 mt-0.5">특정 회기별로 누적 추가할 수 있습니다.</p>
-              </div>
+            <div>
+              <h3 class="text-sm font-bold text-[#1e3a5f]">상담일지 생성 (필요할 때만 선택해서 사용)</h3>
+              <p class="text-[11px] text-slate-500 mt-0.5">특정 회기별로 누적 추가할 수 있습니다.</p>
             </div>
 
             <div class="space-y-2 pt-2 border-t border-slate-200">
@@ -577,8 +592,7 @@
             </div>
 
             <div class="flex justify-between items-center pt-1">
-              <button type="button" onclick="clearAllNotes()"
-                class="text-xs font-medium text-red-600 hover:underline">
+              <button type="button" onclick="clearAllNotes()" class="text-xs font-medium text-red-600 hover:underline">
                 누적 상담일지 전체 비우기
               </button>
               <button type="button" onclick="generateNotes()"
@@ -599,9 +613,7 @@
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h3 class="text-sm font-bold text-indigo-900">심리검사 결과 등록 (검사별 개별 파일·텍스트 입력 · 이미지 자동 압축)</h3>
-                <p class="text-[11px] text-indigo-700 mt-0.5">
-                  여러 검사일 경우 <strong>[+ 검사 항목 추가]</strong>로 각각 올려 주세요.
-                </p>
+                <p class="text-[11px] text-indigo-700 mt-0.5">여러 검사일 경우 <strong>[+ 검사 항목 추가]</strong>로 각각 올려 주세요.</p>
               </div>
               <button type="button" onclick="addTestEntry()"
                 class="px-3 py-1.5 text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white rounded-md shadow-sm transition">
@@ -616,8 +628,7 @@
             <div id="testEntriesList" class="space-y-3"></div>
 
             <div class="flex flex-wrap justify-between items-center gap-2 pt-2 border-t border-indigo-200">
-              <button type="button" onclick="resetTestEntries()"
-                class="text-xs font-medium text-slate-600 hover:text-red-600 hover:underline">
+              <button type="button" onclick="resetTestEntries()" class="text-xs font-medium text-slate-600 hover:text-red-600 hover:underline">
                 입력한 검사 항목 초기화
               </button>
               <div class="flex flex-wrap gap-2">
@@ -655,8 +666,8 @@
     let currentTab = 'stage1';
     let currentCaseId = null;
     let stage1RawText = '';
-    let stage1Version = 1; // 사례개념화·로드맵 버전 추적
-    let sessionVersionsMap = {}; // 각 회기 활동지가 어떤 stage1Version에서 만들어졌는지 추적
+    let stage1Version = 1;
+    let sessionVersionsMap = {};
     let isEditingStage1 = false;
     let sessionNotesMap = {};
 
@@ -676,7 +687,7 @@
       }, 300);
     }
 
-    /* ===== Loading Live Elapsed Timer ===== */
+    /* ===== Non-blocking Loading Banner ===== */
     let loadingTimerId = null;
     let loadingBaseText = '';
     let loadingElapsedSec = 0;
@@ -687,8 +698,8 @@
     }
 
     function setLoading(isLoading, text = '') {
-      document.getElementById('placeholder').classList.add('hidden');
-      document.getElementById('loading').classList.toggle('hidden', !isLoading);
+      const banner = document.getElementById('loadingBanner');
+      if (banner) banner.classList.toggle('hidden', !isLoading);
 
       if (loadingTimerId) {
         clearInterval(loadingTimerId);
@@ -703,11 +714,14 @@
           loadingElapsedSec++;
           updateLoadingDisplay();
         }, 1000);
-
-        ['stage1', 'session', 'notes', 'assessment'].forEach(t => {
-          document.getElementById(`view-${t}`).classList.add('hidden');
-        });
       }
+    }
+
+    function updateRoadmapPromptBox() {
+      const box = document.getElementById('roadmapPromptBox');
+      if (!box) return;
+      const hasRoadmap = stage1RawText.includes('id="roadmap-section"');
+      box.classList.toggle('hidden', !stage1RawText || hasRoadmap);
     }
 
     /* ===== Sync / Outdated Detection ===== */
@@ -722,19 +736,19 @@
     function updateOutdatedBanner() {
       const banner = document.getElementById('outdatedSyncBanner');
       if (!banner) return;
-      const outdated = getOutdatedSessionNums();
-      banner.classList.toggle('hidden', outdated.length === 0);
+      banner.classList.toggle('hidden', getOutdatedSessionNums().length === 0);
     }
 
     async function handleStage1Changed() {
       stage1Version += 1;
       renderSessionButtons();
       updateOutdatedBanner();
+      updateRoadmapPromptBox();
 
       const existingKeys = new Set([...Object.keys(worksheetsMap), ...Object.keys(guidesMap)]);
       if (existingKeys.size > 0) {
         const shouldRegen = confirm(
-          `사례개념화 또는 로드맵이 변경되었습니다.\n기존에 생성된 활동지·가이드(${existingKeys.size}개 회기)를 새 로드맵에 맞게 지금 바로 다시 생성할까요?\n\n(취소를 누르시면 [2. 회기별 활동지·가이드] 탭에서 노란색 배지로 표시되어 나중에 다시 생성할 수 있습니다.)`
+          `사례개념화 또는 로드맵이 변경되었습니다.\n기존에 생성된 활동지·가이드(${existingKeys.size}개 회기)를 새 내용에 맞게 지금 바로 다시 생성할까요?\n\n(취소를 누르시면 노란색 배지로 표시되어 나중에 다시 생성할 수 있습니다.)`
         );
         if (shouldRegen) {
           await regenerateAllOutdatedSessions();
@@ -748,14 +762,13 @@
       if (!getApiKey()) return;
 
       for (let i = 0; i < outdated.length; i++) {
-        const sNum = outdated[i];
-        await generateSessionPair(sNum, true);
+        await generateSessionPair(outdated[i], true);
       }
       renderSessionButtons();
       updateOutdatedBanner();
       applySessionSubView();
       switchTab('session');
-      alert(`총 ${outdated.length}개 회기의 활동지·가이드를 최신 로드맵 기준으로 다시 생성했습니다.`);
+      alert(`총 ${outdated.length}개 회기의 활동지·가이드를 최신 기준으로 다시 생성했습니다.`);
     }
 
     /* ===== Unified Session Buttons & Sub-view Toggle ===== */
@@ -773,9 +786,7 @@
         let cls = 'bg-white text-slate-700 border-slate-300 hover:bg-slate-100';
         let mark = '';
         if (isActive) {
-          cls = isOutdated
-            ? 'bg-amber-600 text-white border-amber-700'
-            : 'bg-emerald-600 text-white border-emerald-700';
+          cls = isOutdated ? 'bg-amber-600 text-white border-amber-700' : 'bg-emerald-600 text-white border-emerald-700';
           mark = isOutdated ? ' ↻' : (hasPair ? ' ✓' : '');
         } else if (isOutdated) {
           cls = 'bg-amber-100 text-amber-900 border-amber-400 hover:bg-amber-200';
@@ -857,17 +868,14 @@
     }
 
     async function regenerateCurrentSession() {
-      if (!selectedSession) {
-        alert('먼저 위에서 다시 생성할 회기 번호 버튼을 눌러 주세요.');
-        return;
-      }
+      if (!selectedSession) return alert('먼저 위에서 다시 생성할 회기 번호 버튼을 눌러 주세요.');
       await generateSessionPair(selectedSession);
     }
 
     async function generateSessionPair(sessionNum, isBatch = false) {
       syncStage1Text();
       if (!stage1RawText) {
-        alert('먼저 [1단계: 사례개념화 및 전체 회기 로드맵 생성]을 완료해 주세요.');
+        alert('먼저 [1단계: 사례개념화 먼저 생성하기]를 완료해 주세요.');
         switchTab('stage1');
         return;
       }
@@ -875,60 +883,68 @@
 
       const prevContext = (document.getElementById('prevSessionContextForWorksheet')?.value || '').trim();
       const initials = document.getElementById('initials').value.trim() || 'A';
+      const demo = document.getElementById('demo').value.trim() || '미기재';
+      const extraNotes = document.getElementById('extraNotes').value.trim() || '없음';
+      const mode = document.getElementById('worksheetMode').value; // 'auto' | 'include' | 'skip'
 
       if (!checkFieldsForPII([['직전 회기 진행 메모', prevContext]])) return;
 
+      const modeInstruction = mode === 'skip'
+        ? '상담자가 [활동지 생략]을 선택했습니다. 활동지 본문을 만들지 말고, [이번 회기 활동지 미제공] 안내 박스와 간단한 사유만 작성하세요.'
+        : mode === 'include'
+          ? '상담자가 [활동지 포함]을 선택했습니다. 내담자의 연령과 특성에 맞춘 어휘·분량·형식으로 활동지를 반드시 작성하세요.'
+          : '내담자의 연령·호소문제·특성과 직전 회기 메모를 고려해 지필 활동지가 적합한지 먼저 판단하세요. 저연령·어르신·읽기/쓰기 부담이 크거나 정서적 수용이 우선인 회기라면 억지로 활동지를 만들지 말고, [이번 회기 활동지 미제공] 안내 박스와 구체적 사유만 작성하세요. 활동지가 적합할 때만 연령과 특성에 맞춰 작성하세요.';
+
       const clientPrompt = `
 당신은 15년 경력의 임상/상담심리 수퍼바이저입니다.
-아래 최신 [사례개념화 및 전체 로드맵]과 [직전 회기 진행 메모]를 반영하여 **[${sessionNum}회기 내담자용 활동지]** 1부를 순수 HTML 조각(\`\`\`html 없이)으로 작성해 주세요.
-A4 1장 분량으로 깔끔하고 컴팩트하게 작성하세요.
+아래 최신 [사례개념화 및 로드맵], [내담자 특성], [직전 회기 진행 메모]를 반영하여 **[${sessionNum}회기 내담자용 활동지]**를 순수 HTML 조각(\`\`\`html 없이)으로 작성해 주세요.
 
-[중요 규칙]
-- 반드시 최신 로드맵의 **${sessionNum}회기 주제·개입·과제**에 맞추어 작성하세요.
-- [직전 회기 진행 메모]가 있으면 그 흐름과 요구를 이번 ${sessionNum}회기 활동지에 자연스럽게 반영하세요.
-- 활동지 머리말의 이름 칸은 내담자가 손으로 직접 적을 수 있도록 반드시 **빈칸**("이름: ______________")으로 출력하세요.
-- 표는 모두 <table class="prose-table">로 작성하세요.
+[활동지 생성 기준]
+- ${modeInstruction}
+- 활동지를 작성할 경우:
+  * 내담자 연령·특성(${demo} / ${extraNotes})에 맞춰 **어휘 수준, 문장 길이, 형식(체크리스트·단어 고르기·짧은 빈칸·서술형 등)**을 조절하세요.
+  * 머리말 이름 칸은 반드시 빈칸("이름: ______________")으로 두세요.
+  * 표는 <table class="prose-table">로 작성하세요.
 
-필수 포함 항목:
-- 제목: [상담 활동지] ${sessionNum}회기 : (로드맵의 ${sessionNum}회기 주제)
-- 머리말 표: 이름: ______________ | 날짜: __________ | ${sessionNum}회기 / 오늘의 한 줄 목표
-- 1. 마음 체크 (감정 키워드 선택지 + 0~10점 척도)
-- 2. 핵심 기록표 (상황 / 생각 / 감정·신체반응 / 행동·대처 / 대안적 관점·시도)
-- 3. 이번 주 작은 실천 (체크박스 과제 2개)
-- 4. 돌아보기 (자유 기록 칸)
+[내담자 기본 정보]
+- 연령/성별/직업: ${demo}
+- 내담자 특성/메모: ${extraNotes}
 
-[최신 사례개념화 및 전체 로드맵]
+[최신 사례개념화 및 로드맵]
 ${stage1RawText.slice(0, 6500)}
 
 [직전 회기 진행 메모 (다음 회기인 이번 활동지에 반영)]
-${prevContext || '(별도 메모 없음 - 로드맵 기준으로 작성)'}
+${prevContext || '(별도 메모 없음 - 사례개념화·로드맵 기준으로 작성)'}
 `;
 
       const counselorPrompt = `
 당신은 15년 경력의 임상/상담심리 수퍼바이저입니다.
-아래 최신 [사례개념화 및 전체 로드맵]과 [직전 회기 진행 메모]를 반영하여 **[${sessionNum}회기 상담자용 가이드]** 1부를 순수 HTML 조각(\`\`\`html 없이)으로 작성해 주세요.
-표는 모두 <table class="prose-table">로 작성하세요.
+아래 정보를 바탕으로 **[${sessionNum}회기 상담자용 가이드 (회기 상담계획 통합)]**을 순수 HTML 조각(\`\`\`html 없이)으로 작성해 주세요.
+**분량 제한 없이 1장을 넘겨도 좋으니 실무에 바로 쓸 수 있을 만큼 충분히 구체적으로 작성하세요.**
+표는 <table class="prose-table">로 작성하세요.
 
-[중요 규칙]
-- 반드시 최신 로드맵의 **${sessionNum}회기 주제·개입·과제**에 맞추어 작성하세요.
-- [직전 회기 진행 메모]가 있으면 회기 도입 질문과 전개 방향에 반영하세요.
+[필수 포함 섹션]
+1. 제목 및 기본 정보 표: [상담자 가이드 & 상담계획] ${sessionNum}회기 | 내담자(${initials}, ${demo}) | 권장 이론 | 소요 시간(약 50분) | 추천 척도
+2. 이번 회기 상담계획 (목표 / 로드맵상 위치 / 직전 회기와의 연계 / 핵심 치료 기제)
+3. 상세 회기 진행표 (도입 5~10분 / 전개 25~30분 / 정리·과제 5~10분 / 마무리 5분 — 구체적인 발문·스크립트 예시 포함)
+4. 활동지 활용법 **또는** 활동지 대체 활동
+   - 모드(${mode}): 활동지가 생략되었거나 내담자 특성상 지필 활동이 부담스러울 때는 **활동지 대신 진행할 수 있는 구체적 대체 활동**(예: 대화 카드, 호흡·신체 이완, 역할극, 상징·미술 작업, 마인드맵 등)을 단계별로 상세히 안내하세요.
+5. 상담자 유의사항 (예상 저항·위기 반응 대처 / 수퍼바이저 코멘트 / 다음 회기 예고)
+6. 출처 및 이론적 근거 (특정 원전을 단정하기 어려우면 "[일반화된 임상 기법 기반 응용]"으로 명시)
 
-필수 포함 항목:
-- 제목: [상담자 가이드] ${sessionNum}회기 : (로드맵의 ${sessionNum}회기 주제)
-- 머리말 표: 내담자(${initials}) | 권장 이론 | 소요 시간(약 50분) | 핵심 목표 | 추천 심리척도
-- 1. 회기 진행표 (도입 5~10분 / 전개 25~30분 / 과제 부여 5~10분 / 마무리 5분 — 발문 예시 포함)
-- 2. 상담자 유의사항 (주의할 반응·저항 / 수퍼바이저 코멘트)
-- 3. 활동지 출처 및 이론적 근거 (특정 원전을 단정하기 어려우면 "[일반화된 임상 기법 기반 응용]"이라고 명시)
+[내담자 기본 정보]
+- 연령/성별/직업: ${demo}
+- 내담자 특성/메모: ${extraNotes}
 
-[최신 사례개념화 및 전체 로드맵]
+[최신 사례개념화 및 로드맵]
 ${stage1RawText.slice(0, 6500)}
 
-[직전 회기 진행 메모 (다음 회기인 이번 가이드에 반영)]
-${prevContext || '(별도 메모 없음 - 로드맵 기준으로 작성)'}
+[직전 회기 진행 메모]
+${prevContext || '(별도 메모 없음 - 사례개념화·로드맵 기준으로 작성)'}
 `;
 
       try {
-        setLoading(true, `${sessionNum}회기 활동지와 상담자 가이드를 최신 로드맵 기준으로 생성하고 있습니다...`);
+        setLoading(true, `${sessionNum}회기 활동지·상담계획 통합 가이드를 생성 중입니다... (1번 탭도 자유롭게 보실 수 있습니다)`);
         const [clientRaw, counselorRaw] = await Promise.all([
           callGemini(clientPrompt),
           callGemini(counselorPrompt)
@@ -943,13 +959,9 @@ ${prevContext || '(별도 메모 없음 - 로드맵 기준으로 작성)'}
         document.getElementById('currentSessionBadge').textContent = `${sessionNum}회기 선택됨`;
         renderSessionButtons();
         applySessionSubView();
-        if (!isBatch) {
-          setLoading(false);
-          switchTab('session');
-        }
+        if (!isBatch) setLoading(false);
       } catch (err) {
         setLoading(false);
-        switchTab('session');
         if (err.message !== 'NO_KEY') alert(err.message);
       }
     }
@@ -962,7 +974,7 @@ ${prevContext || '(별도 메모 없음 - 로드맵 기준으로 작성)'}
       if (!checkFieldsForPII([['활동지/가이드 수정 의견', feedback]])) return;
       if (!getApiKey()) return;
 
-      const scope = document.getElementById('sessionRevisionScope').value; // 'both' | 'client' | 'counselor'
+      const scope = document.getElementById('sessionRevisionScope').value;
       const key = String(selectedSession);
 
       try {
@@ -972,7 +984,7 @@ ${prevContext || '(별도 메모 없음 - 로드맵 기준으로 작성)'}
         if (scope === 'both' || scope === 'client') {
           const clientRevPrompt = `
 아래 [${selectedSession}회기 내담자용 활동지]에 상담자의 **수정 의견**을 충실히 반영하여 순수 HTML 조각(\`\`\`html 없이)으로 다시 작성해 주세요.
-표는 모두 <table class="prose-table">로 작성하고, 이름 칸은 빈칸("이름: ______________")으로 유지하세요.
+활동지를 빼달라는 의견이면 [이번 회기 활동지 미제공] 안내만 남기세요. 표는 <table class="prose-table">로 작성하고, 이름 칸은 빈칸으로 유지하세요.
 
 [기존 활동지]
 ${worksheetsMap[key] || ''}
@@ -985,8 +997,8 @@ ${feedback}
 
         if (scope === 'both' || scope === 'counselor') {
           const counselorRevPrompt = `
-아래 [${selectedSession}회기 상담자용 가이드]에 상담자의 **수정 의견**을 충실히 반영하여 순수 HTML 조각(\`\`\`html 없이)으로 다시 작성해 주세요.
-표는 모두 <table class="prose-table">로 작성하세요.
+아래 [${selectedSession}회기 상담자용 가이드·상담계획]에 상담자의 **수정 의견**을 충실히 반영하여 순수 HTML 조각(\`\`\`html 없이)으로 다시 작성해 주세요.
+분량 제한 없이 구체적으로 작성하고, 표는 <table class="prose-table">로 작성하세요.
 
 [기존 가이드]
 ${guidesMap[key] || ''}
@@ -1003,10 +1015,8 @@ ${feedback}
         renderSessionButtons();
         applySessionSubView();
         setLoading(false);
-        switchTab('session');
       } catch (err) {
         setLoading(false);
-        switchTab('session');
         if (err.message !== 'NO_KEY') alert(err.message);
       }
     }
@@ -1048,7 +1058,6 @@ ${feedback}
     function createEmptyTestEntry() {
       return { id: 'test_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6), name: '', date: '', notes: '', files: [] };
     }
-
     function addTestEntry() { testEntries.push(createEmptyTestEntry()); renderTestEntries(); }
     function removeTestEntry(id) {
       if (testEntries.length <= 1) return alert('최소 1개의 검사 항목은 유지되어야 합니다.');
@@ -1240,7 +1249,7 @@ ${feedback}
       renderNotesFromMap();
     }
 
-    /* ===== LocalStorage Case Management ===== */
+    /* ===== LocalStorage Case Management + Merged Backup Save ===== */
     function getAllCases() {
       try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch { return {}; }
     }
@@ -1261,7 +1270,7 @@ ${feedback}
       });
     }
 
-    function saveCurrentCase() {
+    async function saveAndBackupCase() {
       syncStage1Text();
       const initials = document.getElementById('initials').value.trim();
       if (!initials) return alert('저장하려면 먼저 영문 이니셜을 입력해 주세요.');
@@ -1287,8 +1296,7 @@ ${feedback}
         extraNotes: document.getElementById('extraNotes').value.trim(),
         allowHypothesis: document.getElementById('allowHypothesis').checked,
         stage1Html: document.getElementById('content-stage1').innerHTML,
-        stage1Version,
-        sessionVersionsMap,
+        stage1Version, sessionVersionsMap,
         worksheetsMap, guidesMap, notesMap: sessionNotesMap,
         savedTestEntries: testEntries.map(t => ({ id: t.id, name: t.name, date: t.date, notes: t.notes, files: [] })),
         assessmentHtml: document.getElementById('content-assessment').innerHTML,
@@ -1299,7 +1307,35 @@ ${feedback}
       refreshSavedCasesDropdown(id);
       document.getElementById('currentCaseBadge').textContent = `저장됨: ${initials}`;
       document.getElementById('currentCaseBadge').className = 'text-[11px] font-semibold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800';
-      alert(`[${initials}] 내담자 케이스가 저장되었습니다.`);
+
+      // 이어서 JSON 백업 파일 저장
+      const fileName = `상담수퍼바이저_백업_${new Date().toISOString().slice(0, 10)}.json`;
+      const jsonText = JSON.stringify(cases, null, 2);
+
+      if (window.showSaveFilePicker) {
+        try {
+          const handle = await window.showSaveFilePicker({
+            suggestedName: fileName,
+            types: [{ description: 'JSON 백업 파일', accept: { 'application/json': ['.json'] } }]
+          });
+          const writable = await handle.createWritable();
+          await writable.write(jsonText);
+          await writable.close();
+          alert(`[${initials}] 브라우저 저장 및 백업 파일(.json) 저장이 완료되었습니다.`);
+          return;
+        } catch (err) {
+          if (err.name === 'AbortError') {
+            alert(`[${initials}] 브라우저에는 저장되었습니다. (파일 백업 취소됨)`);
+            return;
+          }
+        }
+      }
+      const blob = new Blob([jsonText], { type: 'application/json;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = fileName;
+      a.click();
+      URL.revokeObjectURL(a.href);
     }
 
     function loadSelectedCase() {
@@ -1342,6 +1378,7 @@ ${feedback}
       renderSessionButtons();
       applySessionSubView();
       renderNotesFromMap();
+      updateRoadmapPromptBox();
 
       if (c.assessmentHtml) {
         document.getElementById('content-assessment').innerHTML = c.assessmentHtml;
@@ -1357,15 +1394,7 @@ ${feedback}
       } else {
         currentTab = 'stage1';
         document.getElementById('placeholder').classList.remove('hidden');
-        ['stage1', 'session', 'notes', 'assessment'].forEach(t => {
-          document.getElementById(`view-${t}`).classList.add('hidden');
-          const btn = document.getElementById(`tab-${t}`);
-          btn.className = t === 'stage1'
-            ? 'tab-btn px-2.5 py-1.5 text-xs font-semibold rounded-md bg-[#1e3a5f] text-white'
-            : t === 'assessment'
-              ? 'tab-btn px-2.5 py-1.5 text-xs font-semibold rounded-md bg-indigo-50 text-indigo-700 hover:bg-indigo-100 border border-indigo-200'
-              : 'tab-btn px-2.5 py-1.5 text-xs font-semibold rounded-md bg-slate-100 text-slate-700 hover:bg-slate-200';
-        });
+        ['stage1', 'session', 'notes', 'assessment'].forEach(t => document.getElementById(`view-${t}`).classList.add('hidden'));
       }
     }
 
@@ -1386,6 +1415,7 @@ ${feedback}
       renderSessionButtons();
       applySessionSubView();
       renderNotesFromMap();
+      updateRoadmapPromptBox();
       document.getElementById('currentCaseBadge').textContent = '새 케이스';
       document.getElementById('currentCaseBadge').className = 'text-[11px] font-medium px-2 py-0.5 rounded bg-slate-100 text-slate-600';
       document.getElementById('placeholder').classList.remove('hidden');
@@ -1403,31 +1433,6 @@ ${feedback}
       if (currentCaseId === id) { currentCaseId = null; localStorage.removeItem(LAST_CASE_KEY); }
       refreshSavedCasesDropdown();
       alert('삭제되었습니다.');
-    }
-
-    /* ===== JSON Backup ===== */
-    async function exportCasesJson() {
-      const cases = getAllCases();
-      if (Object.keys(cases).length === 0) return alert('백업할 저장된 내담자 케이스가 없습니다.');
-      const fileName = `상담수퍼바이저_백업_${new Date().toISOString().slice(0, 10)}.json`;
-      const jsonText = JSON.stringify(cases, null, 2);
-
-      if (window.showSaveFilePicker) {
-        try {
-          const handle = await window.showSaveFilePicker({ suggestedName: fileName, types: [{ description: 'JSON 백업 파일', accept: { 'application/json': ['.json'] } }] });
-          const writable = await handle.createWritable();
-          await writable.write(jsonText);
-          await writable.close();
-          alert('선택하신 폴더에 백업 파일이 저장되었습니다.');
-          return;
-        } catch (err) { if (err.name === 'AbortError') return; }
-      }
-      const blob = new Blob([jsonText], { type: 'application/json;charset=utf-8' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = fileName;
-      a.click();
-      URL.revokeObjectURL(a.href);
     }
 
     function importCasesJson(event) {
@@ -1467,6 +1472,7 @@ ${feedback}
       document.getElementById('theory').value = 'CBT (인지행동치료)';
       document.getElementById('strengths').value = '성실함, 가족의 지지, 변화 동기 높음';
       document.getElementById('initialTestInfo').value = 'BDI-II 18점, BAI 26점';
+      document.getElementById('extraNotes').value = '글쓰기 부담이 적고 목표 지향적인 편';
       checkRiskBanner();
       renderSessionButtons();
       saveDraft();
@@ -1478,25 +1484,23 @@ ${feedback}
       return key;
     }
 
-    /* ===== Friendly Error Handler ===== */
     function formatFriendlyError(status, rawMsg) {
       const msg = (rawMsg || '').toLowerCase();
       if (status === 404 || /not found|not supported/i.test(msg)) {
-        return `[원인] 현재 프로그램에 설정된 AI 모델을 구글 서버에서 찾을 수 없습니다.\n\n[해결 방법]\n1) 잠시 후 다시 시도해 보시고, 같은 오류가 뜨면\n2) 아래 원본 오류 코드를 배포자(관리자)에게 전달해 주세요.\n\n(원본 오류 코드: 404 / ${rawMsg})`;
+        return `[원인] 현재 프로그램에 설정된 AI 모델을 구글 서버에서 찾을 수 없습니다.\n\n[해결 방법]\n잠시 후 다시 시도해 보시고, 같은 오류가 뜨면 원본 오류 코드를 관리자에게 전달해 주세요.\n\n(원본 오류: 404 / ${rawMsg})`;
       }
       if (/quota|exceeded|rate limit|per day/i.test(msg)) {
-        return `[원인] 오늘 사용할 수 있는 무료 API 호출 한도를 모두 사용했습니다.\n\n[해결 방법]\n1) 우측 상단 [키 발급 ↗]에서 새 프로젝트로 새 API 키를 발급받아 입력해 주세요.\n2) 또는 다음 날 한도가 초기화된 뒤 다시 이용해 주세요.\n\n(참고용 원본 오류: ${rawMsg})`;
+        return `[원인] 오늘 사용할 수 있는 무료 API 호출 한도를 모두 사용했습니다.\n\n[해결 방법]\n우측 상단 [키 발급 ↗]에서 새 API 키를 발급받아 입력하거나, 다음 날 다시 이용해 주세요.\n\n(참고: ${rawMsg})`;
       }
       if (status === 503 || status === 504 || status === 429 || /high demand|overloaded|unavailable|시간 초과/i.test(msg)) {
-        return `[원인] 현재 AI 서버에 사용자가 몰려 응답이 지연되고 있습니다.\n\n[해결 방법]\n1) 1~2분 뒤 다시 눌러 주세요.\n2) 계속 지연된다면 [회기 수]를 12회기 이하로 줄여서 시도해 보세요.\n\n(참고용 원본 오류: ${rawMsg})`;
+        return `[원인] 현재 AI 서버에 사용자가 몰려 응답이 지연되고 있습니다.\n\n[해결 방법]\n1~2분 뒤 다시 눌러 주세요.\n\n(참고: ${rawMsg})`;
       }
       if (status === 400 || status === 401 || status === 403 || /api key|invalid|permission|unauthenticated/i.test(msg)) {
-        return `[원인] 입력하신 Gemini API 키가 잘못되었거나 공백이 포함되었습니다.\n\n[해결 방법]\n상단 API 키를 모두 지우고 다시 정확히 붙여넣어 주세요.\n\n(참고용 원본 오류: ${rawMsg})`;
+        return `[원인] 입력하신 Gemini API 키가 잘못되었거나 공백이 포함되었습니다.\n\n[해결 방법]\n상단 API 키를 지우고 다시 붙여넣어 주세요.\n\n(참고: ${rawMsg})`;
       }
-      return `[원인] 요청을 처리하는 중 일시적인 오류가 발생했습니다.\n\n[해결 방법]\n새로고침(Ctrl + Shift + R) 후 다시 시도해 주세요.\n\n(원본 오류 코드: ${status || '없음'} / ${rawMsg})`;
+      return `[원인] 요청 처리 중 일시적인 오류가 발생했습니다.\n새로고침(Ctrl + Shift + R) 후 다시 시도해 주세요.\n\n(코드: ${status || '없음'} / ${rawMsg})`;
     }
 
-    /* ===== Gemini API Call ===== */
     async function callGemini(promptOrParts) {
       const apiKey = getApiKey();
       if (!apiKey) throw new Error('NO_KEY');
@@ -1514,7 +1518,6 @@ ${feedback}
           loadingBaseText = `응답 지연으로 대체 모델 전환 중... (${label})`;
           updateLoadingDisplay();
         }
-
         const controller = new AbortController();
         const timer = setTimeout(() => controller.abort(), timeoutMs);
 
@@ -1525,12 +1528,10 @@ ${feedback}
             body: JSON.stringify({ contents: [{ parts }], generationConfig: { temperature: 0.4 } })
           });
           clearTimeout(timer);
-
           if (res.ok) {
             const data = await res.json();
             return data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
           }
-
           const err = await res.json().catch(() => ({}));
           lastStatus = res.status;
           lastErrMsg = err?.error?.message || `API 오류 (${res.status})`;
@@ -1539,7 +1540,7 @@ ${feedback}
           }
         } catch (networkErr) {
           clearTimeout(timer);
-          if (networkErr.name === 'AbortError') { lastStatus = 504; lastErrMsg = `${label} 응답 시간 초과 (${timeoutMs / 1000}초)`; continue; }
+          if (networkErr.name === 'AbortError') { lastStatus = 504; lastErrMsg = `${label} 응답 시간 초과`; continue; }
           if (networkErr.message.startsWith('[원인]')) throw networkErr;
           throw new Error(formatFriendlyError(0, networkErr.message || 'Failed to fetch'));
         }
@@ -1587,12 +1588,12 @@ ${feedback}
       }
     }
 
-    /* ===== Stage 1 Visual Template ===== */
+    /* ===== Stage 1 Visual Template (Case Concept First!) ===== */
     function getVisualConceptPrompt(infoText, totalSessions, extraInstruction = '') {
       return `
 당신은 15년 경력의 임상/상담심리 전문가이자 수퍼바이저입니다.
 아래 내용을 바탕으로 [1단계] 사례개념화(1~3번)를 **반드시 아래 HTML 클래스 구조 그대로** 사용하여 시각적으로 깔끔하고 가독성 높게 작성해 주세요.
-(주의: 회기별 로드맵 표는 따로 생성하므로 여기서는 절대 작성하지 마세요. 코드블록(\`\`\`html) 없이 순수 HTML만 출력하세요.)
+(주의: 회기별 로드맵 표는 사용자가 별도로 생성하므로 여기서는 절대 작성하지 마세요. 코드블록(\`\`\`html) 없이 순수 HTML만 출력하세요.)
 
 ${extraInstruction}
 
@@ -1641,7 +1642,7 @@ ${infoText}
         chunks.push({ start, end: Math.min(start + CHUNK_SIZE - 1, totalSessions) });
       }
 
-      loadingBaseText = `전체 ${totalSessions}회기 로드맵 표를 동시에 작성 중...`;
+      loadingBaseText = `전체 ${totalSessions}회기 로드맵 표를 병렬 작성 중...`;
       updateLoadingDisplay();
 
       const chunkResults = await Promise.all(
@@ -1665,12 +1666,12 @@ ${conceptSummary.slice(0, 2500)}
 
       return `
 <div id="roadmap-section">
-  <details class="roadmap-accordion">
+  <details class="roadmap-accordion" open>
     <summary>
       <span class="flex items-center gap-2">
         <span class="cc-badge" style="background-color:#334155;">4</span>
         <span>전체 ${totalSessions}회기 상담 로드맵</span>
-        <span class="accordion-hint text-[11px] font-medium text-slate-500 ml-1">(클릭하여 펼치기 / 인쇄 시 전체 자동 출력)</span>
+        <span class="accordion-hint text-[11px] font-medium text-slate-500 ml-1">(클릭하여 접기/펼치기 · 인쇄 시 전체 출력)</span>
       </span>
       <span class="accordion-icon">▼</span>
     </summary>
@@ -1724,28 +1725,25 @@ ${conceptSummary.slice(0, 2500)}
 - 희망 이론: ${info.theory}
 - 강점/보호 요인: ${info.strengths}
 - 초기 심리검사: ${info.initialTestInfo || '없음'}
-- 기타 정보: ${info.extraNotes || '없음'}
+- 기타 내담자 특성/정보: ${info.extraNotes || '없음'}
 - 가설 추론 허용: ${info.allowHypothesis ? '예' : '아니오'}
 `;
 
       try {
-        setLoading(true, '1단계: 사례개념화 흐름도 및 이론적 근거를 작성하고 있습니다...');
+        setLoading(true, '1단계: 사례개념화 흐름도 및 이론적 근거를 먼저 작성하고 있습니다...');
         const conceptHtml = sanitizeHtml(await callGemini(getVisualConceptPrompt(infoBlock, totalSessions)));
-        const roadmapHtml = await buildFullRoadmapTable(totalSessions, conceptHtml);
-
-        stage1RawText = conceptHtml + '\n' + roadmapHtml;
+        stage1RawText = conceptHtml;
         document.getElementById('content-stage1').innerHTML = stage1RawText;
         setLoading(false);
         switchTab('stage1');
         await handleStage1Changed();
       } catch (err) {
         setLoading(false);
-        document.getElementById('placeholder').classList.remove('hidden');
         if (err.message !== 'NO_KEY') alert(err.message);
       }
     });
 
-    async function regenerateRoadmapOnly() {
+    async function generateRoadmapSeparate() {
       syncStage1Text();
       if (!stage1RawText) return alert('먼저 1단계 사례개념화를 생성해 주세요.');
       if (!getApiKey()) return;
@@ -1762,7 +1760,6 @@ ${conceptSummary.slice(0, 2500)}
         await handleStage1Changed();
       } catch (err) {
         setLoading(false);
-        switchTab('stage1');
         if (err.message !== 'NO_KEY') alert(err.message);
       }
     }
@@ -1774,12 +1771,13 @@ ${conceptSummary.slice(0, 2500)}
       if (!checkFieldsForPII([['수정 요청', feedback]])) return;
 
       const totalSessions = Math.max(1, Math.min(30, parseInt(document.getElementById('totalSessions').value, 10) || 12));
+      const existingRoadmapMatch = stage1RawText.match(/<div id="roadmap-section">[\s\S]*?<\/div>\s*$/i);
       const infoBlock = `[기존 내용]\n${stage1RawText.slice(0, 4000)}\n\n[상담자 수정 요청]\n${feedback}`;
+
       try {
-        setLoading(true, '수정 요청 반영 중...');
+        setLoading(true, '수정 요청을 사례개념화에 반영 중...');
         const conceptHtml = sanitizeHtml(await callGemini(getVisualConceptPrompt(infoBlock, totalSessions, '상담자의 수정 요청을 충실히 반영하여 업데이트하세요.')));
-        const roadmapHtml = await buildFullRoadmapTable(totalSessions, conceptHtml);
-        stage1RawText = conceptHtml + '\n' + roadmapHtml;
+        stage1RawText = conceptHtml + (existingRoadmapMatch ? '\n' + existingRoadmapMatch[0] : '');
         document.getElementById('content-stage1').innerHTML = stage1RawText;
         document.getElementById('revisionInput').value = '';
         setLoading(false);
@@ -1787,7 +1785,6 @@ ${conceptSummary.slice(0, 2500)}
         await handleStage1Changed();
       } catch (err) {
         setLoading(false);
-        switchTab('stage1');
         if (err.message !== 'NO_KEY') alert(err.message);
       }
     }
@@ -1821,7 +1818,6 @@ ${memo || '(별도 메모 없음)'}
         switchTab('notes');
       } catch (err) {
         setLoading(false);
-        switchTab('notes');
         if (err.message !== 'NO_KEY') alert(err.message);
       }
     }
@@ -1861,7 +1857,6 @@ ${memo || '(별도 메모 없음)'}
         switchTab('assessment');
       } catch (err) {
         setLoading(false);
-        switchTab('assessment');
         if (err.message !== 'NO_KEY') alert(err.message);
       }
     }
@@ -1874,17 +1869,16 @@ ${memo || '(별도 메모 없음)'}
 
       const infoBlock = `[기존 사례개념화]\n${stage1RawText.slice(0, 3000)}\n\n[심리검사 분석 결과]\n${assessmentHtml.slice(0, 4000)}`;
       try {
-        setLoading(true, '심리검사 결과를 1단계에 통합 반영 중...');
+        setLoading(true, '심리검사 결과를 1단계 사례개념화에 반영 중...');
         const conceptHtml = sanitizeHtml(await callGemini(getVisualConceptPrompt(infoBlock, totalSessions, '기존 사례개념화에 심리검사 분석 결과를 통합 반영하여 업데이트하세요.')));
-        const roadmapHtml = await buildFullRoadmapTable(totalSessions, conceptHtml);
-        stage1RawText = `<div style="background:#eef2ff;border:1px solid #c7d2fe;color:#3730a3;padding:8px 12px;border-radius:8px;margin-bottom:10px;font-size:12px;font-weight:700;">✅ 심리검사 분석 결과가 통합 반영되었습니다.</div>` + conceptHtml + '\n' + roadmapHtml;
+        const existingRoadmapMatch = stage1RawText.match(/<div id="roadmap-section">[\s\S]*?<\/div>\s*$/i);
+        stage1RawText = `<div style="background:#eef2ff;border:1px solid #c7d2fe;color:#3730a3;padding:8px 12px;border-radius:8px;margin-bottom:10px;font-size:12px;font-weight:700;">✅ 심리검사 분석 결과가 통합 반영되었습니다.</div>` + conceptHtml + (existingRoadmapMatch ? '\n' + existingRoadmapMatch[0] : '');
         document.getElementById('content-stage1').innerHTML = stage1RawText;
         setLoading(false);
         switchTab('stage1');
         await handleStage1Changed();
       } catch (err) {
         setLoading(false);
-        switchTab('assessment');
         if (err.message !== 'NO_KEY') alert(err.message);
       }
     }
