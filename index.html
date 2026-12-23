@@ -114,6 +114,74 @@
     .cc-section ul { margin: 0.25rem 0 0 1.15rem; list-style-type: disc; }
     .cc-section li { margin-bottom: 0.25rem; }
 
+    /* ===== 상담자 가이드 전용 가독성 스타일 ===== */
+    #session-counselor-pane {
+      color: #1e293b;
+      line-height: 1.75;
+    }
+    .cg-header {
+      background: linear-gradient(135deg, #1e3a5f 0%, #2b4c7e 100%);
+      color: #ffffff;
+      padding: 1.1rem 1.35rem;
+      border-radius: 0.75rem;
+      margin-bottom: 1.1rem;
+    }
+    .cg-header h2 { margin: 0; font-size: 1.08rem; font-weight: 700; color: #fff; }
+    .cg-header .cg-meta { font-size: 0.78rem; color: #dbeafe; margin-top: 0.3rem; }
+    .cg-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 0.75rem;
+      padding: 1.1rem 1.25rem;
+      margin-bottom: 1rem;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+    }
+    .cg-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #1e3a5f;
+      padding-bottom: 0.45rem;
+      margin-bottom: 0.7rem;
+      border-bottom: 2px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .cg-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.75rem;
+    }
+    @media (max-width: 768px) { .cg-grid-2 { grid-template-columns: 1fr; } }
+    .cg-subbox {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 0.5rem;
+      padding: 0.75rem 0.9rem;
+      font-size: 0.84rem;
+    }
+    .cg-script {
+      background: #f0f9ff;
+      border-left: 4px solid #0284c7;
+      border-radius: 0.4rem;
+      padding: 0.65rem 0.9rem;
+      margin: 0.5rem 0;
+      font-size: 0.84rem;
+      color: #0c4a6e;
+    }
+    .cg-warn {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-left: 4px solid #f59e0b;
+      border-radius: 0.5rem;
+      padding: 0.8rem 1rem;
+      font-size: 0.84rem;
+      color: #78350f;
+    }
+    .cg-card ul, .cg-card ol { margin: 0.3rem 0 0 1.2rem; }
+    .cg-card li { margin-bottom: 0.35rem; }
+    .cg-card table th, .cg-card table td { padding: 0.6rem 0.75rem; font-size: 0.83rem; line-height: 1.6; }
+
     /* ===== 4. 로드맵 아코디언 ===== */
     details.roadmap-accordion {
       background: #ffffff;
@@ -151,7 +219,7 @@
       details.roadmap-accordion > .accordion-body { display: block !important; }
       details.roadmap-accordion > summary .accordion-icon,
       details.roadmap-accordion > summary .accordion-hint { display: none !important; }
-      .cc-section, .cc-flow-box, .cc-card, .cc-goal-short, .cc-goal-long { break-inside: avoid; page-break-inside: avoid; }
+      .cc-section, .cc-flow-box, .cc-card, .cc-goal-short, .cc-goal-long, .cg-card { break-inside: avoid; page-break-inside: avoid; }
       .page-break { page-break-after: always; break-after: page; }
       .page-break:last-child { page-break-after: auto; break-after: auto; }
     }
@@ -353,9 +421,10 @@
           </div>
 
           <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1">기타 내담자 특성 / 알고 있는 정보 (선택)</label>
-            <textarea id="extraNotes" rows="3" placeholder="예: 읽기/쓰기 부담 여부, 놀이·대화 선호도, 과거 상담·약물 경험, 가족력 등"
-              class="w-full px-3 py-1.5 border border-slate-300 rounded-md bg-slate-50/50 focus:ring-2 focus:ring-[#1e3a5f] focus:outline-none"></textarea>
+            <label class="block text-xs font-semibold text-slate-700 mb-1">기타 사항 / 사례개념화·로드맵·활동지 고려사항 (선택)</label>
+            <textarea id="extraNotes" rows="4"
+              placeholder="예: 읽기/쓰기 부담 여부, 놀이·대화 선호도, 감각·주의력 특성, 문화·종교적 배경, 보호자 협조도, 회피해야 할 주제나 표현 등 사례개념화·로드맵·활동지 작성 시 꼭 반영할 사항"
+              class="w-full px-3 py-2 text-xs border border-slate-300 rounded-md bg-slate-50/50 focus:ring-2 focus:ring-[#1e3a5f] focus:outline-none"></textarea>
           </div>
 
           <label class="flex items-center gap-2 text-xs text-slate-700 pt-1">
@@ -483,7 +552,7 @@
             <div class="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-emerald-50 border border-emerald-200 rounded-lg p-4">
               <p class="text-xs text-emerald-900">
                 <strong>✅ 회기별 활동지·가이드 생성 중에도 사례개념화 탭을 계속 볼 수 있습니다.</strong><br />
-                회기 버튼을 누르면 연령·특성을 반영한 활동지(회기 번호 없음)와 타당성·근거 점검표가 포함된 가이드가 생성됩니다.
+                회기 버튼을 누르면 연령·특성을 반영한 활동지(회기 번호 없음)와 카드형 상담자 가이드가 생성됩니다.
               </p>
               <button type="button" onclick="switchTab('session')"
                 class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold px-4 py-2.5 rounded-lg whitespace-nowrap transition shadow-sm">
@@ -571,7 +640,7 @@
 
           <div id="content-session" class="text-sm leading-relaxed overflow-x-auto space-y-6">
             <div id="session-empty-msg" class="text-xs text-slate-400 text-center py-10">
-              위의 <strong>회기 버튼(1회기, 2회기...)</strong>을 클릭하면 해당 회기 활동지와 타당성 근거가 포함된 상담자 가이드가 생성됩니다.
+              위의 <strong>회기 버튼(1회기, 2회기...)</strong>을 클릭하면 해당 회기 활동지와 카드형 상담자 가이드가 생성됩니다.
             </div>
             <div id="session-client-pane" class="hidden"></div>
             <div id="session-counselor-pane" class="hidden"></div>
@@ -605,7 +674,7 @@
           <div class="no-print bg-slate-50 border border-slate-200 rounded-lg p-4 space-y-3">
             <div>
               <h3 class="text-sm font-bold text-[#1e3a5f]">상담일지 생성 (필요할 때만 선택해서 사용)</h3>
-              <p class="text-[11px] text-slate-500 mt-0.5">특정 회기별로 누적 추가할 수 있습니다.</p>
+              <p class="text-[11px] text-slate-500 mt-0.5">생성된 회기 일지는 아래 버튼으로 깔끔하게 선택해 볼 수 있습니다.</p>
             </div>
 
             <div class="space-y-2 pt-2 border-t border-slate-200">
@@ -613,7 +682,7 @@
                 <label class="font-semibold text-slate-700">대상 회기:</label>
                 <input id="targetSessionNum" type="number" min="1" max="30" value="1"
                   class="w-16 px-2 py-1 border border-slate-300 rounded-md bg-white text-center" />
-                <span class="text-slate-600">회기 (기존 같은 회기가 있으면 교체, 다른 회기는 누적 유지)</span>
+                <span class="text-slate-600">회기 (기존 같은 회기가 있으면 교체, 다른 회기는 버튼 추가)</span>
               </div>
               <textarea id="sessionMemo" rows="2"
                 placeholder="실제 상담에서 다룬 내용이나 내담자 반응을 간단히 적어 주세요"
@@ -629,6 +698,15 @@
                 이 회기 상담일지 생성하기
               </button>
             </div>
+          </div>
+
+          <!-- 생성된 상담일지 회기 버튼 목록 -->
+          <div id="notesButtonsWrap" class="hidden no-print bg-white border border-slate-200 rounded-lg p-3 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-[#1e3a5f]">📂 생성된 상담일지 선택</span>
+              <span id="currentNoteBadge" class="text-[11px] font-semibold px-2 py-0.5 rounded bg-slate-100 text-slate-600">회기 미선택</span>
+            </div>
+            <div id="notesButtons" class="flex flex-wrap gap-1.5"></div>
           </div>
 
           <div id="content-notes" class="text-sm leading-relaxed overflow-x-auto">
@@ -699,6 +777,7 @@
     let sessionVersionsMap = {};
     let isEditingStage1 = false;
     let sessionNotesMap = {};
+    let selectedNoteSession = null;
 
     let worksheetsMap = {};
     let guidesMap = {};
@@ -926,19 +1005,19 @@
 
       const clientPrompt = `
 당신은 15년 경력의 임상/상담심리 수퍼바이저입니다.
-아래 최신 [사례개념화 및 로드맵], [내담자 특성], [직전 회기 진행 메모]를 반영하여 **내담자용 활동지**를 순수 HTML 조각(\`\`\`html 없이)으로 작성해 주세요.
+아래 최신 [사례개념화 및 로드맵], [내담자 특성 및 기타 고려사항], [직전 회기 진행 메모]를 반영하여 **내담자용 활동지**를 순수 HTML 조각(\`\`\`html 없이)으로 작성해 주세요.
 
 [활동지 생성 기준]
 - ${modeInstruction}
 - **절대 규칙: 활동지 제목, 머리말 표, 본문 어디에도 '${sessionNum}회기', '회기' 등 회기 번호나 회기 표기를 절대 넣지 마세요.**
 - 활동지를 작성할 경우:
-  * 내담자 연령·특성(${demo} / ${extraNotes})에 맞춰 **어휘 수준, 문장 길이, 형식(체크리스트·단어 고르기·짧은 빈칸·서술형 등)**을 조절하세요.
+  * 내담자 연령·특성(${demo}) 및 기타 고려사항(${extraNotes})에 맞춰 **어휘 수준, 문장 길이, 형식(체크리스트·단어 고르기·짧은 빈칸·서술형 등)**을 조절하세요.
   * 머리말은 이름 칸("이름: ______________")과 날짜 칸("날짜: __________")만 두세요.
   * 표는 <table class="prose-table">로 작성하세요.
 
 [내담자 기본 정보]
 - 연령/성별/직업: ${demo}
-- 내담자 특성/메모: ${extraNotes}
+- 기타 사항 및 필수 고려사항: ${extraNotes}
 
 [최신 사례개념화 및 로드맵 (참고용: ${sessionNum}회기 주제에 맞춰 작성하되 회기 번호는 출력하지 말 것)]
 ${stage1RawText.slice(0, 6500)}
@@ -949,32 +1028,67 @@ ${prevContext || '(별도 메모 없음)'}
 
       const counselorPrompt = `
 당신은 15년 경력의 임상/상담심리 수퍼바이저입니다.
-아래 정보를 바탕으로 **[${sessionNum}회기 상담자용 가이드 (회기 상담계획 + 활동지 타당성·신뢰성 점검 포함)]**을 순수 HTML 조각(\`\`\`html 없이)으로 작성해 주세요.
-**분량 제한 없이 1장을 넘겨도 좋으니 실무에 바로 쓸 수 있을 만큼 충분히 구체적으로 작성하세요.**
-표는 <table class="prose-table">로 작성하세요.
+아래 정보를 바탕으로 **[${sessionNum}회기 상담자용 가이드 (상담계획 + 활동지 타당성·신뢰성 점검)]**을 **반드시 아래 HTML 클래스 구조 그대로** 사용해 한눈에 읽기 쉽게 작성하세요.
+긴 문단을 뭉쳐 쓰지 말고, 짧은 불릿·표·스크립트 박스로 나누어 가독성을 극대화하세요. (코드블록 \`\`\`html 없이 순수 HTML만 출력)
 
-[필수 포함 섹션]
-1. 제목 및 기본 정보 표: [상담자 가이드 & 상담계획] ${sessionNum}회기 | 내담자(${initials}, ${demo}) | 권장 이론 | 소요 시간(약 50분) | 추천 척도
-2. 이번 회기 상담계획 (목표 / 로드맵상 위치 / 직전 회기와의 연계 / 핵심 치료 기제)
-3. 상세 회기 진행표 (도입 5~10분 / 전개 25~30분 / 정리·과제 5~10분 / 마무리 5분 — 구체적인 발문·스크립트 예시 포함)
-4. 활동지 활용법 **또는** 활동지 대체 활동
-   - 모드(${mode}): 활동지가 생략되었거나 내담자 특성상 지필 활동이 부담스러울 때는 **활동지 대신 진행할 수 있는 구체적 대체 활동**(예: 대화 카드, 호흡·신체 이완, 역할극, 상징·미술 작업, 마인드맵 등)을 단계별로 상세히 안내하세요.
-5. 상담자 유의사항 (예상 저항·위기 반응 대처 / 수퍼바이저 코멘트 / 다음 회기 예고)
-6. 활동지 타당성 · 신뢰성 및 근거 점검표 (표로 작성)
-   - [이론·기법 출처 및 근거 수준]: 이 활동지(또는 대체 활동)가 어떤 상담이론의 어떤 핵심 기법을 응용했는지 명시하고, 확인되지 않은 논문·저자·연도는 절대 지어내지 마세요. 근거 수준은 반드시 [표준 임상 기법] / [이론 기반 응용] / [탐색적·맞춤형 제안] 중 하나로 표기하세요.
-   - [내담자 적합성(타당성)]: 내담자 연령·특성(${demo} / ${extraNotes}), 주 호소, 회기 목표와 이 활동지가 왜 맞는지 구체적으로 설명하세요.
-   - [관찰·확인 포인트]: 활동지 진행 후 목표가 잘 작동했는지 상담자가 확인할 수 있는 행동·언어적 신호 2~3가지를 제시하세요.
-   - [한계 및 대안]: 이 활동지가 맞지 않거나 내담자가 부담을 느낄 때의 한계점과 즉시 전환할 대안을 적으세요.
+<div class="cg-header">
+  <h2>[상담자 가이드 &amp; 상담계획] ${sessionNum}회기</h2>
+  <div class="cg-meta">내담자: ${initials} (${demo}) · 권장 이론: 사례개념화 기준 · 소요 시간: 약 50분 · 추천 척도: 간략히 기재</div>
+</div>
+
+<div class="cg-card">
+  <div class="cg-title">1️⃣ 이번 회기 상담계획</div>
+  <div class="cg-grid-2">
+    <div class="cg-subbox"><strong>🎯 회기 목표</strong><ul><li>(핵심 목표 1~2개)</li></ul></div>
+    <div class="cg-subbox"><strong>🧭 로드맵 위치 및 직전 회기 연계</strong><p>(이전 회기와 다음 회기 흐름을 2줄로 요약)</p></div>
+  </div>
+</div>
+
+<div class="cg-card">
+  <div class="cg-title">2️⃣ 시간대별 진행표 및 발문 예시</div>
+  <table class="prose-table">
+    <thead><tr><th style="width:16%;">단계 (시간)</th><th style="width:42%;">진행 내용</th><th style="width:42%;">핵심 발문·스크립트 예시</th></tr></thead>
+    <tbody>
+      <tr><td>도입 (5~10분)</td><td>(안부/컨디션/과제 확인)</td><td>"(실제 쓸 수 있는 부드러운 질문)"</td></tr>
+      <tr><td>전개 (25~30분)</td><td>(핵심 개입)</td><td>"(핵심 발문 1~2개)"</td></tr>
+      <tr><td>정리 (5~10분)</td><td>(요약 및 과제 안내)</td><td>"(마무리 확인 질문)"</td></tr>
+      <tr><td>마무리 (5분)</td><td>(정서 안정·다음 회기 예고)</td><td>"(종결 멘트)"</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="cg-card">
+  <div class="cg-title">3️⃣ 활동지 활용법 또는 대체 활동</div>
+  <div class="cg-script">(모드: ${mode} — 활동지가 생략되었거나 지필 활동이 부담스러울 경우, 활동지 대신 할 수 있는 구체적 대체 활동을 단계별 번호 목록으로 상세히 작성)</div>
+</div>
+
+<div class="cg-card">
+  <div class="cg-title">4️⃣ 상담자 유의사항 및 수퍼바이저 코멘트</div>
+  <div class="cg-warn"><ul><li><strong>예상 저항·위기 대처:</strong> (구체적 대응)</li><li><strong>고려사항 반영:</strong> (${extraNotes}를 어떻게 반영했는지)</li><li><strong>다음 회기 예고:</strong> (1줄 요약)</li></ul></div>
+</div>
+
+<div class="cg-card">
+  <div class="cg-title">5️⃣ 활동지 타당성 · 신뢰성 및 근거 점검표</div>
+  <table class="prose-table">
+    <thead><tr><th style="width:24%;">점검 항목</th><th>내용</th></tr></thead>
+    <tbody>
+      <tr><td>이론·기법 출처 및 근거 수준</td><td>(응용한 이론·기법 명시 / 확인되지 않은 논문·저자·연도 창작 금지 / 반드시 [표준 임상 기법], [이론 기반 응용], [탐색적·맞춤형 제안] 중 하나 표기)</td></tr>
+      <tr><td>내담자 적합성 (타당성)</td><td>(연령·특성·주 호소·회기 목표와 왜 맞는지)</td></tr>
+      <tr><td>관찰·확인 포인트</td><td>(목표 달성 여부를 확인할 행동·언어 신호 2~3가지)</td></tr>
+      <tr><td>한계 및 대안</td><td>(부담스럽거나 맞지 않을 때 즉시 전환할 대안)</td></tr>
+    </tbody>
+  </table>
+</div>
 
 [내담자 기본 정보]
 - 연령/성별/직업: ${demo}
-- 내담자 특성/메모: ${extraNotes}
+- 기타 사항 및 필수 고려사항: ${extraNotes}
 
 [최신 사례개념화 및 로드맵]
 ${stage1RawText.slice(0, 6500)}
 
 [직전 회기 진행 메모]
-${prevContext || '(별도 메모 없음 - 사례개념화·로드맵 기준으로 작성)'}
+${prevContext || '(별도 메모 없음)'}
 `;
 
       try {
@@ -1031,8 +1145,8 @@ ${feedback}
 
         if (scope === 'both' || scope === 'counselor') {
           const counselorRevPrompt = `
-아래 [${selectedSession}회기 상담자용 가이드·상담계획]에 상담자의 **수정 의견**을 충실히 반영하여 순수 HTML 조각(\`\`\`html 없이)으로 다시 작성해 주세요.
-분량 제한 없이 구체적으로 작성하고, 마지막의 [활동지 타당성·신뢰성 및 근거 점검표]도 수정 내용에 맞춰 유지·업데이트하세요. 표는 <table class="prose-table">로 작성하세요.
+아래 [${selectedSession}회기 상담자용 가이드·상담계획]에 상담자의 **수정 의견**을 충실히 반영하여, 기존 카드 구조(.cg-header, .cg-card, .cg-title, .cg-script, .cg-warn)를 유지한 채 순수 HTML 조각(\`\`\`html 없이)으로 다시 작성해 주세요.
+마지막의 [활동지 타당성·신뢰성 및 근거 점검표]도 수정 내용에 맞춰 유지·업데이트하세요.
 
 [기존 가이드]
 ${guidesMap[key] || ''}
@@ -1252,28 +1366,58 @@ ${feedback}
       return true;
     }
 
-    /* ===== Notes Helpers ===== */
+    /* ===== Notes Helpers (버튼 선택 방식) ===== */
+    function openNoteSession(num) {
+      selectedNoteSession = Number(num);
+      renderNotesFromMap();
+    }
+
     function renderNotesFromMap() {
       const container = document.getElementById('content-notes');
+      const wrap = document.getElementById('notesButtonsWrap');
+      const btnBox = document.getElementById('notesButtons');
+      const badge = document.getElementById('currentNoteBadge');
       const keys = Object.keys(sessionNotesMap).map(Number).sort((a, b) => a - b);
+
       if (keys.length === 0) {
+        selectedNoteSession = null;
+        if (wrap) wrap.classList.add('hidden');
         container.innerHTML = '<p class="text-xs text-slate-400 text-center py-10">필요할 때 대상 회기와 메모를 입력하고 [이 회기 상담일지 생성하기]를 눌러 주세요.</p>';
         return;
       }
-      container.innerHTML = keys.map(num => `
-        <div class="page-break doc-card" data-session="${num}">
+
+      if (!selectedNoteSession || !sessionNotesMap[String(selectedNoteSession)]) {
+        selectedNoteSession = keys[keys.length - 1];
+      }
+
+      if (wrap) wrap.classList.remove('hidden');
+      if (badge) badge.textContent = `${selectedNoteSession}회기 보기 중 (총 ${keys.length}건)`;
+
+      if (btnBox) {
+        btnBox.innerHTML = keys.map(num => {
+          const isActive = num === selectedNoteSession;
+          const cls = isActive
+            ? 'bg-[#1e3a5f] text-white border-[#1e3a5f]'
+            : 'bg-slate-50 text-slate-700 border-slate-300 hover:bg-slate-100';
+          return `<button type="button" onclick="openNoteSession(${num})" class="px-3 py-1.5 text-xs font-semibold border rounded-md transition ${cls}">${num}회기 일지</button>`;
+        }).join('');
+      }
+
+      container.innerHTML = `
+        <div class="doc-card" data-session="${selectedNoteSession}">
           <div class="no-print flex items-center justify-between mb-2 pb-1.5 border-b border-slate-100">
-            <span class="text-xs font-bold text-[#1e3a5f]">📝 ${num}회기 상담일지</span>
-            <button type="button" onclick="deleteSingleNote(${num})" class="text-[11px] text-red-600 hover:underline">이 회기 삭제</button>
+            <span class="text-xs font-bold text-[#1e3a5f]">📝 ${selectedNoteSession}회기 상담일지</span>
+            <button type="button" onclick="deleteSingleNote(${selectedNoteSession})" class="text-[11px] text-red-600 hover:underline">이 회기 삭제</button>
           </div>
-          ${sessionNotesMap[String(num)]}
+          ${sessionNotesMap[String(selectedNoteSession)]}
         </div>
-      `).join('');
+      `;
     }
 
     function deleteSingleNote(num) {
       if (!confirm(`${num}회기 상담일지를 삭제할까요?`)) return;
       delete sessionNotesMap[String(num)];
+      if (selectedNoteSession === Number(num)) selectedNoteSession = null;
       renderNotesFromMap();
     }
 
@@ -1281,6 +1425,7 @@ ${feedback}
       if (Object.keys(sessionNotesMap).length === 0) return;
       if (!confirm('누적된 모든 회기 상담일지를 비울까요?')) return;
       sessionNotesMap = {};
+      selectedNoteSession = null;
       renderNotesFromMap();
     }
 
@@ -1410,6 +1555,7 @@ ${feedback}
       worksheetsMap = (c.worksheetsMap && typeof c.worksheetsMap === 'object') ? { ...c.worksheetsMap } : {};
       guidesMap = (c.guidesMap && typeof c.guidesMap === 'object') ? { ...c.guidesMap } : {};
       sessionNotesMap = (c.notesMap && typeof c.notesMap === 'object') ? { ...c.notesMap } : {};
+      selectedNoteSession = null;
       selectedSession = null;
       document.getElementById('currentSessionBadge').textContent = '회기 미선택';
       renderSessionButtons();
@@ -1439,7 +1585,8 @@ ${feedback}
       currentCaseId = null;
       localStorage.removeItem(LAST_CASE_KEY);
       clearDraft();
-      sessionNotesMap = {}; worksheetsMap = {}; guidesMap = {}; sessionVersionsMap = {};
+      sessionNotesMap = {}; selectedNoteSession = null;
+      worksheetsMap = {}; guidesMap = {}; sessionVersionsMap = {};
       stage1Version = 1; selectedSession = null;
       testEntries = [createEmptyTestEntry()];
       renderTestEntries();
@@ -1699,16 +1846,21 @@ ${infoText}
       loadingBaseText = `전체 ${totalSessions}회기 로드맵 표를 병렬 작성 중...`;
       updateLoadingDisplay();
 
+      const extraNotesVal = (document.getElementById('extraNotes')?.value || '').trim() || '없음';
+
       const chunkResults = await Promise.all(
         chunks.map(async ({ start, end }) => {
           const chunkPrompt = `
 당신은 15년 경력의 임상/상담심리 수퍼바이저입니다.
-아래 [사례개념화 요약]을 바탕으로, 총 ${totalSessions}회기 상담 계획 중 **${start}회기부터 ${end}회기까지**의 로드맵 표 행(<tr>...</tr>)만 순수 HTML로 작성하세요.
+아래 [사례개념화 요약]과 [기타 사항 및 필수 고려사항]을 바탕으로, 총 ${totalSessions}회기 상담 계획 중 **${start}회기부터 ${end}회기까지**의 로드맵 표 행(<tr>...</tr>)만 순수 HTML로 작성하세요.
 
 [절대 규칙]
 - <table>, <thead>, <tbody>, <th> 태그는 쓰지 말고 **오직 <tr>과 <td> 태그만** 출력하세요.
 - **${start}회기부터 ${end}회기까지 생략 없이 정확히 ${end - start + 1}개의 <tr> 행을 간결하게 작성하세요.**
 - 각 <tr>의 열(5열): <td>${start}회기</td><td>단계(초기/중기/종결)</td><td>핵심 주제</td><td>주요 개입·기법</td><td>과제 및 척도</td>
+
+[내담자 기타 사항 및 필수 고려사항 (반드시 반영)]
+${extraNotesVal}
 
 [사례개념화 요약]
 ${conceptSummary.slice(0, 2500)}
@@ -1766,7 +1918,7 @@ ${conceptSummary.slice(0, 2500)}
       if (!checkFieldsForPII([
         ['이니셜', info.initials], ['성별/연령대/직업', info.demo], ['주 호소문제', info.chiefComplaint],
         ['촉발 사건', info.onset], ['주요 증상', info.symptoms], ['강점', info.strengths],
-        ['초기 검사', info.initialTestInfo], ['기타 정보', info.extraNotes]
+        ['초기 검사', info.initialTestInfo], ['기타 고려사항', info.extraNotes]
       ])) return;
 
       const infoBlock = `
@@ -1779,7 +1931,7 @@ ${conceptSummary.slice(0, 2500)}
 - 희망 이론: ${info.theory}
 - 강점/보호 요인: ${info.strengths}
 - 초기 심리검사: ${info.initialTestInfo || '없음'}
-- 기타 내담자 특성/정보: ${info.extraNotes || '없음'}
+- 기타 사항 / 사례개념화·로드맵·활동지 고려사항: ${info.extraNotes || '없음'}
 - 가설 추론 허용: ${info.allowHypothesis ? '예' : '아니오'}
 `;
 
@@ -1865,6 +2017,7 @@ ${memo || '(별도 메모 없음)'}
         setLoading(true, `${targetNum}회기 상담일지를 생성하고 있습니다...`);
         const raw = await callGemini(prompt);
         sessionNotesMap[String(targetNum)] = sanitizeHtml(raw);
+        selectedNoteSession = targetNum;
         renderNotesFromMap();
         document.getElementById('sessionMemo').value = '';
         document.getElementById('targetSessionNum').value = targetNum + 1;
@@ -1976,7 +2129,7 @@ ${memo || '(별도 메모 없음)'}
       const wordHtml = `
 <html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">
 <head><meta charset="utf-8"><title>${fileName}</title>
-<style>@page{size:A4 portrait;margin:18mm 15mm;} body{font-family:'Malgun Gothic','맑은 고딕',sans-serif;color:#1e293b;font-size:10pt;line-height:1.5;} .page-break{page-break-after:always;} .cc-header{background:#1e3a5f;color:#fff;padding:10pt 12pt;margin-bottom:10pt;} .cc-header h2{color:#fff;margin:0;} .cc-section{border:1pt solid #cbd5e1;padding:10pt;margin-bottom:10pt;} .cc-section-title{font-weight:bold;color:#1e3a5f;border-bottom:1pt solid #cbd5e1;padding-bottom:4pt;margin-bottom:6pt;} .cc-flow-box,.cc-card,.cc-goal-short,.cc-goal-long{border:1pt solid #cbd5e1;background:#f8fafc;padding:6pt 8pt;margin-bottom:6pt;} .cc-strength-box{border:1pt solid #10b981;background:#ecfdf5;padding:6pt 8pt;}</style>
+<style>@page{size:A4 portrait;margin:18mm 15mm;} body{font-family:'Malgun Gothic','맑은 고딕',sans-serif;color:#1e293b;font-size:10pt;line-height:1.5;} .page-break{page-break-after:always;} .cc-header,.cg-header{background:#1e3a5f;color:#fff;padding:10pt 12pt;margin-bottom:10pt;} .cc-header h2,.cg-header h2{color:#fff;margin:0;} .cc-section,.cg-card{border:1pt solid #cbd5e1;padding:10pt;margin-bottom:10pt;} .cc-section-title,.cg-title{font-weight:bold;color:#1e3a5f;border-bottom:1pt solid #cbd5e1;padding-bottom:4pt;margin-bottom:6pt;} .cc-flow-box,.cc-card,.cc-goal-short,.cc-goal-long,.cg-subbox{border:1pt solid #cbd5e1;background:#f8fafc;padding:6pt 8pt;margin-bottom:6pt;} .cc-strength-box{border:1pt solid #10b981;background:#ecfdf5;padding:6pt 8pt;} .cg-script{background:#f0f9ff;border-left:3pt solid #0284c7;padding:6pt 8pt;} .cg-warn{background:#fffbeb;border-left:3pt solid #f59e0b;padding:6pt 8pt;}</style>
 </head><body>${styledBody}</body></html>`;
       const blob = new Blob(['\ufeff', wordHtml], { type: 'application/msword;charset=utf-8' });
       const a = document.createElement('a');
@@ -2014,7 +2167,7 @@ ${memo || '(별도 메모 없음)'}
       const initials = document.getElementById('initials').value.trim() || 'A';
       const content = document.getElementById(`content-${currentTab}`).innerHTML;
       const names = { stage1: `${initials}_1_사례개념화_전체로드맵.html`, session: `${initials}_2_회기별_활동지_가이드.html`, notes: `${initials}_3_상담일지.html`, assessment: `${initials}_4_심리검사_분석결과.html` };
-      const fullHtml = `<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><title>${names[currentTab]}</title><style>body{font-family:'Noto Sans KR',sans-serif;color:#1e293b;padding:20px;line-height:1.6;} table,.prose-table{width:100%;border-collapse:collapse;margin:10px 0;font-size:13px;} th,td{border:1px solid #cbd5e1;padding:6px 8px;text-align:left;vertical-align:top;} th{background:#f1f5f9;} .cc-header{background:#1e3a5f;color:#fff;padding:16px;border-radius:10px;margin-bottom:16px;} .cc-header h2{margin:0;color:#fff;} .cc-section{border:1px solid #e2e8f0;border-radius:10px;padding:16px;margin-bottom:16px;} .cc-section-title{font-weight:bold;color:#1e3a5f;border-bottom:2px solid #e2e8f0;padding-bottom:8px;margin-bottom:12px;} .cc-flow{display:flex;gap:8px;align-items:stretch;margin-bottom:10px;} .cc-flow-box{flex:1;border:1px solid #cbd5e1;border-radius:8px;padding:10px;background:#f8fafc;font-size:13px;} .cc-strength-box{background:#ecfdf5;border:1px solid #a7f3d0;border-left:4px solid #10b981;border-radius:6px;padding:10px;font-size:13px;} .cc-grid-3,.cc-grid-2{display:flex;gap:10px;} .cc-card,.cc-goal-short,.cc-goal-long{flex:1;border:1px solid #cbd5e1;border-radius:8px;padding:10px;font-size:13px;}</style></head><body>${content}</body></html>`;
+      const fullHtml = `<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"><title>${names[currentTab]}</title><style>body{font-family:'Noto Sans KR',sans-serif;color:#1e293b;padding:20px;line-height:1.6;} table,.prose-table{width:100%;border-collapse:collapse;margin:10px 0;font-size:13px;} th,td{border:1px solid #cbd5e1;padding:6px 8px;text-align:left;vertical-align:top;} th{background:#f1f5f9;} .cc-header,.cg-header{background:#1e3a5f;color:#fff;padding:16px;border-radius:10px;margin-bottom:16px;} .cc-header h2,.cg-header h2{margin:0;color:#fff;} .cc-section,.cg-card{border:1px solid #e2e8f0;border-radius:10px;padding:16px;margin-bottom:16px;} .cc-section-title,.cg-title{font-weight:bold;color:#1e3a5f;border-bottom:2px solid #e2e8f0;padding-bottom:8px;margin-bottom:12px;} .cc-flow{display:flex;gap:8px;align-items:stretch;margin-bottom:10px;} .cc-flow-box{flex:1;border:1px solid #cbd5e1;border-radius:8px;padding:10px;background:#f8fafc;font-size:13px;} .cc-strength-box{background:#ecfdf5;border:1px solid #a7f3d0;border-left:4px solid #10b981;border-radius:6px;padding:10px;font-size:13px;} .cc-grid-3,.cc-grid-2,.cg-grid-2{display:flex;gap:10px;} .cc-card,.cc-goal-short,.cc-goal-long,.cg-subbox{flex:1;border:1px solid #cbd5e1;border-radius:8px;padding:10px;font-size:13px;} .cg-script{background:#f0f9ff;border-left:4px solid #0284c7;padding:10px;border-radius:6px;} .cg-warn{background:#fffbeb;border-left:4px solid #f59e0b;padding:10px;border-radius:6px;}</style></head><body>${content}</body></html>`;
       const blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
