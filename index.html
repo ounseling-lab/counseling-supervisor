@@ -22,7 +22,7 @@ table{border-collapse:collapse;width:100%}th,td{border:1px solid var(--line);pad
 #status{position:sticky;bottom:env(safe-area-inset-bottom,0);background:var(--soft);padding:6px 10px;border-radius:8px}[hidden],#status:empty{display:none!important}
 .bar{position:sticky;top:env(safe-area-inset-top,0);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:0 0 6px}.bar #status{position:static;margin:4px 0 0}
 #planReview,#concept,#plan,#planProp,#conceptProp,#ws,#guide,#review,#planStep,#sessions,#regen,#step,#tests,#form,#caseBox,#s1,#plan,#s2,#inBox,#s3,#s4,#s5{scroll-margin-top:110px}
-#confirm{position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));z-index:9;max-width:760px;margin:auto;max-height:70vh;overflow:auto;box-shadow:0 6px 24px #0005}#mlist ul{margin:4px 0;padding-left:20px}
+#confirm{position:fixed;left:16px;right:16px;top:50%;transform:translateY(-50%);z-index:9;max-width:460px;margin:auto;max-height:80vh;overflow:auto;border:2px solid var(--main);font-size:1.08em}#mlist ul{margin:4px 0;padding-left:20px}
 .jump{display:flex;gap:5px;overflow-x:auto}.jump button{margin:5px 0 0;padding:4px 12px;min-height:40px;white-space:nowrap;border:2px solid var(--main);color:var(--main);font-weight:600;cursor:pointer}.jump button:active{background:var(--main);color:#fff}
 details.sec>summary{font-size:1.08em;color:var(--main);padding:4px 0;min-height:40px;display:flex;align-items:center}details.sec>section{border:0;padding:0;margin:0}details.sec:not([open]){padding:6px 12px}
 #hist details,.talk details{padding:6px 10px;margin:5px 0}#hist details details{border-style:dashed}
@@ -30,7 +30,7 @@ details.sec>summary{font-size:1.08em;color:var(--main);padding:4px 0;min-height:
 table.flow,.flow tbody,.flow tr,.flow th,.flow td{display:block;border:0;text-align:left}.flow ul{margin:0;padding-left:18px}.flow th{background:none;color:var(--main);padding:2px}.flow td{border:2px solid var(--main);border-radius:10px;background:var(--soft)}.flow tr+tr::before{content:'▼';display:block;padding-left:14px;color:var(--main)}
 [contenteditable=true].after,td.edit{outline:2px dashed var(--main);outline-offset:-2px}
 /* 따뜻한 화면 */
-section,#confirm,details{border-radius:18px;padding:16px;box-shadow:0 2px 10px #7a5c3a0f}details details,section details{box-shadow:none;border-radius:14px;padding:10px 14px}
+section,#confirm,details{border-radius:18px;padding:16px;box-shadow:0 2px 10px #7a5c3a0f}#confirm{box-shadow:0 0 0 200vmax #0007;padding:24px;text-align:center}#confirm button{min-width:110px;min-height:48px}#mlist{text-align:left}details details,section details{box-shadow:none;border-radius:14px;padding:10px 14px}
 input,textarea,select{border-radius:12px;padding:10px 12px}input:focus,textarea:focus,select:focus{outline:3px solid var(--soft);border-color:var(--main)}
 button{border-radius:999px;padding:8px 16px;cursor:pointer}button:hover{border-color:var(--main)}button.p{border-color:var(--main);font-weight:600}
 label{margin-top:10px}small{opacity:.85}
@@ -39,8 +39,8 @@ label{margin-top:10px}small{opacity:.85}
 .jump button{border-radius:999px;border:1px solid var(--line);background:var(--card)}
 details.sec{border-left:6px solid var(--main)}details.sec>section{box-shadow:none}
 .doc h2{border-radius:14px}.doc table{border-radius:0}th{white-space:normal;min-width:4.5em}td{min-width:5em}
-.ws h2{text-align:center}.ws .why{text-align:center}.ws .opts{line-height:2.1}.ws table.lines,.ws table.draw,.ws table.fill,.ws table.scale{table-layout:fixed}.ws table.lines td{height:34px;border-width:0 0 1px}.ws table.draw td{height:200px}.ws table.fill td{height:52px}.ws table.scale td{text-align:center;min-width:0;padding:6px 0}
-#s3>h3{margin:18px 0 4px;color:var(--main)}#logBtns button[aria-expanded=true]{background:var(--main);color:#fff}#caseKo{color:var(--rec);display:block}
+.nm{margin:0 0 26px;border-collapse:separate;border-spacing:0;border:1px solid #dccfbe;border-radius:12px;overflow:hidden}.nm th,.nm td{border:0;padding:10px 12px;height:44px;vertical-align:middle}.nm th{width:16%;background:#f7f0e6;color:#5b4a3b}.ws{line-height:1.8}.ws h2{text-align:center;font-size:1.5em;margin:10px 0 20px;padding:0;border:0;background:none;color:#4c6b5b}.ws .why,.ws .ease{text-align:center;margin:0 0 10px;line-height:1.9}.ws .ease{color:#8a6a50;font-size:.94em}.ws h3{margin:30px 0 12px;border:0;padding:0;font-size:1.08em;line-height:1.7}.ws.gapwide h3{margin-top:46px}.ws.gapwide .why{margin-bottom:18px}.ws.fontbig{font-size:1.18em}.ws .opts{line-height:2.3;margin:0}.ws .opts span{display:inline-block;white-space:nowrap;margin-right:.6em}.ws .ends{margin:6px 0 0}.ws table{margin:8px 0 0;border-collapse:separate;border-spacing:0}.ws table.lines,.ws table.draw,.ws table.fill,.ws table.scale{table-layout:fixed}.ws table.lines td{height:42px;border:0;border-bottom:1px solid #cdbfae}.ws table.lines.big td{height:60px}.ws table.draw,.ws table.fill,.ws table.scale{border:1px solid #dccfbe;border-radius:14px;overflow:hidden}.ws table.draw td{height:240px;border:0}.ws table.draw.big td{height:380px}.ws table.fill th,.ws table.fill td,.ws table.scale td{border:0;border-left:1px solid #e8ddcf}.ws table.fill th:first-child,.ws table.fill td:first-child,.ws table.scale td:first-child{border-left:0}.ws table.fill th{background:#f7f0e6;color:#5b4a3b;padding:10px;text-align:center}.ws table.fill td{height:72px;border-top:1px solid #e8ddcf}.ws table.fill.big td{height:120px}.ws table.scale td{text-align:center;min-width:0;padding:12px 0}.gd h3{margin:24px 0 8px}.gd table{margin:8px 0 18px}.gd th,.gd td{padding:9px 10px;line-height:1.7}.gd td p{margin:0 0 5px}.gd td:first-child{width:24%}
+#ws:not(:empty){background:#fffdf9;color:#3f352d;border:1px solid var(--line);border-radius:14px;padding:22px 18px}#ws .nm td,#ws .nm th,#ws .ws td,#ws .ws th{background-color:transparent}#ws .nm th,#ws .ws .fill th{background-color:#f7f0e6}.how{margin:4px 0;padding-left:20px;font-size:.9em}#wsMsg:empty{display:none}#s3>h3{margin:18px 0 4px;color:var(--main)}#logBtns button[aria-expanded=true]{background:var(--main);color:#fff}#caseKo{color:var(--rec);display:block}
 .mic{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:40px;height:40px;padding:0 10px;border:0;background:var(--warm);color:var(--warmink);vertical-align:middle}.mic svg{width:19px;height:19px;display:block}
 .mic.on{background:var(--rec);color:#fff;padding:0 16px;font-weight:600;animation:mic 1.6s infinite}@keyframes mic{0%{box-shadow:0 0 0 0 #c8493b66}100%{box-shadow:0 0 0 12px #c8493b00}}@media(prefers-reduced-motion:reduce){.mic.on{animation:none}}
 </style><script data-goatcounter="https://counselsuper.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script></head><body><main>
@@ -58,11 +58,11 @@ details.sec{border-left:6px solid var(--main)}details.sec>section{box-shadow:non
 <details class="sec" id="s1"><summary>① 사례개념화</summary><button class="p" data-a="concept">사례개념화 만들기</button>
 <div id="concept" class="doc" contenteditable="true"></div>
 <button id="dConcept">사례개념화 저장</button><button id="pConcept">🖨 사례개념화 출력</button><details><summary>📜 수정 이력</summary><div id="hist"></div></details>
-<div id="step" hidden><b id="state"></b><br><button id="check">AI 점검</button><div id="review" class="doc"></div><div id="qa"></div><details class="talk"><summary>💬 사례개념화 논의 후 수정</summary><small>순서: 의견 보내기(선택) → [수정안 정리] → 아래에 나오는 [반영하기]. [반영하기]를 누르면 바로 확정하고 저장돼요.</small><div id="conceptTalk"></div><textarea id="conceptSay" rows="2" placeholder="의견이나 고민을 적어 주세요"></textarea><button id="conceptSend">의견 보내기</button><button id="conceptDraft">수정안 정리</button><p id="conceptMsg" role="status"></p><div id="conceptProp" class="doc"></div><div id="conceptAct" hidden><button class="p" id="conceptApply">반영하기</button><button id="conceptDrop">취소</button></div></details><button class="p" id="okBtn">확정하고 저장</button></div></details>
-<details class="sec" id="s2"><summary>② 상담계획표</summary><button class="p" data-a="plan">상담계획표 만들기</button><button id="pPlan">🖨 상담계획표 출력</button><div id="planStep" hidden><b id="planState"></b><br><small>회기를 펼쳐 표 안의 글을 눌러 직접 고칠 수 있어요.</small></div><div id="plan" class="doc"></div><details><summary>📜 수정 이력</summary><div id="phist"></div></details><div id="planReview" class="doc"></div><div id="planQa"></div><div id="planTools" hidden><details class="talk"><summary>💬 상담계획표 논의 후 수정</summary><small>순서: 의견 보내기(선택) → [수정안 정리] → 아래에 나오는 [반영하기]. [반영하기]를 누르면 바로 확정하고 저장돼요.</small><div id="planTalk"></div><textarea id="planSay" rows="2" placeholder="의견이나 고민을 적어 주세요"></textarea><button id="planSend">의견 보내기</button><button id="planDraft">수정안 정리</button><p id="planMsg" role="status"></p><div id="planProp" class="doc"></div><div id="planAct" hidden><button class="p" id="planApply">반영하기</button><button id="planDrop">취소</button></div></details><button class="p" id="planOkBtn">상담계획표 확정하고 저장</button></div></details>
+<div id="step" hidden><b id="state"></b><br><button id="check">AI 점검</button><div id="review" class="doc"></div><div id="qa"></div><details class="talk"><summary>💬 사례개념화 논의 후 수정</summary><ul class="how"><li><b>고칠 내용이 분명하면:</b> 의견을 적고 바로 [수정안 정리]</li><li><b>의논하고 싶으면:</b> [의견 보내기]로 이야기한 뒤 [수정안 정리]</li><li><b>마지막에:</b> [반영하기]를 눌러야 바뀌고 저장돼요</li></ul><div id="conceptTalk"></div><textarea id="conceptSay" rows="2" placeholder="예: 유지요인에 친구 관계를 넣어 줘"></textarea><button id="conceptSend">의견 보내기</button><button id="conceptDraft">수정안 정리</button><p id="conceptMsg" role="status"></p><div id="conceptProp" class="doc"></div><div id="conceptAct" hidden><button class="p" id="conceptApply">반영하기</button><button id="conceptDrop">취소</button></div></details><button class="p" id="okBtn">확정하고 저장</button></div></details>
+<details class="sec" id="s2"><summary>② 상담계획표</summary><button class="p" data-a="plan">상담계획표 만들기</button><button id="pPlan">🖨 상담계획표 출력</button><div id="planStep" hidden><b id="planState"></b><br><small>회기를 펼쳐 표 안의 글을 눌러 직접 고칠 수 있어요.</small></div><div id="plan" class="doc"></div><details><summary>📜 수정 이력</summary><div id="phist"></div></details><div id="planReview" class="doc"></div><div id="planQa"></div><div id="planTools" hidden><details class="talk"><summary>💬 상담계획표 논의 후 수정</summary><ul class="how"><li><b>고칠 내용이 분명하면:</b> 의견을 적고 바로 [수정안 정리]</li><li><b>의논하고 싶으면:</b> [의견 보내기]로 이야기한 뒤 [수정안 정리]</li><li><b>마지막에:</b> [반영하기]를 눌러야 바뀌고 저장돼요</li></ul><div id="planTalk"></div><textarea id="planSay" rows="2" placeholder="예: 3회기 활동을 그림 그리기로 바꿔 줘"></textarea><button id="planSend">의견 보내기</button><button id="planDraft">수정안 정리</button><p id="planMsg" role="status"></p><div id="planProp" class="doc"></div><div id="planAct" hidden><button class="p" id="planApply">반영하기</button><button id="planDrop">취소</button></div></details><button class="p" id="planOkBtn">상담계획표 확정하고 저장</button></div></details>
 <details class="sec" id="s3"><summary>③ 활동지·가이드</summary><div id="sessions"></div>
-<label><input type="checkbox" id="doneChk"> 이 회기는 진행했어요 <small>(일지를 쓰거나 상담한 날짜를 적으면 저절로 체크돼요. 진행한 회기는 사례개념화가 바뀌어도 그대로 둬요)</small></label><label>선택 회기 반영 메모<textarea id="note" rows="2"></textarea></label><button id="regen">이 회기 (다시) 생성</button>
-<p id="wsNote" hidden></p><h3>내담자용 활동지</h3><div id="ws" class="doc"></div><button class="p" id="pWs">🖨 활동지만 출력</button><button id="dWs">활동지 저장</button><h3>상담자 가이드</h3><div id="guide" class="doc"></div>
+<label><input type="checkbox" id="doneChk"> 이 회기는 진행했어요 <small>(일지를 쓰거나 상담한 날짜를 적으면 저절로 체크돼요. 진행한 회기는 사례개념화가 바뀌어도 그대로 둬요)</small></label><label>고치고 싶은 점 (선택 회기 반영 메모)<textarea id="note" rows="2" placeholder="예: 2번 칸을 더 크게, 마지막 질문은 빼 줘"></textarea></label><small>적고 누르면 지금 활동지에서 그 부분만 고쳐요. 칸 크기, 간격, 글씨 크기도 돼요. "가이드"라고 적으면 가이드를 고쳐요.</small><br><button id="regen" class="p">만들기</button><button id="wsBack" hidden>고치기 전으로 되돌리기</button><p id="wsMsg" role="status"></p>
+<p id="wsNote" hidden></p><small id="noteDone"></small><h3>내담자용 활동지</h3><div id="ws" class="doc"></div><button class="p" id="pWs">🖨 활동지만 출력</button><button id="dWs">활동지 저장</button><h3>상담자 가이드</h3><div id="guide" class="doc gd"></div>
 <button id="pGuide">🖨 가이드 출력</button><button id="dGuide">가이드 저장</button><br><small>출력을 누르면 새 탭에 인쇄 화면이 열려요. 새 탭이 막히면 인쇄용 파일로 저장돼요.</small></details>
 <details class="sec" id="s4"><summary>④ 상담일지 (선택)</summary><small>안 써도 다른 기능은 모두 쓸 수 있어요. 상담을 마친 뒤 내용을 적고 [일지 생성]을 누르세요.</small><br><b id="memoFor"></b><label>상담한 날짜 <input type="date" id="logDate"></label> <label>회기 <input type="number" id="logN" min="1" style="width:4em"> <small>(저절로 다음 회기가 들어가요. 필요하면 고치세요)</small></label><small>날짜를 적은 회기는 진행한 회기로 보고 사례개념화가 바뀌어도 그대로 둬요.</small><textarea id="memo" rows="3" placeholder="상담을 마친 뒤, 실제 진행 내용을 적어 주세요"></textarea><button id="mkLog">일지 생성</button><p id="logHelp" hidden><small>회기 버튼을 누르면 열리고, 다시 누르면 닫혀요.</small></p><div id="logBtns"></div><div id="log" class="doc"></div><div id="logRawBox" hidden><button id="logRawBtn">정리 전 원본으로 되돌리기</button></div><button id="dLog">일지 전체 저장</button></details>
 <details class="sec" id="s5"><summary>⑤ 슈퍼바이저 자문</summary><div id="chat"></div><textarea id="q" rows="2"></textarea><button id="send">질문</button>
@@ -144,7 +144,7 @@ function guessAge(d){const t=String(d.f&&d.f.demo||'');if(!t)return null;const h
  const a=/(\d{1,2})\s?세/.exec(t);if(a)p.by=String(at.getFullYear()-(+a[1]));return (p.gr||p.by)?p:null;}
 $('form').insertAdjacentHTML('beforeend','<b id="warn"></b>');
 $('theories').innerHTML='인지행동치료,REBT,수용전념치료,DBT,마음챙김,스키마치료,인간중심,게슈탈트,정서중심치료,현실치료,정신분석·정신역동,대상관계,애착이론,아들러,해결중심,이야기치료,동기강화상담,교류분석,가족체계치료,놀이치료,미술·표현예술치료,트라우마초점 CBT,사회성기술훈련,진로상담'.split(',').map(t=>`<label><input type="checkbox" value="${t}"> ${t}</label>`).join('');
-const fresh=()=>({concept:'',plan:[],ws:{},guide:{},log:{},notes:{},chat:[],qs:[],qsVer:0,pq:[],pqVer:0,planReview:'',answers:'',history:[],theory:'',planBase:'',talk:{concept:[],plan:[]},planHist:[],tests:[],testSum:null,done:{},dates:{},wsv:{},logv:{},logRaw:{},ok:false,planOk:false,review:'',ver:1,made:{}});
+const fresh=()=>({concept:'',plan:[],ws:{},guide:{},log:{},notes:{},chat:[],qs:[],qsVer:0,pq:[],pqVer:0,planReview:'',answers:'',history:[],theory:'',planBase:'',talk:{concept:[],plan:[]},planHist:[],tests:[],testSum:null,done:{},dates:{},noteDone:{},wsPrev:{},wsTech:{},wsv:{},logv:{},logRaw:{},ok:false,planOk:false,review:'',ver:1,made:{}});
 let chatBase=0,loadCleaned=false,logOpen=null;let S=fresh(),cur=1,busy=false,sample,dl;
 const ready=window.claude?Promise.all([claude.use('sample').then(x=>sample=x),claude.use('downloads').then(x=>dl=x)]):Promise.resolve();
 const clean=h=>window.DOMPurify?DOMPurify.sanitize(String(h||'').replace(/```(html)?/g,''),{FORBID_TAGS:['style','form','input','button','img'],FORBID_ATTR:['style']}):'';
@@ -170,10 +170,10 @@ function render(){
  const open=[...document.querySelectorAll('#plan details')].map(d=>d.open);$('concept').innerHTML=clean(S.concept);$('step').hidden=!S.concept;$('review').innerHTML=clean(S.review);$('state').textContent=S.ok?'✅ 확정하고 저장했어요. 다시 누르지 않아도 돼요.':'📝 고치는 중: 다 고치면 맨 아래 [확정하고 저장]을 한 번 눌러 주세요.';$('okBtn').hidden=S.ok;document.querySelector('[data-a=concept]').textContent=S.concept?'사례개념화 처음부터 다시 만들기':'사례개념화 만들기';$('plan').innerHTML=clean(planHtml());$('planStep').hidden=$('planTools').hidden=!S.plan.length;planLabel();
  document.querySelectorAll('#plan details').forEach((d,i)=>{d.open=!!open[i];d.querySelectorAll('td').forEach((c,j)=>{c.contentEditable=true;c.onfocus=()=>{if(!planEdited)planBefore=JSON.parse(JSON.stringify(S.plan));};c.oninput=()=>{S.plan[i][['topic','stage','goal','activity','task'][j]]=c.textContent;S.planOk=false;planEdited=true;planLabel();};c.onblur=()=>{if(planEdited){planEdited=false;recordPlan('직접 수정','<p>표를 직접 고침</p>',planBefore);S.ver++;showPlanHist();}};});});
  $('sessions').innerHTML='';$('logBtns').innerHTML='';const pick=$('target').value;$('target').innerHTML='';$('target').add(new Option('사례개념화','concept'));$('target').add(new Option('상담계획표','plan'));
- for(let i=1;i<=total();i++){const b=document.createElement('button');const old=S.ws[i]&&(stale(i)||oldWs(i));b.textContent=i+'회기'+(isDone(i)?' (진행)':S.ws[i]?old?' ↻':' ✓':'');b.className=i===cur?'p':S.ws[i]?'done':'';b.onclick=()=>{if(busy)return;cur=i;$('note').value=S.notes[i]||'';render();say(oldWs(i)?'예전 방식으로 만든 활동지예요. [깔끔하게 다시 만들기]를 누르세요.':!S.ws[i]?i+'회기는 아직 없어요. [이 회기 (다시) 생성]을 누르세요.':stale(i)?'저장된 내용이에요. 만든 뒤 내용이 바뀌었으니 필요하면 다시 생성하세요.':i+'회기 저장된 내용이에요.');go(S.ws[i]?'ws':'sessions');};$('sessions').append(b);$('target').add(new Option(i+'회기 활동지·가이드',i));
+ for(let i=1;i<=total();i++){const b=document.createElement('button');const old=S.ws[i]&&(stale(i)||oldWs(i));b.textContent=i+'회기'+(isDone(i)?' (진행)':S.ws[i]?old?' ↻':' ✓':'');b.className=i===cur?'p':S.ws[i]?'done':'';b.onclick=()=>{if(busy)return;cur=i;$('note').value=S.notes[i]||'';$('wsMsg').textContent='';render();say(oldWs(i)?'예전 방식으로 만든 활동지예요. [다시 만들기]를 누르세요.':!S.ws[i]?i+'회기는 아직 없어요. [만들기]를 누르세요.':stale(i)?'저장된 내용이에요. 만든 뒤 내용이 바뀌었으니 필요하면 다시 생성하세요.':i+'회기 저장된 내용이에요.');go(S.ws[i]?'ws':'sessions');};$('sessions').append(b);$('target').add(new Option(i+'회기 활동지·가이드',i));
   if(S.log[i]){const c=document.createElement('button');c.textContent=(S.dates&&S.dates[i]?(+S.dates[i].slice(5,7))+'/'+(+S.dates[i].slice(8,10))+' · ':'')+i+'회기';c.setAttribute('aria-expanded',i===logOpen);c.onclick=()=>{logOpen=logOpen===i?null:i;render();};$('logBtns').append(c);}}
  $('target').value=pick||cur;
- {const o=oldWs(cur),why=S.ws[cur]&&!isDone(cur)&&staleWhy(cur);$('wsNote').hidden=!(o||why);$('wsNote').innerHTML=o?'⚠️ 예전 방식으로 만들어서 상담자용 내용이 섞여 있을 수 있어요. 내담자에게 주기 전에 다시 만들어 주세요. <button id="wsRe">깔끔하게 다시 만들기</button>':why?'⚠️ 이 활동지·가이드를 만든 뒤 '+(why==='개념화'?'사례개념화':'상담계획표')+'가 바뀌었어요. <button id="wsRe">새 내용으로 다시 만들기</button>':'';if(o||why)$('wsRe').onclick=()=>$('regen').click();}$('doneChk').checked=isDone(cur);$('doneChk').disabled=!!(S.log[cur]||(S.dates&&S.dates[cur]));{const n=nextN();$('logN').value=n;$('logDate').value=(S.dates&&S.dates[n])||today();memoFor();}$('ws').innerHTML=clean(wsFull(cur));$('guide').innerHTML=clean(S.guide[cur]);if(logOpen&&!S.log[logOpen])logOpen=null;$('log').innerHTML=logOpen?clean(S.log[logOpen]):'';$('logHelp').hidden=!Object.keys(S.log).length;$('logRawBox').hidden=!(logOpen&&S.logRaw&&S.logRaw[logOpen]);tidyCheck();
+ {const o=oldWs(cur),why=S.ws[cur]&&!isDone(cur)&&staleWhy(cur);$('wsNote').hidden=!(o||why);$('wsNote').textContent=o?'⚠️ 예전 방식으로 만들어서 상담자용 내용이 섞여 있을 수 있어요. 내담자에게 주기 전에 위 버튼으로 다시 만들어 주세요.':why?'⚠️ 이 활동지·가이드를 만든 뒤 '+(why==='개념화'?'사례개념화':'상담계획표')+'가 바뀌었어요. 위 버튼을 누르면 새 내용으로 다시 만들어요.':'';}regenLabel();$('doneChk').checked=isDone(cur);$('doneChk').disabled=!!(S.log[cur]||(S.dates&&S.dates[cur]));{const n=nextN();$('logN').value=n;$('logDate').value=(S.dates&&S.dates[n])||today();memoFor();}$('ws').innerHTML=clean(wsFull(cur));$('guide').innerHTML=clean(S.guide[cur]);if(logOpen&&!S.log[logOpen])logOpen=null;$('log').innerHTML=logOpen?clean(S.log[logOpen]):'';$('logHelp').hidden=!Object.keys(S.log).length;$('logRawBox').hidden=!(logOpen&&S.logRaw&&S.logRaw[logOpen]);tidyCheck();
  const cm=m=>`<p><b>${m.role==='user'?'나':'슈퍼바이저'}</b></p><div class="doc">${m.role==='user'?esc(m.content):clean(m.content)}</div>`,old=S.chat.slice(0,-2);
  // ⑤ 자문: 이번에 받은 답만 보이고, 지난 질문·답은 접힌 칸에(다시 열면 빈 칸으로 시작)
  const recent=S.chat.length>chatBase?S.chat.slice(-2):[],old2=S.chat.slice(0,S.chat.length-recent.length),chatOpen=!!$('chat').querySelector('details[open]');
@@ -354,9 +354,9 @@ const actions={
 };
 document.querySelectorAll('[data-a]').forEach(b=>b.onclick=async()=>{if(busy)return;const k=b.dataset.a;if((k==='concept'?S.concept:S.plan.length)&&!await ask('이미 있는 '+(k==='concept'?'사례개념화':'상담계획표')+'를 새로 만들어 덮어쓸까요?'))return;await run(actions[k]);if(k==='concept'){if(S.concept)go('concept');}else if(S.plan.length){document.querySelector('#planTools .talk').open=true;$('planMsg').textContent='의견을 적어 주세요. 그대로 좋으면 [상담계획표 확정하고 저장]을 누르세요.';go('planStep');}});
 const RISK='<h3>⚠️ 매 회기 자살·자해 확인</h3><table><tr><th>확인 항목</th><th>결과</th></tr><tr><td>죽고 싶은 생각</td><td>□ 없음 □ 있음</td></tr><tr><td>계획·수단</td><td>□ 없음 □ 있음</td></tr><tr><td>지난 회기 이후 자해·시도</td><td>□ 없음 □ 있음</td></tr><tr><td>조치(있음이면 안전계획·기관 보고·보호자 연락, 109·1388)</td><td>　</td></tr></table>';
-const BLANK='<table><tr><th>날짜</th><td>　　　　　　　　</td><th>이름</th><td>　　　　　　　　</td></tr></table>';
+const BLANK='<table class="nm"><tr><th>날짜</th><td>　　　　　　　　</td><th>이름</th><td>　　　　　　　　</td></tr></table>';
 // 활동지 위 이름·날짜 칸: 예전에 만든 활동지에도 항상 붙여서 보여 주고 저장·출력
-const wsFull=i=>{const h=S.ws[i];if(!h)return '';const body=String(h).replace(/^\s*<table>[\s\S]{0,400}?<th>날짜<\/th>[\s\S]*?<\/table>/,'');return BLANK+body;};
+const wsFull=i=>{const h=S.ws[i];if(!h)return '';const body=String(h).replace(/^\s*<table[^>]*>[\s\S]{0,400}?<th>날짜<\/th>[\s\S]*?<\/table>/,'');return BLANK+body.replace(/<p class="opts">(?!<span)([^<]*)<\/p>/g,(m,t)=>'<p class="opts">'+t.split('□').map(v=>v.trim()).filter(Boolean).map(v=>'<span>□ '+v+'</span>').join('　')+'</p>');};
 // 출처를 확인한 기법 목록. AI는 이 안에서만 고르고, 맞는 것이 없으면 '출처 확인 필요'로 표시. ev: 3 연구 많음, 2 일부, 1 임상에서 널리 쓰임
 const EV={3:'연구가 많음',2:'연구가 일부 있음',1:'임상에서 널리 쓰임 (효과 연구는 적음)'};
 const TECH=[
@@ -396,15 +396,41 @@ const arr=x=>Array.isArray(x)?x.filter(v=>v!=null&&v!==''):x?[x]:[];
 const NOTCLIENT=/자살|자해|개념화|가설|내담자|상담자|잔여\s?회기|위험\s?(신호|요인|성)|안전\s?계획|진단|주\s?호소|개입|라포|증상|장애|출처|근거 수준/;
 const blankRows=(n,c=1)=>Array(n).fill('<tr>'+'<td>　</td>'.repeat(c)+'</tr>').join('');
 const clamp=(v,a,b,d)=>{v=Math.round(+v);return v>=a?Math.min(b,v):v<a?a:d;};
-function wsHtml(r){const items=arr(r.items).filter(x=>x&&typeof x==='object'&&st(x.q)&&!NOTCLIENT.test(st(x))).slice(0,3);if(!items.length)return '';
- let drew=false;const why=st(r.why);
- return '<div class="ws"><h2>'+esc(st(r.title))+'</h2>'+(why&&!NOTCLIENT.test(why)?'<p class="why">'+esc(why)+'</p>':'')+items.map((x,i)=>{const o=arr(x.options).map(st).filter(Boolean);let b='';
-  if(x.kind==='draw'&&!drew){drew=true;b='<table class="draw"><tr><td>　</td></tr></table>';}
-  else if(x.kind==='choice'&&o.length)b='<p class="opts">'+o.slice(0,10).map(v=>'□ '+esc(v)).join('　 ')+'</p>'+(+x.n>0?'<table class="lines">'+blankRows(clamp(x.n,1,3,1))+'</table>':'');
-  else if(x.kind==='scale')b='<table class="scale"><tr>'+[...Array(11)].map((_,k)=>'<td>'+k+'</td>').join('')+'</tr></table>'+(o.length>=2?'<p>0 = '+esc(o[0])+'　　10 = '+esc(o[o.length-1])+'</p>':'');
-  else if(x.kind==='table'&&o.length>=2){const c=o.slice(0,4);b='<table class="fill"><tr>'+c.map(v=>'<th>'+esc(v)+'</th>').join('')+'</tr>'+blankRows(clamp(x.n,1,4,3),c.length)+'</table>';}
-  else b='<table class="lines">'+blankRows(clamp(x.n,1,5,3))+'</table>';
+// 활동지 모양: 내담자가 편하게 느끼도록 여유 있는 칸, 연한 선. size/gap/font는 메모로 바꿀 수 있음
+const big=x=>x&&x.size==='big'?' big':'';
+function wsHtml(r){const items=arr(r.items).filter(x=>x&&typeof x==='object'&&st(x.q)&&!NOTCLIENT.test(st(x))).slice(0,4);if(!items.length)return '';
+ let drew=false;const why=st(r.why),cls='ws'+(r.gap==='wide'?' gapwide':'')+(r.font==='big'?' fontbig':'');
+ return '<div class="'+cls+'"><h2>'+esc(st(r.title))+'</h2>'+(why&&!NOTCLIENT.test(why)?'<p class="why">'+esc(why)+'</p>':'')+(/정답|비워/.test(why)?'':'<p class="ease">'+EASE+'</p>')+items.map((x,i)=>{const o=arr(x.options).map(st).filter(Boolean);let b='';
+  const lines=n=>'<table class="lines'+big(x)+'">'+blankRows(n)+'</table>';
+  if(x.kind==='draw'&&!drew){drew=true;b='<table class="draw'+big(x)+'"><tr><td>　</td></tr></table>';}
+  else if(x.kind==='choice'&&o.length)b='<p class="opts">'+o.slice(0,12).map(v=>'<span>□ '+esc(v)+'</span>').join('　')+'</p>'+(+x.n>0?lines(clamp(x.n,1,6,1)):'');
+  else if(x.kind==='scale')b='<table class="scale"><tr>'+[...Array(11)].map((_,k)=>'<td>'+k+'</td>').join('')+'</tr></table>'+(o.length>=2?'<p class="ends">0 = '+esc(o[0])+'　　10 = '+esc(o[o.length-1])+'</p>':'');
+  else if(x.kind==='table'&&o.length>=2){const c=o.slice(0,4);b='<table class="fill'+big(x)+'"><tr>'+c.map(v=>'<th>'+esc(v)+'</th>').join('')+'</tr>'+blankRows(clamp(x.n,1,6,3),c.length)+'</table>';}
+  else b=lines(clamp(x.n,1,8,3));
   return '<h3>'+(i+1)+'. '+esc(st(x.q))+'</h3>'+b;}).join('')+'</div>';}
+const EASE='정답은 없어요. 쓰고 싶지 않은 칸은 비워 둬도 괜찮아요.';
+// 이미 만든 활동지를 다시 항목으로 읽어 들임(메모로 고칠 때 바탕)
+function wsParse(html){const d=document.createElement('div');d.innerHTML=clean(html);const w=d.querySelector('.ws');if(!w)return null;const tx=e=>e?e.textContent.replace(/\s+/g,' ').trim():'';
+ const r={title:tx(w.querySelector('h2')),why:tx(w.querySelector('.why')),gap:w.classList.contains('gapwide')?'wide':'normal',font:w.classList.contains('fontbig')?'big':'normal',items:[]};
+ for(const h of w.querySelectorAll('h3')){const x={q:tx(h).replace(/^\d+\.\s*/,''),kind:'lines',n:3,size:'normal',options:[]};
+  for(let e=h.nextElementSibling;e&&e.tagName!=='H3';e=e.nextElementSibling){const c=e.classList;if(c.contains('big'))x.size='big';
+   if(c.contains('opts')){x.kind='choice';x.n=0;x.options=e.textContent.split('□').map(v=>v.replace(/\s+/g,' ').trim()).filter(Boolean);}
+   else if(c.contains('lines')){x.n=e.rows.length;if(x.kind!=='choice')x.kind='lines';}
+   else if(c.contains('draw'))x.kind='draw';
+   else if(c.contains('scale'))x.kind='scale';
+   else if(c.contains('fill')){x.kind='table';x.options=[...e.rows[0].cells].map(tx);x.n=e.rows.length-1;}
+   else if(x.kind==='scale'){const m=/0 = (.*?)\s*10 = (.*)$/.exec(tx(e));if(m)x.options=[m[1].trim(),m[2].trim()];}}
+  r.items.push(x);}
+ return r.items.length?r:null;}
+const WSRULE=`- 이 종이는 내담자가 편안하게 느껴야 합니다. 시험지나 조사지처럼 보이지 않게, "떠오르는 만큼만 적어 봐요"처럼 권하는 말로 씁니다.
+- "왜"로 캐묻거나, 잘잘못을 따지거나, 힘든 일을 자세히 적게 하지 않습니다.
+- 고르기·그리기처럼 쉬운 것부터 시작하고, 마지막은 편안해지거나 스스로를 다독이는 것으로 끝냅니다.
+- 나이에 맞는 쉬운 말, 부드러운 높임말. 어린아이면 그리기·고르기를 많이, 청소년·성인이면 유치하지 않게.
+- 병명, 위험 확인, 분석, 계획, 상담하는 사람에게 하는 말은 절대 쓰지 않습니다.
+- 답을 미리 채우지 않습니다. 이름·날짜 칸은 만들지 않습니다.
+kind: "lines"(쓰는 줄, n=줄 수), "table"(options=칸 제목 2~4개, n=빈 줄 수), "choice"(options=고를 말, n=아래에 덧붙일 쓰는 줄 수), "scale"(0~10, options=[0의 뜻,10의 뜻]), "draw"(그림 칸, 하나만)
+size: 그 칸의 크기 "normal" 또는 "big". gap: 전체 간격 "normal" 또는 "wide". font: 전체 글씨 "normal" 또는 "big"`;
+const WSJSON='{"tech":"T1","title":"짧은 제목","why":"무엇을 해 볼지 한 문장","gap":"normal","font":"normal","items":[{"q":"할 일 한 문장","kind":"lines","n":3,"size":"normal","options":[]}]}';
 const mins=()=>{const m=parseInt($('minutes').value);return m>=10&&m<=180?m:40;};
 function guideHtml(i,g,t,r){const M=mins(),fl=arr(g.flow).filter(x=>x&&typeof x==='object').slice(0,7),raw=fl.map(x=>Math.max(1,parseFloat(x.min)||5)),sum=raw.reduce((a,b)=>a+b,0);let at=0,acc=0;
  const tb=(h,rows)=>rows.length?'<table><tr>'+h.map(x=>'<th>'+x+'</th>').join('')+'</tr>'+rows.map(c=>'<tr>'+c.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</table>':'';
@@ -414,14 +440,18 @@ function guideHtml(i,g,t,r){const M=mins(),fl=arr(g.flow).filter(x=>x&&typeof x=
  return `<h2>상담자 가이드 · ${i}회기 (${M}분)</h2>`+(high?RISK:'')+sec('이번 회기 핵심',st(g.focus)?'<p>'+esc(st(g.focus))+'</p>':'')+sec('상담 진행 순서',flow)+sec('이번 회기에서 살필 점',tb(['상황','이렇게 하세요'],pair(g.watch,'when','do')))+sec('막혔을 때',tb(['상황','이렇게 하세요'],pair(g.stuck,'when','do')))
   +sec('보호자 안내',(st(g.parent)?'<p>부탁할 점: '+esc(st(g.parent))+'</p>':'')+(st(g.sms)?'<p>상담 후 문자: '+esc(st(g.sms))+'</p>':''))+(high?'':RISK)
   +'<h3>활동지의 이론적 출처와 근거 수준</h3>'+(t?tb(['기법','이론','출처','근거 수준'],[[esc(t.name),esc(t.th.split(',').join(', ')),esc(t.src),EV[t.ev]]])+'<p>근거 수준은 이 기법이 속한 접근에 대한 것이고, 이 활동지 자체를 검증한 연구는 아니에요.</p>':'<p>출처 확인 필요: 확인된 기법 목록에 맞는 것이 없었어요.</p>');}
-async function makeOne(i){if(!S.planOk)throw plainE('상담계획표를 확인하고 확정해 주세요');const p=S.plan.find(x=>+x.n===i);if(!p)throw plainE('상담계획표를 먼저 만들어 주세요');
+async function makeOne(i,fix){if(!S.planOk)throw plainE('상담계획표를 확인하고 확정해 주세요');const p=S.plan.find(x=>+x.n===i);if(!p)throw plainE('상담계획표를 먼저 만들어 주세요');
  const who=(ageNow()||$('demo').value||'나이 모름'),th=S.theory||theory(),mine=TECH.filter(t=>t.th.split(',').some(x=>th.includes(x))),rest=TECH.filter(t=>!mine.includes(t)),li=a=>a.map(t=>`${t.id} ${t.name}: ${t.how}`).join('\n');
+ const memo=(S.notes[i]||'').trim().slice(0,1500),past=((S.noteDone||{})[i]||[]).slice(-5).join(' / ').slice(0,800),had=S.ws[i]&&!oldWs(i)?wsParse(S.ws[i]):null;
+ // 메모가 있고 활동지가 이미 있으면: 새로 만들지 않고 그 부분만 고침
+ if(fix&&memo&&had)return fixOne(i,p,memo,had,who);
  // 활동지: 위험·개념화·일지 정보는 보내지 않고, 정해진 칸만 받아 여기서 조립
  const ask1=`상담 시간에 종이 한 장으로 쓸 활동지를 만듭니다. 읽고 쓰는 사람은 아래 나이의 본인입니다.
 [읽는 사람] ${who}
 [읽기·발달 특성 (맞춤에만 쓰고 글에 드러내지 않음)] ${$('level').value.slice(0,300)||'없음'}
 [이번 시간] 주제: ${st(p.topic)} / 목표: ${st(p.goal)} / 활동: ${st(p.activity)}
-[만드는 사람의 메모] ${(S.notes[i]||'없음').slice(0,800)}
+[꼭 지킬 요청] ${memo||'없음'}
+[앞서 받은 요청(어긋나지 않으면 지킴)] ${past||'없음'}
 [기법 목록: 먼저 볼 것]
 ${li(mine)||'없음'}
 [기법 목록: 그 밖]
@@ -429,15 +459,34 @@ ${li(rest)}
 규칙:
 - 이번 시간의 활동과 가장 잘 맞는 기법 하나를 목록에서 골라 그 방법 그대로 만듭니다. "먼저 볼 것"을 우선하고, 어느 것도 맞지 않을 때만 tech를 ""로 둡니다.
 - 전체 ${mins()}분 상담 중 15~20분에 끝낼 양. items는 2~3개, A4 한 장 안.
-- 나이에 맞는 쉬운 말, 부드러운 높임말. 어린아이면 그리기·고르기를 많이, 청소년·성인이면 유치하지 않게.
-- 병명, 위험 확인, 분석, 계획, 상담하는 사람에게 하는 말은 절대 쓰지 않습니다.
-- 답을 미리 채우지 않습니다. 이름·날짜 칸은 만들지 않습니다.
-kind: "lines"(쓰는 줄, n=줄 수), "table"(options=칸 제목 2~4개, n=빈 줄 수), "choice"(options=고를 말), "scale"(0~10, options=[0의 뜻,10의 뜻]), "draw"(그림 칸, 하나만)
-JSON만: {"tech":"T1","title":"짧은 제목","why":"무엇을 해 볼지 한 문장","items":[{"q":"할 일 한 문장","kind":"lines","n":3,"options":[]}]}`;
+${WSRULE}
+JSON만: ${WSJSON}`;
  let w='',r=null;for(let k=0;k<2&&!w;k++){r=await sample.json(ask1,{cache:false});if(Array.isArray(r))r=r[0];if(r&&st(r.title)&&!NOTCLIENT.test(st(r.title))&&!(k===0&&NOTCLIENT.test(st([r.why,r.items]))))w=wsHtml(r);}
  if(!w)throw plainE(i+'회기 활동지를 깔끔하게 받지 못했어요. 다시 눌러 주세요.');
  const t=TECH.find(x=>x.id===st(r.tech))||null;
- const g0=await sample.json(`${RULE}
+ const g=await guideOf(i,p,w,t,memo);
+ keepPrev(i);S.ws[i]=BLANK+w;S.wsTech={...(S.wsTech||{}),[i]:t?t.id:''};putGuide(i,g,t);S.wsv={...(S.wsv||{}),[i]:2};S.made[i]=JSON.stringify(p);S.madeC={...(S.madeC||{}),[i]:chash()};noteUsed(i,memo);}
+const keepPrev=i=>{if(S.ws[i]&&!oldWs(i))S.wsPrev={...(S.wsPrev||{}),[i]:{ws:S.ws[i],guide:S.guide[i]||'',tech:(S.wsTech||{})[i]||'',made:S.made[i],madeC:(S.madeC||{})[i]}};};
+// 반영한 메모는 칸에서 비우고 '반영한 요청'으로 남김
+function noteUsed(i,memo){if(!memo)return;S.noteDone={...(S.noteDone||{}),[i]:[...((S.noteDone||{})[i]||[]),memo.slice(0,300)].slice(-5)};if((S.notes[i]||'').trim().slice(0,1500)===memo){S.notes[i]='';if(cur===i){$('note').value='';$('note').dispatchEvent(new Event('input',{bubbles:true}));}}}
+function putGuide(i,g,t){S.guide[i]=guideHtml(i,g,t);}
+async function fixOne(i,p,memo,had,who){const onlyGuide=/가이드/.test(memo)&&!/활동지|칸|글씨|간격|질문|제목|문장/.test(memo),both=/가이드|자문 반영/.test(memo);let w=S.ws[i].replace(/^\s*<table[^>]*>[\s\S]{0,400}?<th>날짜<\/th>[\s\S]*?<\/table>/,'');const was=wsHtml(had);
+ if(!onlyGuide){let r=null,nw='';for(let k=0;k<2&&!nw;k++){r=await sample.json(`지금 있는 활동지를 요청대로 고칩니다. 새로 만들지 않습니다.
+[읽는 사람] ${who}
+[요청] ${memo}
+[지금 활동지]
+${JSON.stringify(had)}
+규칙:
+- 요청한 것은 빠짐없이 모두 반영합니다. 요청하지 않은 제목·질문·보기·칸은 글자 그대로 둡니다.
+- "크게·넓게·자리가 좁다"는 그 항목의 size를 "big"으로 하고 n도 늘립니다. "답답하다·여백·줄간격"은 gap을 "wide"로, "글씨 크게"는 font를 "big"으로 합니다. "빼 줘"는 그 항목을 지우고, "추가"는 새 항목을 넣습니다. items는 최대 4개.
+- 요청에 상담 정보가 있어도 활동지에는 드러내지 않습니다.
+${WSRULE}
+JSON만, 고친 뒤의 전체: ${WSJSON}`,{cache:false});if(Array.isArray(r))r=r[0];if(r&&st(r.title)&&!NOTCLIENT.test(st(r.title))&&!(k===0&&NOTCLIENT.test(st([r.why,r.items]))))nw=wsHtml(r);}
+  if(!nw)throw plainE('요청대로 고치지 못했어요. 적은 글은 그대로 있으니 다시 눌러 주세요.');
+  if(nw===was&&!both)throw plainE('바뀐 곳이 없어요. "2번 칸을 더 크게"처럼 몇 번을 어떻게 바꿀지 적어 주세요.');w=nw;}
+ const t=TECH.find(x=>x.id===(S.wsTech||{})[i])||TECH.find(x=>plain(S.guide[i]).includes(x.name)&&plain(S.guide[i]).includes(x.src))||null;
+ const g=both?await guideOf(i,p,w,t,memo):null;keepPrev(i);S.ws[i]=BLANK+w;if(g)putGuide(i,g,t);S.wsv={...(S.wsv||{}),[i]:2};noteUsed(i,memo);}
+async function guideOf(i,p,w,t,memo){const g0=await sample.json(`${RULE}
 ${i}회기 한 번(${mins()}분)을 진행할 상담자를 위한 가이드입니다. 아래 JSON의 칸만 채웁니다. 사례개념화, 다른 회기 계획, 일지, 활동지는 다시 쓰지 않습니다. 자살·자해 확인 표와 출처 표는 따로 있으니 쓰지 않습니다. 각 칸은 한두 문장.
 - focus: 이 회기에서 가장 중요한 것 한 문장
 - flow: 시작 인사·지난 시간 확인부터 마무리까지 4~6단계, min은 분(합계 ${mins()}), do는 상담자가 할 일, ask는 내담자 나이에 맞는 실제 질문 1~2개. 활동지를 쓰는 단계 포함
@@ -447,18 +496,28 @@ ${i}회기 한 번(${mins()}분)을 진행할 상담자를 위한 가이드입�
 - sms: 상담 후 보호자에게 보낼 짧은 문자 1개, 상담 내용은 드러내지 않음 (필요 없으면 "")
 JSON만: {"focus":"","flow":[{"min":5,"name":"","do":"","ask":[""]}],"watch":[{"when":"","do":""}],"stuck":[{"when":"","do":""}],"parent":"","sms":""}
 [이 회기 계획] ${JSON.stringify(p)}
-[상담자 메모] ${S.notes[i]||'없음'}
+[상담자 요청 (꼭 반영)] ${memo||'없음'}
 [이 회기 활동지] ${t?'기법: '+t.name+' / ':''}${plain(w).slice(0,1200)}
 [내담자]
 ${info()}
 [사례개념화 (참고만)]
 ${plain(S.concept).slice(0,3000)}${pastLogs()}`,{cache:false}),g=Array.isArray(g0)?{flow:g0}:g0||{};
  if(!arr(g.flow).length)throw plainE(i+'회기 가이드를 받지 못했어요. 다시 눌러 주세요.');
- S.ws[i]=BLANK+w;S.guide[i]=guideHtml(i,g,t,r);S.wsv={...(S.wsv||{}),[i]:2};S.made[i]=JSON.stringify(p);S.madeC={...(S.madeC||{}),[i]:chash()};}
+ return g;}
 function plainE(m){const e=new Error(m);e.plain=true;return e;}
-function make(){const i=cur;return run(()=>makeOne(i));}
-$('regen').onclick=async()=>{if(busy)return;if(S.ws[cur]&&!await ask(cur+'회기의 저장된 활동지·가이드를 새로 만들어 덮어쓸까요?'))return;await make();if(S.ws[cur]&&!oldWs(cur))go('ws');};
-$('note').oninput=()=>S.notes[cur]=$('note').value;
+// 버튼은 하나: 상황에 맞게 글자만 바뀜
+function regenLabel(){const b=$('regen'),n=($('note').value||'').trim(),has=!!S.ws[cur],old=oldWs(cur),st0=has&&!isDone(cur)&&staleWhy(cur);b.disabled=busy;
+ b.textContent=busy?'⏳ 만드는 중… 잠시만요':!has?cur+'회기 활동지·가이드 만들기':n&&!old&&st0!=='계획'?'메모대로 고치기':cur+'회기 다시 만들기'+(n?' (메모 반영)':'');
+ $('wsBack').hidden=busy||!(S.wsPrev&&S.wsPrev[cur]);const d=((S.noteDone||{})[cur]||[]).slice(-1)[0];$('noteDone').textContent=d?'반영한 요청: '+(d.length>80?d.slice(0,80)+'…':d):'';}
+async function make(fix){const i=cur,before=S.ws[i],gb=S.guide[i];$('wsMsg').textContent='';const job=run(()=>makeOne(i,fix));regenLabel();await job;
+ const done=S.ws[i]!==before||S.guide[i]!==gb;$('wsMsg').textContent=done?(fix&&before?'✅ 고쳤어요. 아래에서 확인해 주세요.':'✅ 만들었어요. 아래에서 확인해 주세요.'):'⚠️ '+$('status').textContent;return done;}
+$('regen').onclick=async()=>{if(busy)return;const has=S.ws[cur],n=$('note').value.trim();S.notes[cur]=$('note').value;const fix=!!(n&&has&&!oldWs(cur)&&staleWhy(cur)!=='계획');
+ if(has&&!fix&&!oldWs(cur)&&await choose(cur+'회기 활동지와 가이드를 처음부터 다시 만들까요?'+(n?'':' 일부만 고치려면 메모 칸에 적어 주세요.'),[[true,'다시 만들기',1],[false,'취소']])!==true)return;
+ if(await make(fix))go('ws');};
+$('wsBack').onclick=()=>{const i=cur,v=S.wsPrev&&S.wsPrev[i];if(busy||!v)return;const now={ws:S.ws[i],guide:S.guide[i],tech:(S.wsTech||{})[i]||'',made:S.made[i],madeC:(S.madeC||{})[i]};S.ws[i]=v.ws;S.guide[i]=v.guide;S.wsTech={...(S.wsTech||{}),[i]:v.tech};S.made[i]=v.made;S.madeC={...(S.madeC||{}),[i]:v.madeC};S.wsPrev[i]=now;render();keep();$('wsMsg').textContent='↩️ 바꿨어요. 한 번 더 누르면 다시 고친 것으로 돌아가요.';};
+$('note').oninput=()=>{S.notes[cur]=$('note').value;regenLabel();};
+// 첫 번째 누름이 묻혀도 칸이 열리게
+$('note').addEventListener('pointerup',()=>{if(document.activeElement!==$('note'))$('note').focus();});
 const today=()=>{const t=new Date();return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');};
 const nextN=()=>Math.max(0,...Object.keys(S.log).map(Number))+1;
 // 고른 상담 날짜에 맞는 회기 번호: 그 날짜까지의 일지 중 마지막 회기 다음
@@ -497,7 +556,7 @@ $('send').onclick=()=>run(async()=>{const q=$('q').value.trim();if(!q)return;con
 $('doApply').onclick=async()=>{const v=$('target').value,i=+v,a=S.chat.at(-1);if(!a||busy)return;
  if(v==='concept'||v==='plan'){const k=v;if(k==='concept'?!S.concept:!S.plan.length)return say((k==='concept'?'사례개념화':'상담계획표')+'가 아직 없어요. 먼저 만들어 주세요.');
   const d=document.createElement('div');d.innerHTML=clean(a.content);$(k+'Say').value='슈퍼바이저 자문 중 이 '+(k==='concept'?'사례개념화':'상담계획표')+'에 필요한 부분만 반영해 주세요: '+d.textContent.replace(/\s+/g,' ').trim().slice(0,1500);
-  document.querySelector(k==='concept'?'#step .talk':'#planTools .talk').open=true;$('apply').hidden=true;await $(k+'Draft').onclick();$(k+'Say').value='';$(k+'Say').dispatchEvent(new Event('input',{bubbles:true}));if(prop[k])go(k+'Prop');return;}if(!await ask(i+'회기에 자문 내용을 반영해 활동지·가이드를 다시 만들까요?'))return;const d=document.createElement('div');d.innerHTML=clean(a.content);cur=i;S.notes[i]=((S.notes[i]||'')+'\n자문 반영: '+d.textContent).slice(-1500);$('note').value=S.notes[i];$('apply').hidden=true;make();};
+  document.querySelector(k==='concept'?'#step .talk':'#planTools .talk').open=true;$('apply').hidden=true;await $(k+'Draft').onclick();$(k+'Say').value='';$(k+'Say').dispatchEvent(new Event('input',{bubbles:true}));if(prop[k])go(k+'Prop');return;}if(!await ask(i+'회기에 자문 내용을 반영해 활동지·가이드를 다시 만들까요?'))return;const d=document.createElement('div');d.innerHTML=clean(a.content);cur=i;S.notes[i]=((S.notes[i]||'')+'\n자문 반영: '+d.textContent).slice(-1500);$('note').value=S.notes[i];$('apply').hidden=true;make(true);};
 const saveErr=e=>e&&e.code==='declined'?'저장을 취소했어요.':e&&e.code==='host_unavailable'?'이 앱에서는 파일을 저장할 수 없어요. 휴대폰 인터넷 브라우저나 컴퓨터에서 claude.ai에 들어가 이 도구를 열고 저장해 주세요.':e&&e.code==='rate_limited'?'저장 창이 이미 열려 있어요. 잠시 뒤 다시 눌러 주세요.':'저장하지 못했어요. 다시 눌러 주세요. ('+(e&&e.code||'오류')+')';
 async function save(name,data){await ready;if(!dl){say('여기서는 저장할 수 없어요.');return false;}try{await dl.save({filename:name,data});return true;}catch(e){say(saveErr(e));return false;}}
 // Word 형식(.docx) 변환: 한글 앱에서 열려요
@@ -510,7 +569,7 @@ function colWidths(rows){const n=Math.max(...rows.map(r=>[...r.cells].reduce((a,
  w=w.map(Math.floor);w[n-1]+=DOCW-w.reduce((a,b)=>a+b,0);return w;}
 function toDocx(html){const D=docx,d=document.createElement('div');d.innerHTML=clean(html);const out=[];
  const walk=n=>{for(const e of n.children){const t=e.tagName,x=e.textContent.trim();
-  if(t==='TABLE'){const rows=[...e.rows].filter(r=>r.cells.length);if(rows.length){const W=colWidths(rows);out.push(new D.Table({width:{size:DOCW,type:'dxa'},columnWidths:W,layout:'fixed',rows:rows.map(r=>{let col=0;const hh={draw:4200,lines:560,fill:850}[e.className];return new D.TableRow({cantSplit:true,...(hh&&!r.querySelector('th')?{height:{value:hh,rule:'atLeast'}}:{}),children:[...r.cells].map(c=>{const sp=c.colSpan||1,w=W.slice(col,col+sp).reduce((a,b)=>a+b,0);col+=sp;return new D.TableCell({columnSpan:sp,width:{size:w,type:'dxa'},margins:{top:60,bottom:60,left:100,right:100},shading:c.tagName==='TH'?{fill:'EAF2EA'}:undefined,children:(c.querySelector('li,p')?cellLines(c):[c.textContent]).map(x=>new D.Paragraph(x))});})});})}),new D.Paragraph(''));}}
+  if(t==='TABLE'){const rows=[...e.rows].filter(r=>r.cells.length);if(rows.length){const W=colWidths(rows);out.push(new D.Table({width:{size:DOCW,type:'dxa'},columnWidths:W,layout:'fixed',rows:rows.map(r=>{let col=0;const hh={draw:4200,lines:640,fill:1150,nm:560}[e.classList[0]];const bg=e.classList.contains('big')?1.6:1;return new D.TableRow({cantSplit:true,...(hh&&(e.classList[0]==='nm'||!r.querySelector('th'))?{height:{value:Math.round(hh*bg),rule:'atLeast'}}:{}),children:[...r.cells].map(c=>{const sp=c.colSpan||1,w=W.slice(col,col+sp).reduce((a,b)=>a+b,0);col+=sp;return new D.TableCell({columnSpan:sp,width:{size:w,type:'dxa'},margins:{top:60,bottom:60,left:100,right:100},shading:c.tagName==='TH'?{fill:'EAF2EA'}:undefined,children:(c.querySelector('li,p')?cellLines(c):[c.textContent]).map(x=>new D.Paragraph(x))});})});})}),new D.Paragraph(''));}}
   else if(/^(H\d|SUMMARY)$/.test(t))out.push(new D.Paragraph({text:x,heading:t==='H2'?'Heading1':'Heading2'}));
   else if(t==='LI')out.push(new D.Paragraph({text:x,bullet:{level:0}}));
   else if(t==='P')out.push(new D.Paragraph(x));
@@ -560,11 +619,18 @@ async function word(name,parts){parts=parts.filter(Boolean);if(!parts.length)ret
  try{await dl.save({filename:n,data:blob});say(/Android|iPhone|iPad/i.test(navigator.userAgent)?'‘'+n+'’로 저장했어요. 휴대폰에서는 알림을 누르지 말고 Word나 한컴오피스 앱을 켜서 다운로드 폴더의 이 파일을 여세요. 바로 보려면 [출력] 버튼으로 PDF 저장도 돼요.':'‘'+n+'’로 저장했어요. 한글 앱에서 열리고, [다른 이름으로 저장]으로 한글 파일로 바꿀 수 있어요.');}catch(e){say(saveErr(e));}}
 const caseDoc=()=>S.concept?'<h2>사례개념화</h2>'+S.concept+'<h2>상담계획표</h2>'+planHtml()+(S.history.length?'<h2>수정 이력</h2>'+S.history.map((h,i)=>`<h3>${esc(histHead(h,i))}</h3>`+h.reason).join(''):''):'';
 // 출력: 앱 안에서는 인쇄 창을 열 수 없어서, 인쇄용 파일(.html)을 저장하고 파일 안의 [인쇄하기]로 인쇄
-const PCSS="@page{size:A4;margin:15mm}*{box-sizing:border-box}body{word-break:keep-all;overflow-wrap:break-word;font:11pt/1.6 'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;color:#000;background:#fff;max-width:180mm;margin:10px auto;padding:0 8px}h1{font-size:15pt}h2{font-size:13pt;border-bottom:2px solid #4c7560;padding-bottom:2px}h3{font-size:11.5pt}table{border-collapse:collapse;width:100%;margin:6px 0;page-break-inside:auto}tr{page-break-inside:avoid}th,td{border:1px solid #444;padding:5px;vertical-align:top;text-align:left}th{background:#eaf2ea;min-width:4.5em}.plan th:first-child,.plan td:first-child{min-width:0;width:3.2em;text-align:center}.plan th:nth-child(2){width:19%}.plan th:nth-child(3){width:24%}.plan th:nth-child(5){width:22%}ul{margin:0;padding-left:18px}#p{position:sticky;top:0;width:100%;padding:12px;font-size:16px;background:#4c7560;color:#fff;border:0;border-radius:8px;margin-bottom:10px}.ws h2{text-align:center}.ws .why{text-align:center}.ws .opts{line-height:2.1}.ws table.lines,.ws table.draw,.ws table.fill,.ws table.scale{table-layout:fixed}.ws table.lines td{height:34px;border-width:0 0 1px}.ws table.draw td{height:200px}.ws table.fill td{height:52px}.ws table.scale td{text-align:center;min-width:0;padding:6px 0}@media print{#p{display:none}}";
+const PCSS="@page{size:A4;margin:15mm}*{box-sizing:border-box}body{word-break:keep-all;overflow-wrap:break-word;font:11pt/1.6 'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;color:#000;background:#fff;max-width:180mm;margin:10px auto;padding:0 8px}h1{font-size:15pt}h2{font-size:13pt;border-bottom:2px solid #4c7560;padding-bottom:2px}h3{font-size:11.5pt}table{border-collapse:collapse;width:100%;margin:6px 0;page-break-inside:auto}tr{page-break-inside:avoid}th,td{border:1px solid #444;padding:5px;vertical-align:top;text-align:left}th{background:#eaf2ea;min-width:4.5em}.plan th:first-child,.plan td:first-child{min-width:0;width:3.2em;text-align:center}.plan th:nth-child(2){width:19%}.plan th:nth-child(3){width:24%}.plan th:nth-child(5){width:22%}ul{margin:0;padding-left:18px}#p{position:sticky;top:0;width:100%;padding:12px;font-size:16px;background:#4c7560;color:#fff;border:0;border-radius:8px;margin-bottom:10px}.nm{margin:0 0 26px;border-collapse:separate;border-spacing:0;border:1px solid #dccfbe;border-radius:12px;overflow:hidden}.nm th,.nm td{border:0;padding:10px 12px;height:44px;vertical-align:middle}.nm th{width:16%;background:#f7f0e6;color:#5b4a3b}.ws{line-height:1.8}.ws h2{text-align:center;font-size:1.5em;margin:10px 0 20px;padding:0;border:0;background:none;color:#4c6b5b}.ws .why,.ws .ease{text-align:center;margin:0 0 10px;line-height:1.9}.ws .ease{color:#8a6a50;font-size:.94em}.ws h3{margin:30px 0 12px;border:0;padding:0;font-size:1.08em;line-height:1.7}.ws.gapwide h3{margin-top:46px}.ws.gapwide .why{margin-bottom:18px}.ws.fontbig{font-size:1.18em}.ws .opts{line-height:2.3;margin:0}.ws .opts span{display:inline-block;white-space:nowrap;margin-right:.6em}.ws .ends{margin:6px 0 0}.ws table{margin:8px 0 0;border-collapse:separate;border-spacing:0}.ws table.lines,.ws table.draw,.ws table.fill,.ws table.scale{table-layout:fixed}.ws table.lines td{height:42px;border:0;border-bottom:1px solid #cdbfae}.ws table.lines.big td{height:60px}.ws table.draw,.ws table.fill,.ws table.scale{border:1px solid #dccfbe;border-radius:14px;overflow:hidden}.ws table.draw td{height:240px;border:0}.ws table.draw.big td{height:380px}.ws table.fill th,.ws table.fill td,.ws table.scale td{border:0;border-left:1px solid #e8ddcf}.ws table.fill th:first-child,.ws table.fill td:first-child,.ws table.scale td:first-child{border-left:0}.ws table.fill th{background:#f7f0e6;color:#5b4a3b;padding:10px;text-align:center}.ws table.fill td{height:72px;border-top:1px solid #e8ddcf}.ws table.fill.big td{height:120px}.ws table.scale td{text-align:center;min-width:0;padding:12px 0}.gd h3{margin:24px 0 8px}.gd table{margin:8px 0 18px}.gd th,.gd td{padding:9px 10px;line-height:1.7}.gd td p{margin:0 0 5px}.gd td:first-child{width:24%}body{-webkit-print-color-adjust:exact;print-color-adjust:exact}@media print{#p{display:none}body{margin:0!important}}";
 const planTable=()=>S.plan.length?'<table class="plan"><tr><th>회기</th><th>단계·주제</th><th>목표</th><th>활동·기법</th><th>과제·평가</th></tr>'+S.plan.map(p=>`<tr><td>${esc(p.n)}</td><td>${esc(p.stage)}<br>${esc(p.topic)}</td><td>${esc(p.goal)}</td><td>${esc(p.activity)}</td><td>${esc(p.task)}</td></tr>`).join('')+'</table>':'';
+// 활동지 한 장 채우기: 남는 높이를 쓰는 칸·그림 칸에 나눠 주고, 그래도 남으면 활동 사이를 띄움. 넘치면 조금 줄임
+function fitPage(doc){const H=985,b=doc.getElementById('c');doc.body.style.maxWidth='none';doc.body.style.width='680px';doc.body.style.padding='0';b.style.width='680px';const hh=()=>b.getBoundingClientRect().height;
+ let left=H-hh();if(left>8){const rows=[];const add=(q,w,cap)=>b.querySelectorAll(q).forEach(r=>{const c=r.cells[0];if(r.querySelector('th'))return;const h=c.getBoundingClientRect().height;rows.push({r,h,w,room:cap-h});});
+   add('.ws .draw tr',5,520);add('.ws .fill tr',2,170);add('.ws .lines tr',1,64);
+   for(let k=0;k<4&&left>4;k++){const live=rows.filter(x=>x.room>1),W=live.reduce((a,x)=>a+x.w,0);if(!W)break;let used=0;for(const x of live){const g=Math.min(x.room,left*x.w/W);x.h+=g;x.room-=g;used+=g;for(const c of x.r.cells)c.style.height=x.h+'px';}left-=used;}
+   left=H-hh();const gaps=[...b.querySelectorAll('.ws h2,.ws h3')];if(left>8&&gaps.length){const g=Math.min(60,left/gaps.length);for(const e of gaps)e.style.marginTop=(parseFloat(doc.defaultView.getComputedStyle(e).marginTop)||0)+g+'px';}}
+ const h=hh();if(h>H+20)b.style.zoom=(H/h).toFixed(3);}
 async function printOut(name,body,fit){if(!body)return say('출력할 내용이 없어요.');keep();const t=[curKey,iniX(),name].filter(Boolean).join(' ');
- const fitJs=fit?"const b=document.getElementById('c'),H=980;b.style.width='680px';const h=b.scrollHeight;if(h>H)b.style.zoom=(H/h).toFixed(3);":'';
- const html=`<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(t)}</title><style>${PCSS}</style></head><body><button id="p" onclick="print()">인쇄하기</button><div id="c">${clean(body)}</div><script>window.onload=()=>{${fitJs}setTimeout(()=>print(),400)};<\/script></body></html>`;
+ const fitJs=fit?'('+fitPage+')(document);':'';
+ const html=`<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(t)}</title><style>${PCSS}</style></head><body><button id="p" onclick="print()">인쇄하기</button><div id="c" class="${/가이드/.test(name)?'gd':''}">${clean(body)}</div><script>window.onload=()=>{${fitJs}setTimeout(()=>print(),400)};<\/script></body></html>`;
  // 웹사이트에서는 새 창에 바로 인쇄 화면을 엶. 새 창이 막히면 예전처럼 인쇄용 파일로 저장
  const w=window.open('','_blank');if(w){w.document.open();w.document.write(html);w.document.close();say('인쇄 화면을 열었어요. 안 보이면 새로 열린 탭을 확인하세요.');return;}
  const n=fname(name+'_인쇄용','html');if(await save(n,html))say('‘'+n+'’를 저장했어요. 파일을 열고 [인쇄하기]를 누르면 인쇄돼요.');}
@@ -691,7 +757,7 @@ const micOff=b=>{b.innerHTML=MIC;b.classList.remove('on');b.setAttribute('aria-l
  document.querySelectorAll('textarea,#etc').forEach(el=>{const b=document.createElement('button');b.type='button';b.className='mic';micOff(b);
   b.onclick=e=>{e.preventDefault();if(live){mic.stop();return;}target=el;live=b;b.innerHTML=STOP;b.classList.add('on');b.setAttribute('aria-label','녹음 멈춤');mic.start().catch(()=>{micOff(b);live=null;say('마이크를 사용할 수 없어요. 키보드의 음성 입력을 이용해 주세요.');});};
   el.after(b);});});
-$('planOkBtn').onclick=async()=>{if(busy||!S.plan.length)return;S.plan=uniqPlan(S.plan);if(S.plan.length!==total()){const k=S.plan.length;if(!await ask('계획표에는 '+k+'회기가 있고 총 회기 칸은 '+total()+'회기예요. 총 회기를 '+k+'회기로 맞추고 확정할까요?'))return say('아직 확정하지 않았어요. 계획표는 그대로 있어요.');$('total').value=k;}S.talk.plan=[];S.planOk=true;S.planBase=plain(S.concept);render();keep();say('확정했어요. 회기를 누른 뒤 [이 회기 (다시) 생성]을 누르세요.');staleSay();};
+$('planOkBtn').onclick=async()=>{if(busy||!S.plan.length)return;S.plan=uniqPlan(S.plan);if(S.plan.length!==total()){const k=S.plan.length;if(!await ask('계획표에는 '+k+'회기가 있고 총 회기 칸은 '+total()+'회기예요. 총 회기를 '+k+'회기로 맞추고 확정할까요?'))return say('아직 확정하지 않았어요. 계획표는 그대로 있어요.');$('total').value=k;}S.talk.plan=[];S.planOk=true;S.planBase=plain(S.concept);render();keep();say('확정했어요. 회기를 누른 뒤 [만들기]를 누르세요.');staleSay();};
 // 계획이 바뀐(아직 진행 안 한) 회기의 활동지·가이드를 한 번만 묻고 차례로 다시 만듦
 async function staleSay(){const need=Object.keys(S.ws).map(Number).filter(i=>i<=total()&&!isDone(i)&&(staleWhy(i)==='계획'||oldWs(i))&&S.plan.some(p=>+p.n===i)).sort((a,b)=>a-b);if(!need.length)return;
  if(await choose('확정했어요. '+need.join(', ')+'회기 활동지·가이드를 새 계획으로 다시 만들까요?',[[true,'다시 만들기',1],[false,'그대로 두기']])!==true)return say('확정했어요. 활동지·가이드는 그대로 뒀어요.');
