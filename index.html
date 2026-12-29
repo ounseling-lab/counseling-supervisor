@@ -44,7 +44,7 @@ details.sec{border-left:6px solid var(--main)}details.sec>section{box-shadow:non
 .mic{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:40px;height:40px;padding:0 10px;border:0;background:var(--warm);color:var(--warmink);vertical-align:middle}.mic svg{width:19px;height:19px;display:block}
 .mic.on{background:var(--rec);color:#fff;padding:0 16px;font-weight:600;animation:mic 1.6s infinite}@keyframes mic{0%{box-shadow:0 0 0 0 #c8493b66}100%{box-shadow:0 0 0 12px #c8493b00}}@media(prefers-reduced-motion:reduce){.mic.on{animation:none}}
 </style><script data-goatcounter="https://counselsuper.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script></head><body><main>
-<header class="hero"><svg viewBox="0 0 72 72" fill="none" aria-hidden="true"><path d="M10 14h32a8 8 0 0 1 8 8v13a8 8 0 0 1-8 8H25l-10 9v-9h-5a8 8 0 0 1-8-8V22a8 8 0 0 1 8-8Z" fill="#6f9a83"/><path d="M36 30h25a8 8 0 0 1 8 8v11a8 8 0 0 1-8 8h-2v8l-9-8H36a8 8 0 0 1-8-8V38a8 8 0 0 1 8-8Z" fill="#e59b77"/><path d="M48.5 51.5c-5-3.200-8-5.600-8-9a4 4 0 0 1 8-1.700 4 4 0 0 1 8 1.700c0 3.400-3 5.800-8 9Z" fill="#fff8f1"/><path d="M13 25h22M13 32h11" stroke="#fff8f1" stroke-width="3" stroke-linecap="round"/></svg><div><h1>Counseling Supervisor</h1><p>상담자 곁에서 함께 생각하는 슈퍼바이저</p></div></header><details id="keyBox"><summary>🔑 제미나이 키</summary><p id="keyState"></p><ol><li><a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener">구글 AI 스튜디오 키 페이지</a>를 열고 구글 계정으로 로그인해요.</li><li>[API 키 만들기](Create API key)를 누르고, 나온 키를 복사해요.</li><li>아래 칸에 붙여넣고 [키 저장]을 눌러요. 한 번만 하면 돼요.</li></ol><input type="password" id="gKey" autocomplete="off" placeholder="여기에 키 붙여넣기"> <button type="button" id="gSave">키 저장</button> <button type="button" id="gDel">키 지우기</button><br><small>키는 이 브라우저에만 저장되고, 구글 AI에 물어볼 때만 쓰여요. 비용은 키 주인에게 나가요. 같이 쓰는 PC에서는 다 쓰고 [키 지우기]를 눌러 주세요.</small><details><summary>모델 바꾸기 (보통은 비워 두세요)</summary><input id="gModel" placeholder="gemini-flash-latest"></details></details>
+<header class="hero"><svg viewBox="0 0 72 72" fill="none" aria-hidden="true"><path d="M10 14h32a8 8 0 0 1 8 8v13a8 8 0 0 1-8 8H25l-10 9v-9h-5a8 8 0 0 1-8-8V22a8 8 0 0 1 8-8Z" fill="#6f9a83"/><path d="M36 30h25a8 8 0 0 1 8 8v11a8 8 0 0 1-8 8h-2v8l-9-8H36a8 8 0 0 1-8-8V38a8 8 0 0 1 8-8Z" fill="#e59b77"/><path d="M48.5 51.5c-5-3.200-8-5.600-8-9a4 4 0 0 1 8-1.700 4 4 0 0 1 8 1.700c0 3.400-3 5.800-8 9Z" fill="#fff8f1"/><path d="M13 25h22M13 32h11" stroke="#fff8f1" stroke-width="3" stroke-linecap="round"/></svg><div><h1>Counseling Supervisor</h1><p>상담자 곁에서 함께 생각하는 슈퍼바이저</p></div></header><details id="keyBox"><summary>🔑 제미나이 키</summary><p id="keyState"></p><ol><li><a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener">구글 AI 스튜디오 키 페이지</a>를 열고 구글 계정으로 로그인해요.</li><li>[API 키 만들기](Create API key)를 누르고, 나온 키를 복사해요.</li><li>아래 칸에 붙여넣으면 저장돼요. 안 되면 [키 저장]을 눌러요. 한 번만 하면 돼요.</li></ol><input type="password" id="gKey" autocomplete="off" placeholder="여기에 키 붙여넣기"> <button type="button" id="gSave">키 저장</button> <button type="button" id="gDel">키 지우기</button><br><small>키는 지금 쓰는 컴퓨터의 이 브라우저에만 저장되고, 구글 AI에 물어볼 때만 쓰여요. 다른 컴퓨터나 다른 브라우저에서는 한 번 더 넣어 주세요. 비용은 키 주인에게 나가요. 같이 쓰는 PC에서는 다 쓰고 [키 지우기]를 눌러 주세요.</small><details><summary>모델 바꾸기 (보통은 비워 두세요)</summary><input id="gModel" placeholder="gemini-flash-latest"></details></details>
 <div>글자 크기 <button id="smaller" aria-label="글자 작게">가−</button><button id="bigger" aria-label="글자 크게">가+</button></div>
 <small>🛡️ 사례는 사례번호로만 구분해요. 이름·학교·연락처는 적지 말고, 이름은 이니셜로만 적어 주세요. 자동 가리기는 돕는 기능이라 다 잡지는 못해요. 결과는 상담자가 검토해야 하는 AI 초안입니다.</small>
 <div class="bar" id="bar"><button class="p" id="all">저장</button> <b id="curCase"></b> <small id="cloudNote"></small><nav class="jump"><button data-go="caseBox">사례</button><button data-go="inBox">입력</button><button data-go="tests">검사</button><button data-go="s1">① 사례개념화</button><button data-go="s2">② 상담계획표</button><button data-go="s3">③ 활동지</button><button data-go="s4">④ 일지</button><button data-go="s5">⑤ 자문</button></nav><p id="status" role="status"></p></div>
@@ -73,9 +73,18 @@ details.sec{border-left:6px solid var(--main)}details.sec>section{box-shadow:non
 // 웹사이트판: Claude 앱 기능 대신 제미나이 API(사용자 키)·브라우저 저장·브라우저 음성 인식을 씀
 (()=>{const KEY='cs-gemini-key',MOD='cs-gemini-model';
 const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k)||'';if(v)localStorage.setItem(k,v);else localStorage.removeItem(k);}catch{return '';}};
+// 키 보관: 브라우저 저장소 두 곳(localStorage, IndexedDB)에 함께 두고, 한쪽이 지워지면 다른 쪽에서 되살림. [키 지우기]를 누를 때만 지움
+let memKey='';
+const idb=(mode,fn)=>new Promise(ok=>{try{const q=indexedDB.open('cs-key',1);q.onupgradeneeded=()=>q.result.createObjectStore('k');q.onerror=q.onblocked=()=>ok(null);q.onsuccess=()=>{const db=q.result;try{const t=db.transaction('k',mode),x=fn(t.objectStore('k'));t.oncomplete=()=>{db.close();ok({v:x.result});};t.onerror=t.onabort=()=>{db.close();ok(null);};}catch{db.close();ok(null);}};}catch{ok(null);}});
+const getKey=()=>memKey||ls(KEY)||'';
+const askKeep=()=>{try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});}catch{}};
+async function setKey(v){memKey=v;ls(KEY,v);const a=ls(KEY)===v;const w=await idb('readwrite',o=>o.put(v,KEY));askKeep();return a||!!w;}
+async function delKey(){memKey='';ls(KEY,null);const w=await idb('readwrite',o=>o.delete(KEY));return !ls(KEY)&&!!w;}
+const keyReady=(async()=>{const a=ls(KEY);if(a){memKey=a;await idb('readwrite',o=>o.put(a,KEY));askKeep();return;}const r=await idb('readonly',o=>o.get(KEY));if(r&&r.v&&!memKey){memKey=r.v;ls(KEY,r.v);askKeep();}})();
+window.addEventListener('storage',e=>{if(e.key===KEY)memKey=e.newValue||'';});
 const plainErr=m=>{const e=new Error(m);e.plain=true;return e;};
 const b64=f=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]);r.onerror=no;r.readAsDataURL(f);});
-async function call(input,opts={},json=false){const key=ls(KEY);if(!key)throw plainErr('먼저 맨 위 [🔑 제미나이 키]에 키를 넣어 주세요.');
+async function call(input,opts={},json=false){await keyReady;const key=getKey();if(!key)throw plainErr('먼저 맨 위 [🔑 제미나이 키]에 키를 넣어 주세요.');
  const msgs=typeof input==='string'?[{role:'user',content:input}]:input;const contents=[];
  for(const m of msgs){const role=m.role==='assistant'?'model':'user';const text=typeof m.content==='string'?m.content:JSON.stringify(m.content);if(contents.length&&contents.at(-1).role===role)contents.at(-1).parts.push({text});else contents.push({role,parts:[{text}]});}
  if(opts.images&&opts.images.length){const last=contents.filter(c=>c.role==='user').at(-1);for(const f of opts.images)last.parts.push({inline_data:{mime_type:f.type||'image/png',data:await b64(f)}});}
@@ -112,9 +121,13 @@ function dictation(){const SR=window.SpeechRecognition||window.webkitSpeechRecog
   stop:()=>{want=false;clearTimeout(timer);if(active)try{rec.stop();}catch{end();}else end();}};}
 window.claude={use:async n=>n==='sample'?sample:n==='downloads'?downloads:n==='dictation'?dictation():null};
 // 키 입력 칸
-window.addEventListener('DOMContentLoaded',()=>{const $=i=>document.getElementById(i);const show=()=>{const k=ls(KEY);$('keyState').textContent=k?'✅ 키가 저장돼 있어요 (끝자리 '+k.slice(-4)+')':'아직 키가 없어요. 아래 순서대로 넣어 주세요.';$('keyBox').open=!k;$('gModel').value=ls(MOD);};
- $('gSave').onclick=()=>{const v=$('gKey').value.trim();if(!v)return;ls(KEY,v);$('gKey').value='';show();$('keyState').textContent+=' · 저장했어요';};
- $('gDel').onclick=()=>{ls(KEY,null);show();};$('gModel').onchange=()=>ls(MOD,$('gModel').value.trim());show();});
+window.addEventListener('DOMContentLoaded',()=>{const $=i=>document.getElementById(i);const show=()=>{const k=getKey();$('keyState').textContent=k?'✅ 키가 저장돼 있어요 (끝자리 '+k.slice(-4)+'). [키 지우기]를 누를 때까지 그대로 있어요.':'아직 키가 없어요. 아래 순서대로 넣어 주세요.';$('keyBox').open=!k;$('gModel').value=ls(MOD);};
+ const put=async()=>{const v=$('gKey').value.replace(/\s/g,'');if(!v)return;await keyReady;const ok=await setKey(v);$('gKey').value='';show();if(!ok){$('keyBox').open=true;$('keyState').textContent='⚠️ 이 브라우저가 저장을 막고 있어요. 지금은 쓸 수 있지만 창을 닫으면 키가 사라져요. 시크릿 창이면 일반 창에서 열어 주세요.';}};
+ $('gSave').onclick=put;
+ // 붙여넣고 [키 저장]을 안 눌러도 저장
+ $('gKey').addEventListener('paste',()=>setTimeout(()=>{if($('gKey').value.replace(/\s/g,'').length>=30)put();},0));
+ $('gDel').onclick=async()=>{await keyReady;if(!getKey()||!confirm('저장된 제미나이 키를 지울까요? 다시 쓰려면 키를 새로 붙여넣어야 해요.'))return;const ok=await delKey();show();if(!ok)$('keyState').textContent='⚠️ 키가 다 지워지지 않았을 수 있어요. 새로고침한 뒤 [키 지우기]를 한 번 더 눌러 주세요.';};
+ $('gModel').onchange=()=>ls(MOD,$('gModel').value.trim());show();keyReady.then(show);window.addEventListener('storage',e=>{if(e.key===KEY)show();});});
 })();
 </script>
 <script>
